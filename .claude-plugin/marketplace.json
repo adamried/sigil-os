@@ -1,12 +1,12 @@
 {
-  "name": "sigil-os",
+  "name": "dev-buddy",
   "owner": {
     "name": "Adam Riedthaler"
   },
   "plugins": [
     {
-      "name": "sigil",
-      "source": "./sigil-plugin",
+      "name": "dev-buddy",
+      "source": "./dev-buddy",
       "description": "Non-technical user focused spec-driven development framework for Claude Code",
       "version": "0.33.1"
     }

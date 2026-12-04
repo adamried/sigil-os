@@ -1,14 +1,14 @@
-# Sigil User Guide
+# Dev Buddy User Guide
 
-> Your complete guide to building features with Sigil. Written for Product Managers, Product Owners, and business stakeholders.
+> Your complete guide to building features with Dev Buddy. Written for Product Managers, Product Owners, and business stakeholders.
 
-This guide walks you through every part of Sigil. Start here if you are new. Come back later when you need a refresher.
+This guide walks you through every part of Dev Buddy. Start here if you are new. Come back later when you need a refresher.
 
 ---
 
 ## How to Use This Guide
 
-**New to Sigil?** Start with Part 1, then try the [Quick-Start Tutorial](quick-start.md).
+**New to Dev Buddy?** Start with Part 1, then try the [Quick-Start Tutorial](quick-start.md).
 
 **Looking for something specific?** Jump to any section using the table of contents below.
 
@@ -32,11 +32,11 @@ This guide walks you through every part of Sigil. Start here if you are new. Com
 
 ## Part 1: Getting Started
 
-### What Is Sigil?
+### What Is Dev Buddy?
 
-Sigil helps you write clear, complete feature descriptions. You describe what you want in plain words. Sigil turns that into structured documents engineers can act on.
+Dev Buddy helps you write clear, complete feature descriptions. You describe what you want in plain words. Dev Buddy turns that into structured documents engineers can act on.
 
-Here is what Sigil does for you:
+Here is what Dev Buddy does for you:
 
 1. Organizes your requirements into a formal document
 2. Asks follow-up questions to fill in gaps
@@ -47,19 +47,19 @@ The result: engineers can start building with no confusion and fewer follow-up q
 
 ### Design Principles
 
-Sigil follows 7 core ideas that shape how it works.
+Dev Buddy follows 7 core ideas that shape how it works.
 
 **1. Write the description first**
 
-A written feature description (called a "specification" or "spec") is the single source of truth. Before any code is written, Sigil creates a document that says what will be built, why it matters, and what success looks like. Good descriptions lead to good code.
+A written feature description (called a "specification" or "spec") is the single source of truth. Before any code is written, Dev Buddy creates a document that says what will be built, why it matters, and what success looks like. Good descriptions lead to good code.
 
 **2. Guided choices**
 
-You should never face a technical choice without context. When a decision is needed, Sigil shows your options in plain words with trade-offs. You pick based on business needs. The system handles the rest.
+You should never face a technical choice without context. When a decision is needed, Dev Buddy shows your options in plain words with trade-offs. You pick based on business needs. The system handles the rest.
 
 **3. Right-sized workflows**
 
-A small bug fix does not need a 30-page document. A brand-new product needs more than a 5-minute sketch. Sigil picks the right level of detail for each job. This level of detail is called a "track" (a workflow path based on feature size).
+A small bug fix does not need a 30-page document. A brand-new product needs more than a 5-minute sketch. Dev Buddy picks the right level of detail for each job. This level of detail is called a "track" (a workflow path based on feature size).
 
 | Track | Best For | Depth |
 |-------|----------|-------|
@@ -74,7 +74,7 @@ Each project has a set of fixed rules called a "constitution" (your project's ru
 
 **5. Human oversight**
 
-Routine work runs on its own. Big decisions pause for you. Sigil uses three levels of control:
+Routine work runs on its own. Big decisions pause for you. Dev Buddy uses three levels of control:
 
 - **Auto** -- Safe, reversible actions happen right away.
 - **Review** -- Scope or design changes are flagged for you to check.
@@ -102,38 +102,38 @@ Get familiar with these terms before you begin.
 
 ### What Happens Behind the Scenes
 
-When you run `/sigil:draw`, several things happen in the background to keep your project healthy.
+When you run `/dev-buddy:build`, several things happen in the background to keep your project healthy.
 
-- **Preflight check** -- Each `/sigil:draw` run checks that Sigil is set up correctly. If anything is missing or outdated, it tells you what needs attention.
-- **Enforcement rules** -- Sigil adds operating rules to your project's `CLAUDE.md` file. These keep agents on the right workflow and respect your rulebook. You do not need to manage this.
-- **Context freshness check** -- Sigil confirms that the recorded project state matches your actual files. If your project says "Specify" but a plan already exists, Sigil corrects the recorded stage to match reality.
+- **Preflight check** -- Each `/dev-buddy:build` run checks that Dev Buddy is set up correctly. If anything is missing or outdated, it tells you what needs attention.
+- **Enforcement rules** -- Dev Buddy adds operating rules to your project's `CLAUDE.md` file. These keep agents on the right workflow and respect your rulebook. You do not need to manage this.
+- **Context freshness check** -- Dev Buddy confirms that the recorded project state matches your actual files. If your project says "Specify" but a plan already exists, Dev Buddy corrects the recorded stage to match reality.
 - **Pre-run updates** -- Before each skill runs, it updates your project state file so records stay current.
 
 ### Your First Session
 
-Follow these steps when you start Sigil for the first time.
+Follow these steps when you start Dev Buddy for the first time.
 
 ```mermaid
 flowchart LR
-    A["1. /sigil:setup"] --> B["2. /sigil:draw"]
-    B --> C["3. /sigil:draw 'description'"]
+    A["1. /dev-buddy:setup"] --> B["2. /dev-buddy:build"]
+    B --> C["3. /dev-buddy:build 'description'"]
 ```
 
 1. **Set up your project.**
    ```
-   /sigil:setup
+   /dev-buddy:setup
    ```
    Creates the project structure, walks you through your project rulebook, and configures enforcement. If you work across multiple projects, setup also asks whether to connect to a shared context repository. Connecting during setup means your organization's shared standards (security policies, coding conventions, etc.) are written into your rulebook automatically.
 
 2. **Check the current status.**
    ```
-   /sigil:draw
+   /dev-buddy:build
    ```
-   See what is in progress and which stage you are in. If shared context is active, Sigil pulls the latest standards and refreshes your rulebook automatically.
+   See what is in progress and which stage you are in. If shared context is active, Dev Buddy pulls the latest standards and refreshes your rulebook automatically.
 
 3. **Create your first feature.**
    ```
-   /sigil:draw "your feature description"
+   /dev-buddy:build "your feature description"
    ```
    Describe what you want to build in plain words. All workflow phases run automatically.
 
@@ -145,7 +145,7 @@ You should now see a structured feature document ready for review.
 
 ### User Track
 
-When you first set up Sigil, it asks about your role. This sets your **user track**, which controls how Sigil communicates with you. Your track is stored in `.sigil/config.yaml` — a personal config file that is gitignored, so each team member can use their own track without affecting others.
+When you first set up Dev Buddy, it asks about your role. This sets your **user track**, which controls how Dev Buddy communicates with you. Your track is stored in `.dev-buddy/config.yaml` — a personal config file that is gitignored, so each team member can use their own track without affecting others.
 
 | Track | Who It Is For | What Changes |
 |-------|---------------|-------------|
@@ -155,26 +155,26 @@ When you first set up Sigil, it asks about your role. This sets your **user trac
 You can change your track at any time:
 
 ```
-/sigil:config set user_track technical
+/dev-buddy:config set user_track technical
 ```
 
 Or switch back:
 
 ```
-/sigil:config set user_track non-technical
+/dev-buddy:config set user_track non-technical
 ```
 
 ### Execution Mode
 
-The execution mode controls how Sigil runs the workflow:
+The execution mode controls how Dev Buddy runs the workflow:
 
 | Mode | What It Does |
 |------|-------------|
-| **Automatic** (default) | Sigil picks the best specialist for each task and asks you at standard checkpoints (after spec, after planning, etc.) |
+| **Automatic** (default) | Dev Buddy picks the best specialist for each task and asks you at standard checkpoints (after spec, after planning, etc.) |
 | **Directed** | You control which specialists and approaches are used (requires technical track) |
-| **Autonomous** | Sigil runs the entire pipeline end-to-end without per-step prompts. Safety gates still pause. Ends with a cumulative diff review of the whole feature branch. (Requires technical track.) |
+| **Autonomous** | Dev Buddy runs the entire pipeline end-to-end without per-step prompts. Safety gates still pause. Ends with a cumulative diff review of the whole feature branch. (Requires technical track.) |
 
-**About autonomous mode.** Most users will pick automatic. Autonomous is for cases where you trust Sigil to run unattended (e.g., you're at lunch, or you want a long feature to land without interruption). Critically, autonomous mode still pauses on **safety gates**:
+**About autonomous mode.** Most users will pick automatic. Autonomous is for cases where you trust Dev Buddy to run unattended (e.g., you're at lunch, or you want a long feature to land without interruption). Critically, autonomous mode still pauses on **safety gates**:
 
 - Constitution violations
 - Security blockers (Critical or High severity findings)
@@ -184,17 +184,17 @@ The execution mode controls how Sigil runs the workflow:
 - Files being changed that aren't in the task's declared scope
 - Fatal errors and unrecoverable state
 
-At the end of an autonomous run, Sigil shows you a cumulative diff covering every change on the feature branch. You can accept, roll back, or pause for manual review.
+At the end of an autonomous run, Dev Buddy shows you a cumulative diff covering every change on the feature branch. You can accept, roll back, or pause for manual review.
 
-Toggle autonomous mode with `/sigil:config set execution_mode autonomous` (you'll get a one-time confirmation). To turn it off: `/sigil:config set execution_mode automatic`.
+Toggle autonomous mode with `/dev-buddy:config set execution_mode autonomous` (you'll get a one-time confirmation). To turn it off: `/dev-buddy:config set execution_mode automatic`.
 
 ### Three-Layer Configuration
 
-Sigil reads configuration from three layers, in cascade order:
+Dev Buddy reads configuration from three layers, in cascade order:
 
 1. **Defaults** — sensible built-in values (non-technical track, automatic mode, audit off).
-2. **Global** — `~/.sigil/config.yaml`, your personal preferences across every Sigil project on your machine.
-3. **Project** — `.sigil/config.yaml`, this project's overrides.
+2. **Global** — `~/.dev-buddy/config.yaml`, your personal preferences across every Dev Buddy project on your machine.
+3. **Project** — `.dev-buddy/config.yaml`, this project's overrides.
 
 Project wins over global wins over defaults. When you view your config, each value shows where it came from:
 
@@ -204,16 +204,16 @@ Execution Mode:  autonomous  (global)
 Audit Mode:      false  (default)
 ```
 
-To set a value just for this project: `/sigil:config set user_track technical`.
-To set a value for every project: `/sigil:config set --global execution_mode autonomous`.
+To set a value just for this project: `/dev-buddy:config set user_track technical`.
+To set a value for every project: `/dev-buddy:config set --global execution_mode autonomous`.
 
 ### Viewing Your Configuration
 
-Run `/sigil:config` with no arguments to see your current settings and get an offer to change them.
+Run `/dev-buddy:config` with no arguments to see your current settings and get an offer to change them.
 
 ### Audit Mode
 
-Audit mode records every step Sigil takes during a workflow. When enabled, Sigil writes each phase to a log file (`.sigil/audit-log.md`) so you can review what happened after the fact.
+Audit mode records every step Dev Buddy takes during a workflow. When enabled, Dev Buddy writes each phase to a log file (`.dev-buddy/audit-log.md`) so you can review what happened after the fact.
 
 **When audit mode is useful:**
 
@@ -224,33 +224,33 @@ Audit mode records every step Sigil takes during a workflow. When enabled, Sigil
 **Enabling audit mode:**
 
 ```
-/sigil:config set audit_mode true
+/dev-buddy:config set audit_mode true
 ```
 
-Once enabled, every `/sigil:draw` workflow logs events automatically. When audit mode is on, the status dashboard shows `Audit Mode: Active | Entries: N` as a reminder.
+Once enabled, every `/dev-buddy:build` workflow logs events automatically. When audit mode is on, the status dashboard shows `Audit Mode: Active | Entries: N` as a reminder.
 
 **Viewing the log:**
 
 ```
-/sigil:audit
+/dev-buddy:audit
 ```
 
-This shows a plain-language summary of what happened in the most recent workflow. Run `/sigil:audit full` to see the entire log across all sessions.
+This shows a plain-language summary of what happened in the most recent workflow. Run `/dev-buddy:audit full` to see the entire log across all sessions.
 
 **Disabling audit mode:**
 
 ```
-/sigil:config set audit_mode false
+/dev-buddy:config set audit_mode false
 ```
 
-Audit mode is off by default. The log file stays on disk after you disable it, so you can still review past sessions with `/sigil:audit`.
+Audit mode is off by default. The log file stays on disk after you disable it, so you can still review past sessions with `/dev-buddy:audit`.
 
 ### Resetting to Defaults
 
 If you want to start over with default settings:
 
 ```
-/sigil:config reset
+/dev-buddy:config reset
 ```
 
 This sets user track back to "non-technical" and execution mode back to "automatic."
@@ -261,7 +261,7 @@ This sets user track back to "non-technical" and execution mode back to "automat
 
 ### Workflow Stages
 
-Sigil moves through up to 7 stages. Each stage is called a "phase" (one step in the process).
+Dev Buddy moves through up to 7 stages. Each stage is called a "phase" (one step in the process).
 
 | Stage | Name | Purpose |
 |-------|------|---------|
@@ -279,7 +279,7 @@ Not every request goes through every stage. Quick Flow may jump from Assessment 
 Assess → Specify → Clarify → Plan → Tasks → Implement (with per-task QA) → Review
 ```
 
-**Assessment:** Sigil reads your description and picks the right track.
+**Assessment:** Dev Buddy reads your description and picks the right track.
 
 **Specify:** Your description becomes a structured document with user stories, requirements, and success criteria.
 
@@ -293,11 +293,11 @@ Assess → Specify → Clarify → Plan → Tasks → Implement (with per-task Q
 
 **Validate:** Automated checks confirm quality before review.
 
-**Review:** Final approval before the feature ships. After review passes, Sigil asks what you want to do next: start another feature, hand off to an engineer, or wrap up.
+**Review:** Final approval before the feature ships. After review passes, Dev Buddy asks what you want to do next: start another feature, hand off to an engineer, or wrap up.
 
 ### Discovery Track -- Starting a New Project
 
-If you are starting from scratch with no existing code, Sigil enters the **Discovery Track**. This is a guided conversation that helps you make big decisions before building anything.
+If you are starting from scratch with no existing code, Dev Buddy enters the **Discovery Track**. This is a guided conversation that helps you make big decisions before building anything.
 
 **When Discovery starts:**
 
@@ -311,21 +311,21 @@ If you are starting from scratch with no existing code, Sigil enters the **Disco
 |------|-------------|
 | Problem Clarity | Define what you are solving and for whom |
 | Limits Gathering | Discuss budget, timeline, team skills, compliance, and scale |
-| Technology Options | Sigil shows 2-3 viable options in a comparison table |
+| Technology Options | Dev Buddy shows 2-3 viable options in a comparison table |
 | Decision Capture | Your choices are saved in a Project Foundation document |
 | Transition | The Standard track begins with your foundation as context |
 
-The output is a `project-foundation.md` file. It gives context for every feature that follows. You do not need to know which framework or database to use. Sigil recommends options based on what you are building.
+The output is a `project-foundation.md` file. It gives context for every feature that follows. You do not need to know which framework or database to use. Dev Buddy recommends options based on what you are building.
 
 You should now see a `project-foundation.md` file in your project folder.
 
 ### Enterprise Track -- Maximum Rigor
 
-For large or high-stakes features, Sigil assigns the **Enterprise** track. This adds extra depth at every stage.
+For large or high-stakes features, Dev Buddy assigns the **Enterprise** track. This adds extra depth at every stage.
 
 **When Enterprise is assigned:**
 
-Sigil scores each feature request across 7 dimensions (scope, file count, integration, data, testing, risk, and ambiguity). Each dimension scores 1-3, giving a total between 7 and 21.
+Dev Buddy scores each feature request across 7 dimensions (scope, file count, integration, data, testing, risk, and ambiguity). Each dimension scores 1-3, giving a total between 7 and 21.
 
 | Score | Track |
 |-------|-------|
@@ -339,19 +339,19 @@ Some features always get at least Enterprise: new services or systems, and anyth
 
 | What | Standard | Enterprise |
 |------|----------|------------|
-| Research phase | Skipped | Required -- Sigil investigates unknowns before planning |
+| Research phase | Skipped | Required -- Dev Buddy investigates unknowns before planning |
 | Architecture decisions | Optional | Required -- every major choice is documented |
 | Security review | Optional | Required |
 | Task count | 5-20 | 20+ |
 
 **Overriding the track:**
 
-At the complexity assessment checkpoint, Sigil shows its recommendation and score. You can override it:
+At the complexity assessment checkpoint, Dev Buddy shows its recommendation and score. You can override it:
 
 - "Use the enterprise workflow" -- upgrades to Enterprise
 - "This is simpler than that, use standard" -- downgrades
 
-You can also set Enterprise as the default for your project during `/sigil:setup` (Round 2: "Enterprise -- Maximum rigor").
+You can also set Enterprise as the default for your project during `/dev-buddy:setup` (Round 2: "Enterprise -- Maximum rigor").
 
 ### Writing Good Feature Descriptions
 
@@ -376,7 +376,7 @@ The vague example will need many rounds of follow-up questions. The detailed exa
 
 ### Understanding the Feature Document
 
-When you run `/sigil:draw "description"`, Sigil creates a document with these sections.
+When you run `/dev-buddy:build "description"`, Dev Buddy creates a document with these sections.
 
 **Summary:** One paragraph that describes the feature and its purpose.
 
@@ -409,7 +409,7 @@ Clarification runs automatically after spec creation if ambiguities are detected
 
 **What to expect:**
 
-Sigil asks focused questions with multiple-choice options. Questions might cover:
+Dev Buddy asks focused questions with multiple-choice options. Questions might cover:
 
 - Technical approaches (how should X be built?)
 - Business rules (what happens when Y occurs?)
@@ -422,11 +422,11 @@ Sigil asks focused questions with multiple-choice options. Questions might cover
 2. **Keep it simple.** Simpler choices are easier to maintain.
 3. **Ask your tech lead.** Get help with technical trade-offs before answering.
 
-> **Tip:** Sigil records your answers. Future team members will see why each decision was made.
+> **Tip:** Dev Buddy records your answers. Future team members will see why each decision was made.
 
 **Follow-up limits:**
 
-Sigil allows a maximum of 3 rounds of follow-up questions. If gaps remain after 3 rounds, you will need to:
+Dev Buddy allows a maximum of 3 rounds of follow-up questions. If gaps remain after 3 rounds, you will need to:
 
 - Shrink the feature scope
 - Add more detail to your answers
@@ -440,7 +440,7 @@ You should now see your updated feature document with all gaps resolved.
 
 ### Reading a Build Plan
 
-After follow-up questions, Sigil automatically creates a technical plan. Here is how to read it.
+After follow-up questions, Dev Buddy automatically creates a technical plan. Here is how to read it.
 
 **Rulebook Gate Checks:** Confirms the plan follows your project rules. All boxes should be checked. If not, talk to your tech lead.
 
@@ -460,7 +460,7 @@ After follow-up questions, Sigil automatically creates a technical plan. Here is
 
 ### Understanding Task Breakdowns
 
-After the plan is approved, Sigil automatically creates a list of work items. Here is how to read it.
+After the plan is approved, Dev Buddy automatically creates a list of work items. Here is how to read it.
 
 **Task structure:**
 
@@ -491,9 +491,9 @@ T001: [Task description] [Symbols]
 
 You should now see a numbered task list with clear dependencies.
 
-### Approval Levels -- When Sigil Pauses vs. Proceeds
+### Approval Levels -- When Dev Buddy Pauses vs. Proceeds
 
-Sigil balances speed with control using three levels. Here is when it pauses for you and when it moves on its own.
+Dev Buddy balances speed with control using three levels. Here is when it pauses for you and when it moves on its own.
 
 | Level | Behavior | What You See |
 |-------|----------|--------------|
@@ -525,9 +525,9 @@ Sigil balances speed with control using three levels. Here is when it pauses for
 
 ### The Handoff Process
 
-When a feature completes (code review passes), Sigil automatically asks what you want to do next. One of the options is **"Hand off to an engineer"**, which generates the review package right there — no extra command needed.
+When a feature completes (code review passes), Dev Buddy automatically asks what you want to do next. One of the options is **"Hand off to an engineer"**, which generates the review package right there — no extra command needed.
 
-You can also run `/sigil:handoff` independently at any time to create a package on demand.
+You can also run `/dev-buddy:handoff` independently at any time to create a package on demand.
 
 **What engineers get:**
 
@@ -540,7 +540,7 @@ You can also run `/sigil:handoff` independently at any time to create a package 
 
 ```mermaid
 flowchart LR
-    A["/sigil:handoff"] --> B["Feature Doc"]
+    A["/dev-buddy:handoff"] --> B["Feature Doc"]
     A --> C["Follow-Up Answers"]
     A --> D["Build Plan"]
     A --> E["Task Breakdown"]
@@ -580,7 +580,7 @@ You will make decisions throughout the workflow. Here is a simple framework.
 
 ### Checking Progress
 
-Run `/sigil:draw` at any time to see where things stand.
+Run `/dev-buddy:build` at any time to see where things stand.
 
 **Example output:**
 
@@ -627,36 +627,36 @@ When blockers appear, they need action.
 
 | Blocker | What to Do |
 |---------|------------|
-| Follow-up question needed | Answer via `/sigil:draw continue` |
+| Follow-up question needed | Answer via `/dev-buddy:build continue` |
 | Rulebook conflict | Review with tech lead; update the rulebook if needed |
 | Outside dependency | Talk to the team that owns that piece |
 | Resource not available | Escalate to project leadership |
 
 ### Project Profiles
 
-If you work on more than one project, Sigil can create a **project profile** for each one. A profile is a short file that describes what the project does, what technologies it uses, and what it shares with other projects. It can also include optional sections for databases, API surface, auth model, domain glossary, and project structure.
+If you work on more than one project, Dev Buddy can create a **project profile** for each one. A profile is a short file that describes what the project does, what technologies it uses, and what it shares with other projects. It can also include optional sections for databases, API surface, auth model, domain glossary, and project structure.
 
 **Creating a profile:**
 
 ```
-/sigil:profile
+/dev-buddy:profile
 ```
 
-Sigil scans your project files and detects your tech stack automatically. It then asks a few questions about what your project does and what it shares.
+Dev Buddy scans your project files and detects your tech stack automatically. It then asks a few questions about what your project does and what it shares.
 
-You should now see a `.sigil/project-profile.yaml` file in your project folder.
+You should now see a `.dev-buddy/project-profile.yaml` file in your project folder.
 
 **Why profiles matter:**
 
-- When you start a session, Sigil loads your profile and profiles from connected projects automatically.
-- If your project changes something that another project depends on, Sigil warns you during planning.
+- When you start a session, Dev Buddy loads your profile and profiles from connected projects automatically.
+- If your project changes something that another project depends on, Dev Buddy warns you during planning.
 - Profiles help new team members understand each project at a glance.
 
-> **Note:** Profiles work in solo mode too. Even without shared context, a profile gives Sigil better understanding of your project's tech stack.
+> **Note:** Profiles work in solo mode too. Even without shared context, a profile gives Dev Buddy better understanding of your project's tech stack.
 
 ### Learning Loop
 
-Sigil captures lessons as you work. This builds a shared memory that helps avoid repeat mistakes. It also surfaces proven patterns over time.
+Dev Buddy captures lessons as you work. This builds a shared memory that helps avoid repeat mistakes. It also surfaces proven patterns over time.
 
 **The 4 learning types:**
 
@@ -679,11 +679,11 @@ flowchart LR
 
 1. **Capture** -- Lessons are recorded after each task.
 2. **Reference** -- Relevant lessons load before each task starts.
-3. **Review** -- Run `/sigil:learn --review` to clean up.
+3. **Review** -- Run `/dev-buddy:learn --review` to clean up.
 4. **Promote** -- Proven patterns move to the permanent file.
 5. **Archive** -- Finished feature notes move to storage.
 
-**Using `/sigil:learn --review`:**
+**Using `/dev-buddy:learn --review`:**
 
 Run this from time to time to tidy up lessons. You will be asked to:
 
@@ -691,37 +691,37 @@ Run this from time to time to tidy up lessons. You will be asked to:
 - Archive finished feature notes
 - Remove duplicates and stale entries
 
-> **Note:** Lessons are stored in `/.sigil/learnings/` and stay small -- about 3% of context.
+> **Note:** Lessons are stored in `/.dev-buddy/learnings/` and stay small -- about 3% of context.
 
 ### Working Across Multiple Projects
 
-If your team works on several projects that share patterns or standards, Sigil can sync learnings between them. Run `/sigil:connect` to link projects to a shared GitHub repository.
+If your team works on several projects that share patterns or standards, Dev Buddy can sync learnings between them. Run `/dev-buddy:connect` to link projects to a shared GitHub repository.
 
 Once connected:
 - Learnings sync automatically between projects.
-- Project profiles let Sigil warn you when a change affects another project.
-- Organization-level standards (security policies, accessibility requirements, coding conventions) live in the shared repo's `shared-standards/` folder and flow into your project's constitution automatically. Sigil applies them during setup or connection, and refreshes them every session start. If a shared standard changes upstream, your project picks it up on the next `/sigil:draw`.
+- Project profiles let Dev Buddy warn you when a change affects another project.
+- Organization-level standards (security policies, accessibility requirements, coding conventions) live in the shared repo's `shared-standards/` folder and flow into your project's constitution automatically. Dev Buddy applies them during setup or connection, and refreshes them every session start. If a shared standard changes upstream, your project picks it up on the next `/dev-buddy:build`.
 - External tool integrations (like Jira) can be shared across teams through the shared repo's `integrations/` directory.
 
 **Enforcement levels for shared standards:**
 
 Each shared standard has an enforcement level that controls how strictly it's applied:
 
-- **Required** — must be adopted. If a required standard is missing from your project, Sigil blocks the session until you apply it or request a waiver from your team.
-- **Recommended** — applied by default, but you can opt out. If your local rules conflict, Sigil shows a warning and asks how you'd like to resolve it.
+- **Required** — must be adopted. If a required standard is missing from your project, Dev Buddy blocks the session until you apply it or request a waiver from your team.
+- **Recommended** — applied by default, but you can opt out. If your local rules conflict, Dev Buddy shows a warning and asks how you'd like to resolve it.
 - **Informational** — reference material. Available in the shared repo for reading, but not added to your constitution.
 
-If your local rules conflict with a shared standard, Sigil flags the discrepancy with severity matching the enforcement level.
+If your local rules conflict with a shared standard, Dev Buddy flags the discrepancy with severity matching the enforcement level.
 
 ### Starting Features from Tickets
 
 If your team uses Jira (or another supported issue tracker) and you've connected to a shared repo with adapter configs, you can start features directly from tickets:
 
 ```
-/sigil:draw PROJ-123
+/dev-buddy:build PROJ-123
 ```
 
-Sigil fetches the ticket details, figures out what kind of work it is (bug fix, new feature, maintenance task, enhancement), and routes it through the appropriate workflow:
+Dev Buddy fetches the ticket details, figures out what kind of work it is (bug fix, new feature, maintenance task, enhancement), and routes it through the appropriate workflow:
 
 - **Maintenance tickets** go straight to Quick Flow for fast execution.
 - **Bug tickets** are capped at the Standard track (no Enterprise overhead for bug fixes).
@@ -729,13 +729,13 @@ Sigil fetches the ticket details, figures out what kind of work it is (bug fix, 
 
 The ticket's description, priority, story points, and parent/epic context all feed into the specification, so you start with richer context than a plain-text description.
 
-After the feature is complete and code review passes, Sigil automatically updates the originating ticket: it posts a summary comment, transitions the status to Done, and links the spec artifacts. If the ticket tool is unreachable, the summary is saved locally instead.
+After the feature is complete and code review passes, Dev Buddy automatically updates the originating ticket: it posts a summary comment, transitions the status to Done, and links the spec artifacts. If the ticket tool is unreachable, the summary is saved locally instead.
 
 ### Overrides (Temporary Exceptions to Rules)
 
 Sometimes you need to temporarily relax a rule in your constitution — for example, reducing test coverage during an MVP sprint. Overrides let you do this without changing the constitution itself.
 
-Overrides are recorded in `/.sigil/waivers.md` and include:
+Overrides are recorded in `/.dev-buddy/waivers.md` and include:
 - Which article is being overridden
 - What the override changes
 - Why it's needed
@@ -744,7 +744,7 @@ Overrides are recorded in `/.sigil/waivers.md` and include:
 
 **How overrides affect your workflow:**
 
-- At every session start, Sigil checks for expired overrides and warns you.
+- At every session start, Dev Buddy checks for expired overrides and warns you.
 - During quality checks (QA validation), overridden articles use the adjusted rule instead of the original. Affected findings are marked with `[OVERRIDE]`.
 - During code review, findings related to overridden articles are downgraded from blockers to warnings.
 - Handoff packages include a summary of active overrides so reviewing engineers know what exceptions are in place.
@@ -759,9 +759,9 @@ See the [Shared Context Setup Guide](shared-context-setup.md) for step-by-step i
 
 ### What Are Specialists?
 
-When Sigil builds a feature, it breaks the work into tasks. Each task is handled by a Developer agent. Specialists are domain-specific overlays that make the Developer (or QA Engineer, or Security agent) focus on what matters most for that particular task.
+When Dev Buddy builds a feature, it breaks the work into tasks. Each task is handled by a Developer agent. Specialists are domain-specific overlays that make the Developer (or QA Engineer, or Security agent) focus on what matters most for that particular task.
 
-Think of it like this: a general contractor can build anything, but when it comes to electrical work, you want an electrician. Specialists are the electricians, plumbers, and roofers of the Sigil world.
+Think of it like this: a general contractor can build anything, but when it comes to electrical work, you want an electrician. Specialists are the electricians, plumbers, and roofers of the Dev Buddy world.
 
 ### How Specialists Improve Output
 
@@ -800,7 +800,7 @@ Without specialists, every task gets the same general-purpose treatment. With sp
 
 ### How Selection Works
 
-Sigil automatically picks the right specialist based on:
+Dev Buddy automatically picks the right specialist based on:
 
 1. **What files the task touches** — API routes get the API Developer, component files get the Frontend Developer
 2. **What the task description says** — Keywords like "migration" or "query" trigger the Data Developer
@@ -810,7 +810,7 @@ You don't need to do anything. Specialist selection is automatic.
 
 ### Visibility
 
-- **Non-technical track:** You won't see specialist names. Sigil works with them behind the scenes.
+- **Non-technical track:** You won't see specialist names. Dev Buddy works with them behind the scenes.
 - **Technical track:** Specialist names appear in progress output (e.g., "api-developer implementing T003").
 
 ---
@@ -823,7 +823,7 @@ You don't need to do anything. Specialist selection is automatic.
 |--------------|--------------|-----------|
 | "Maximum clarification rounds reached" | Requirements too vague or conflicting | Shrink scope and give direct answers |
 | "QA validation failed" | A deep design issue | Review with your tech lead |
-| Unexpected output | Context mix-up | Start fresh with `/sigil:draw "description"` |
+| Unexpected output | Context mix-up | Start fresh with `/dev-buddy:build "description"` |
 
 ### Getting Help
 
@@ -835,7 +835,7 @@ If you run into something not covered here, see the full [Troubleshooting Guide]
 
 ### Appendix A: Glossary
 
-See the [Glossary](glossary.md) for plain-English definitions of all terms used in Sigil documentation.
+See the [Glossary](glossary.md) for plain-English definitions of all terms used in Dev Buddy documentation.
 
 ### Appendix B: Quick Reference Card
 
@@ -843,7 +843,7 @@ See the [Command Reference](command-reference.md) for the full list of commands 
 
 ### Appendix C: Template Reference
 
-Sigil uses templates to shape its output. The templates live in `/templates/` and include:
+Dev Buddy uses templates to shape its output. The templates live in `/templates/` and include:
 
 - `spec-template.md` -- Structure for feature documents
 - `plan-template.md` -- Structure for build plans
@@ -862,4 +862,4 @@ You do not need to change these. Knowing they exist helps you understand where t
 
 ---
 
-*This guide covers Sigil for PMs, POs, and business stakeholders. For technical details, see the developer guides in the `/docs/` directory.*
+*This guide covers Dev Buddy for PMs, POs, and business stakeholders. For technical details, see the developer guides in the `/docs/` directory.*

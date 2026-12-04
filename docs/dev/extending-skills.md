@@ -1,18 +1,18 @@
 # Extending Skills Guide
 
-> Complete guide for creating new Sigil skills.
+> Complete guide for creating new Dev Buddy skills.
 
 ---
 
 ## Overview
 
-Skills are reusable, chainable units of work that encapsulate specific capabilities. This guide covers everything you need to create new skills for Sigil.
+Skills are reusable, chainable units of work that encapsulate specific capabilities. This guide covers everything you need to create new skills for Dev Buddy.
 
 ---
 
 ## Skill Categories
 
-Sigil organizes skills into 8 categories. Before creating a new skill, review existing ones to avoid duplication.
+Dev Buddy organizes skills into 8 categories. Before creating a new skill, review existing ones to avoid duplication.
 
 | Category | Purpose | Skills |
 |----------|---------|--------|
@@ -62,7 +62,7 @@ When creating a new skill, determine which chain(s) it fits into and update your
 
 ## Skill Anatomy
 
-Every skill uses the **directory/SKILL.md** format. Each skill lives in its own directory (e.g., `sigil-plugin/skills/specification/spec-writer/SKILL.md`). The SKILL.md file consists of two parts:
+Every skill uses the **directory/SKILL.md** format. Each skill lives in its own directory (e.g., `dev-buddy/skills/specification/spec-writer/SKILL.md`). The SKILL.md file consists of two parts:
 
 ### 1. Frontmatter (YAML)
 
@@ -213,7 +213,7 @@ Before creating a skill, answer:
 
 1. **What problem does this solve?**
 2. **Is this reusable?** (If one-time, don't create a skill)
-3. **Does a similar skill exist?** (Check `sigil-plugin/skills/`)
+3. **Does a similar skill exist?** (Check `dev-buddy/skills/`)
 4. **Where does it fit in the workflow?**
 
 ### Step 2: Choose the Category
@@ -240,7 +240,7 @@ Determine:
 
 ### Step 4: Write the Skill
 
-1. Copy the template from `sigil-plugin/templates/skill-template.md`
+1. Copy the template from `dev-buddy/templates/skill-template.md`
 2. Fill in all required sections
 3. Add examples and edge cases
 4. Include version history
@@ -248,7 +248,7 @@ Determine:
 ### Step 5: Register the Skill
 
 1. Place file in appropriate category directory
-2. Update `sigil-plugin/skills/README.md` with the new skill entry
+2. Update `dev-buddy/skills/README.md` with the new skill entry
 3. Add to any agent that invokes it
 
 ### Step 6: Test the Skill
@@ -276,7 +276,7 @@ Determine:
 - `max_items?`: number — Maximum items to process (default: 10)
 
 **Auto-loaded:**
-- `constitution`: string — Loaded from `/.sigil/constitution.md`
+- `constitution`: string — Loaded from `/.dev-buddy/constitution.md`
 ```
 
 ### Output Contract
@@ -285,7 +285,7 @@ Determine:
 ## Outputs
 
 **Artifact:**
-- `/.sigil/specs/###-feature/output.md` — Primary output document
+- `/.dev-buddy/specs/###-feature/output.md` — Primary output document
 
 **Handoff Data:**
 ```json

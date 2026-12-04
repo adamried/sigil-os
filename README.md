@@ -1,22 +1,22 @@
-# Sigil OS
+# Dev Buddy
 
 **Inscribe it. Ship it.**
 
 **Specification-driven development for Claude Code — built for product managers, works for engineers too.**
 
-Sigil is a plugin for Claude Code, Anthropic's AI coding tool. Transform natural language descriptions into implemented, tested features through structured workflows.
+Dev Buddy is a plugin for Claude Code, Anthropic's AI coding tool. Transform natural language descriptions into implemented, tested features through structured workflows.
 
 > **v0.33.1** · Active development — expect breaking changes between minor versions.
 
 ---
 
-## What Is Sigil?
+## What Is Dev Buddy?
 
-Sigil is like having a technical team that speaks your language. You describe what you want to build in plain English, and Sigil's agents write specs, plan implementation, and generate code — with checkpoints along the way where you review and approve before anything ships. Simple requests get fast-tracked; complex ones get full specification-and-review workflows automatically.
+Dev Buddy is like having a technical team that speaks your language. You describe what you want to build in plain English, and Dev Buddy's agents write specs, plan implementation, and generate code — with checkpoints along the way where you review and approve before anything ships. Simple requests get fast-tracked; complex ones get full specification-and-review workflows automatically.
 
 ```mermaid
 flowchart LR
-    A["You describe<br>a feature"] --> B["Sigil writes<br>the spec"] --> C["You review<br>& approve"] --> D["Sigil builds<br>& tests"] --> E["Working<br>code"]
+    A["You describe<br>a feature"] --> B["Dev Buddy writes<br>the spec"] --> C["You review<br>& approve"] --> D["Dev Buddy builds<br>& tests"] --> E["Working<br>code"]
 
     style A fill:#e0f2fe,stroke:#0ea5e9,color:#1e293b
     style B fill:#a5b4fc,stroke:#6366f1,color:#1e293b
@@ -27,7 +27,7 @@ flowchart LR
 
 ### Two Ways to Work
 
-Sigil adapts to how you think. During setup, you pick a track that shapes the entire experience.
+Dev Buddy adapts to how you think. During setup, you pick a track that shapes the entire experience.
 
 | | Non-Technical (default) | Technical |
 |---|---|---|
@@ -37,22 +37,22 @@ Sigil adapts to how you think. During setup, you pick a track that shapes the en
 | **Progress** | "3 of 8 steps done" | "T003/T008 implementing (api-developer)" |
 | **Specialists** | Work silently in the background | Named in output so you can see who's doing what |
 
-Switch anytime with `/sigil:config set user_track technical` (or `non-technical`). Your track is a personal setting — it won't affect your teammates.
+Switch anytime with `/dev-buddy:config set user_track technical` (or `non-technical`). Your track is a personal setting — it won't affect your teammates.
 
 ---
 
 ## Installation
 
-Sigil requires Claude Code with a Pro, Max, or API plan. See [Anthropic's setup guide](https://docs.anthropic.com/en/docs/claude-code) to install Claude Code if you haven't already.
+Dev Buddy requires Claude Code with a Pro, Max, or API plan. See [Anthropic's setup guide](https://docs.anthropic.com/en/docs/claude-code) to install Claude Code if you haven't already.
 
-Once Claude Code is installed, add Sigil:
+Once Claude Code is installed, add Dev Buddy:
 
 ```bash
-claude plugin marketplace add araserel/sigil-os
+claude plugin marketplace add adamried/dev-buddy
 ```
 
 ```bash
-claude plugin install sigil@sigil-os
+claude plugin install dev-buddy@dev-buddy
 ```
 
 Verify it worked:
@@ -61,15 +61,15 @@ Verify it worked:
 claude plugin list
 ```
 
-You should see `sigil` in the list.
+You should see `dev-buddy` in the list.
 
 Something not working? See the [Troubleshooting Guide](docs/troubleshooting.md).
 
 **Quick checklist:**
 
 - [ ] `claude --version` shows a version number
-- [ ] `claude plugin list` shows `sigil`
-- [ ] `/sigil:draw status` shows the Sigil dashboard
+- [ ] `claude plugin list` shows `dev-buddy`
+- [ ] `/dev-buddy:build status` shows the Dev Buddy dashboard
 
 ---
 
@@ -80,19 +80,19 @@ After installing the plugin, set up your first project in four commands:
 ```
 cd your-project
 claude
-/sigil:setup
-/sigil:draw "Add a contact form with email validation"
+/dev-buddy:setup
+/dev-buddy:build "Add a contact form with email validation"
 ```
 
-`/sigil:setup` creates your project's constitution (rules that guide Sigil), optionally generates a project profile, and configures enforcement. You only run it once per project.
+`/dev-buddy:setup` creates your project's constitution (rules that guide Dev Buddy), optionally generates a project profile, and configures enforcement. You only run it once per project.
 
-`/sigil:draw "..."` starts building. Sigil assesses complexity, selects the right workflow track, and assigns specialized agents to handle specification, planning, implementation, and review.
+`/dev-buddy:build "..."` starts building. Dev Buddy assesses complexity, selects the right workflow track, and assigns specialized agents to handle specification, planning, implementation, and review.
 
 See the [Quick Start Guide](docs/quick-start.md) for a detailed walkthrough.
 
 ### How the Build Loop Works
 
-Once Sigil starts building, each task goes through a validate-and-fix cycle before moving on. After all tasks pass, you review the final result.
+Once Dev Buddy starts building, each task goes through a validate-and-fix cycle before moving on. After all tasks pass, you review the final result.
 
 ```mermaid
 sequenceDiagram
@@ -122,28 +122,28 @@ sequenceDiagram
 
 | Command | Purpose |
 |---------|---------|
-| `/sigil:draw` | Show status and menu |
-| `/sigil:draw "description"` | Start building a feature |
-| `/sigil:draw continue` | Resume where you left off |
-| `/sigil:draw help` | Show all commands |
+| `/dev-buddy:build` | Show status and menu |
+| `/dev-buddy:build "description"` | Start building a feature |
+| `/dev-buddy:build continue` | Resume where you left off |
+| `/dev-buddy:build help` | Show all commands |
 
 ### Setup & Configuration
 
 | Command | Purpose |
 |---------|---------|
-| `/sigil:setup` | Initialize Sigil in a new project |
-| `/sigil:config` | View or change configuration (track, mode) |
-| `/sigil:constitution` | View or edit project rules |
-| `/sigil:profile` | Generate or view project profile |
-| `/sigil:connect` | Link project to shared context repo |
+| `/dev-buddy:setup` | Initialize Dev Buddy in a new project |
+| `/dev-buddy:config` | View or change configuration (track, mode) |
+| `/dev-buddy:constitution` | View or edit project rules |
+| `/dev-buddy:profile` | Generate or view project profile |
+| `/dev-buddy:connect` | Link project to shared context repo |
 
 ### Utilities
 
 | Command | Purpose |
 |---------|---------|
-| `/sigil:handoff` | Generate engineer review package |
-| `/sigil:learn` | View, search, or review learnings |
-| `/sigil:update` | Check for plugin updates |
+| `/dev-buddy:handoff` | Generate engineer review package |
+| `/dev-buddy:learn` | View, search, or review learnings |
+| `/dev-buddy:update` | Check for plugin updates |
 
 See the [Command Reference](docs/command-reference.md) for detailed usage.
 

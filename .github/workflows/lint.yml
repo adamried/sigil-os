@@ -4,21 +4,21 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - "sigil-plugin/**"
+      - "dev-buddy/**"
       - "codex-source/neutral/**"
       - "tools/workflow-linter.py"
       - ".github/workflows/lint.yml"
   push:
     branches: [main]
     paths:
-      - "sigil-plugin/**"
+      - "dev-buddy/**"
       - "codex-source/neutral/**"
       - "tools/workflow-linter.py"
       - ".github/workflows/lint.yml"
 
 jobs:
   workflow-linter:
-    name: Workflow linter (sigil-plugin)
+    name: Workflow linter (dev-buddy)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

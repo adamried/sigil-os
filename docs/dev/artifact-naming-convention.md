@@ -16,19 +16,19 @@
 
 ## Artifact Catalog
 
-### Project Root (`/.sigil/`)
+### Project Root (`/.dev-buddy/`)
 
 | Artifact | Skill | Created When |
 |----------|-------|-------------|
 | `constitution.md` | constitution-writer | Project setup |
 | `project-context.md` | (auto-updated) | Session start, phase changes |
 | `project-foundation.md` | foundation-writer | Discovery track |
-| `project-profile.yaml` | profile-generator | `/sigil:profile` |
-| `config.yaml` | `/sigil:setup` | Project setup (gitignored) |
+| `project-profile.yaml` | profile-generator | `/dev-buddy:profile` |
+| `config.yaml` | `/dev-buddy:setup` | Project setup (gitignored) |
 | `tech-debt.md` | code-reviewer | After code review (suggestions) |
 | `waivers.md` | (manual) | Constitution waivers |
 
-### Feature Specs (`/.sigil/specs/###-feature/`)
+### Feature Specs (`/.dev-buddy/specs/###-feature/`)
 
 | Artifact | Skill | Created When |
 |----------|-------|-------------|
@@ -43,14 +43,14 @@
 | `stories-jira.json` | story-preparer | Jira export (Option B) |
 | `stories.csv` | story-preparer | CSV export (Option B) |
 
-### QA Reports (`/.sigil/specs/###-feature/qa/`)
+### QA Reports (`/.dev-buddy/specs/###-feature/qa/`)
 
 | Artifact | Skill | Created When |
 |----------|-------|-------------|
 | `task-{id}-validation.md` | qa-validator | Per-task validation |
 | `task-{id}-fix-{N}.md` | qa-fixer | Fix attempt reports |
 
-### Review Reports (`/.sigil/specs/###-feature/reviews/`)
+### Review Reports (`/.dev-buddy/specs/###-feature/reviews/`)
 
 | Artifact | Skill | Created When |
 |----------|-------|-------------|
@@ -58,13 +58,13 @@
 | `security-review.md` | security-reviewer | Review phase |
 | `deploy-readiness.md` | deploy-checker | Review phase |
 
-### ADRs (`/.sigil/specs/###-feature/adr/`)
+### ADRs (`/.dev-buddy/specs/###-feature/adr/`)
 
 | Artifact | Skill | Created When |
 |----------|-------|-------------|
 | `ADR-###-{slug}.md` | adr-writer | Plan phase (significant decisions) |
 
-### Learnings (`/.sigil/learnings/`)
+### Learnings (`/.dev-buddy/learnings/`)
 
 | Artifact | Skill | Location |
 |----------|-------|----------|
@@ -73,7 +73,7 @@
 | `decisions.md` | learning-capture | `active/` |
 | `{feature-id}.md` | learning-capture | `active/features/` |
 
-### Quick Flow (`/.sigil/specs/stories/`)
+### Quick Flow (`/.dev-buddy/specs/stories/`)
 
 | Artifact | Skill | Created When |
 |----------|-------|-------------|
@@ -84,7 +84,7 @@
 ## Directory Structure
 
 ```
-/.sigil/
+/.dev-buddy/
 ├── constitution.md
 ├── project-context.md
 ├── project-foundation.md

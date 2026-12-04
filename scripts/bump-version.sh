@@ -1,21 +1,21 @@
 #!/bin/bash
-# bump-version.sh — Bump version across all locations for a Sigil OS plugin.
+# bump-version.sh — Bump version across all locations for a Dev Buddy plugin.
 #
 # Updates a plugin's version in three locations atomically:
 #   1. <plugin>/.claude-plugin/plugin.json  →  "version": "X.Y.Z"
 #   2. .claude-plugin/marketplace.json      →  the matching plugin entry's "version"
-#   3. README.md                            →  version badge (only for sigil-plugin)
+#   3. README.md                            →  version badge (only for dev-buddy)
 #
 # Usage:
 #   bump-version.sh <plugin> <new-version>
 #   bump-version.sh --show               Display current version of each plugin and exit
 #   bump-version.sh --help               Show this usage
 #
-# <plugin> is:  sigil-plugin
+# <plugin> is:  dev-buddy
 # <new-version> is a semver string like 0.33.0 (no leading "v")
 #
 # Examples:
-#   scripts/bump-version.sh sigil-plugin 0.33.0
+#   scripts/bump-version.sh dev-buddy 0.33.0
 #   scripts/bump-version.sh --show
 #
 # Requires: jq
@@ -40,7 +40,7 @@ show_versions() {
     echo ""
     printf "  %-15s  %s\n" "Plugin" "Version"
     printf "  %-15s  %s\n" "---------------" "-------"
-    for plugin in sigil-plugin; do
+    for plugin in dev-buddy; do
         manifest="$REPO_ROOT/$plugin/.claude-plugin/plugin.json"
         if [ -f "$manifest" ]; then
             version=$(jq -r '.version' "$manifest")
@@ -75,8 +75,8 @@ NEW_VERSION="$2"
 
 # Validate plugin name
 case "$PLUGIN" in
-    sigil-plugin) ;;
-    *) echo "ERROR: unknown plugin '$PLUGIN' (use sigil-plugin)" >&2; exit 1 ;;
+    dev-buddy) ;;
+    *) echo "ERROR: unknown plugin '$PLUGIN' (use dev-buddy)" >&2; exit 1 ;;
 esac
 
 # Validate semver shape
@@ -128,9 +128,9 @@ jq --arg name "$PLUGIN_NAME_IN_MARKETPLACE" --arg v "$NEW_VERSION" \
 mv "$tmp" "$MARKETPLACE"
 echo "  updated: .claude-plugin/marketplace.json     [$PLUGIN_NAME_IN_MARKETPLACE] → $NEW_VERSION"
 
-# ---------- Update README badge (sigil-plugin only) ----------
+# ---------- Update README badge (dev-buddy only) ----------
 
-if [ "$PLUGIN" = "sigil-plugin" ]; then
+if [ "$PLUGIN" = "dev-buddy" ]; then
     README="$REPO_ROOT/README.md"
     if [ -f "$README" ]; then
         # Replace version badge like: [![Version](https://img.shields.io/badge/version-0.32.0-blue)]
@@ -149,6 +149,6 @@ echo ""
 echo "Bumped $PLUGIN: $OLD_VERSION → $NEW_VERSION"
 echo ""
 echo "Next steps:"
-echo "  1. Update $PLUGIN's CHANGELOG.md (or CHANGELOG.md at repo root for sigil-plugin)"
+echo "  1. Update $PLUGIN's CHANGELOG.md (or CHANGELOG.md at repo root for dev-buddy)"
 echo "  2. Commit the version bump together with the changelog entry"
 echo "  3. Tag the release after merge: git tag v$NEW_VERSION && git push --tags"

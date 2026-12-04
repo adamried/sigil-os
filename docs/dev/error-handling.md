@@ -1,12 +1,12 @@
 # Error Handling Protocol
 
-> Unified error taxonomy and recovery procedures across Sigil agents and skills.
+> Unified error taxonomy and recovery procedures across Dev Buddy agents and skills.
 
 ---
 
 ## Overview
 
-This document defines how errors are classified, communicated, and resolved throughout the Sigil workflow. Consistent error handling ensures:
+This document defines how errors are classified, communicated, and resolved throughout the Dev Buddy workflow. Consistent error handling ensures:
 
 - **Predictable behavior** when things go wrong
 - **Clear escalation paths** for human intervention

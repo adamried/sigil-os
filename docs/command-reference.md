@@ -1,6 +1,6 @@
 # Command Reference
 
-> Quick reference for all Sigil commands.
+> Quick reference for all Dev Buddy commands.
 
 ---
 
@@ -8,78 +8,78 @@
 
 | Command | Purpose | When to Use |
 |---------|---------|-------------|
-| `/sigil:draw` | **Unified entry point** — status, start, resume | Starting any workflow |
-| `/sigil:setup` | Initialize Sigil OS in a new project | First-time project setup |
-| `/sigil:dashboard` | Project status overview + suggested next action (read-only) | Quick check-in, no prompts |
-| `/sigil:status` | Detailed mid-workflow status view (read-only) | Long-running implementations |
-| `/sigil:continue` | Resume the current workflow | Terser alternative to `/sigil:draw continue` |
-| `/sigil:spec` | Write or manage a specification on its own | Spec-only work, no auto-pipeline |
-| `/sigil:tasks` | Decompose an existing plan into tasks | When `plan.md` exists and you want tasks |
-| `/sigil:review` | Run code or security review on demand | Reviewing changes outside the pipeline |
-| `/sigil:export` | Produce a stakeholder-friendly summary | Sharing progress with non-engineering audiences |
-| `/sigil:handoff` | Generate engineer review package | Ready for technical review |
-| `/sigil:constitution` | View or edit project rules | First-time setup or updates |
-| `/sigil:learn` | View, search, or review learnings | Reviewing institutional memory |
-| `/sigil:connect` | Connect project to shared context repo | Multi-project sharing setup |
-| `/sigil:profile` | Generate or view project profile | Describing your tech stack and APIs |
-| `/sigil:config` | View or change configuration (user track, execution mode, audit mode) | Adjusting Sigil's behavior |
-| `/sigil:audit` | View or manage the workflow audit log | Reviewing what happened in a workflow |
-| `/sigil:update` | Check for and install Sigil updates | Keeping Sigil current |
+| `/dev-buddy:build` | **Unified entry point** — status, start, resume | Starting any workflow |
+| `/dev-buddy:setup` | Initialize Dev Buddy in a new project | First-time project setup |
+| `/dev-buddy:dashboard` | Project status overview + suggested next action (read-only) | Quick check-in, no prompts |
+| `/dev-buddy:status` | Detailed mid-workflow status view (read-only) | Long-running implementations |
+| `/dev-buddy:continue` | Resume the current workflow | Terser alternative to `/dev-buddy:build continue` |
+| `/dev-buddy:spec` | Write or manage a specification on its own | Spec-only work, no auto-pipeline |
+| `/dev-buddy:tasks` | Decompose an existing plan into tasks | When `plan.md` exists and you want tasks |
+| `/dev-buddy:review` | Run code or security review on demand | Reviewing changes outside the pipeline |
+| `/dev-buddy:export` | Produce a stakeholder-friendly summary | Sharing progress with non-engineering audiences |
+| `/dev-buddy:handoff` | Generate engineer review package | Ready for technical review |
+| `/dev-buddy:constitution` | View or edit project rules | First-time setup or updates |
+| `/dev-buddy:learn` | View, search, or review learnings | Reviewing institutional memory |
+| `/dev-buddy:connect` | Connect project to shared context repo | Multi-project sharing setup |
+| `/dev-buddy:profile` | Generate or view project profile | Describing your tech stack and APIs |
+| `/dev-buddy:config` | View or change configuration (user track, execution mode, audit mode) | Adjusting Dev Buddy's behavior |
+| `/dev-buddy:audit` | View or manage the workflow audit log | Reviewing what happened in a workflow |
+| `/dev-buddy:update` | Check for and install Dev Buddy updates | Keeping Dev Buddy current |
 
 ---
 
 ## Command Flow
 
-`/sigil:draw` is the recommended entry point. It detects your project state and routes to the right phase automatically. All workflow phases (specification, clarification, planning, tasks, validation, review) are handled automatically by the orchestrator.
+`/dev-buddy:build` is the recommended entry point. It detects your project state and routes to the right phase automatically. All workflow phases (specification, clarification, planning, tasks, validation, review) are handled automatically by the orchestrator.
 
 ```
-/sigil:setup (one-time project setup)
+/dev-buddy:setup (one-time project setup)
         ↓
-/sigil:draw "description" (start a feature — all phases run automatically)
+/dev-buddy:build "description" (start a feature — all phases run automatically)
         ↓
     Specify → Clarify → Plan → Tasks → Implement → Validate → Review
         ↓
     Next-action prompt: build another feature, hand off, or wrap up
 ```
 
-After code review passes, Sigil offers your next step inline — including engineer handoff. You can also run `/sigil:handoff` independently at any time.
+After code review passes, Dev Buddy offers your next step inline — including engineer handoff. You can also run `/dev-buddy:handoff` independently at any time.
 
-You can use `/sigil:draw` or `/sigil:draw status` at any point to see where you are.
+You can use `/dev-buddy:build` or `/dev-buddy:build status` at any point to see where you are.
 
 ---
 
-## /sigil:draw
+## /dev-buddy:build
 
-The unified entry point for all Sigil workflows. This is the recommended way to interact with Sigil.
+The unified entry point for all Dev Buddy workflows. This is the recommended way to interact with Dev Buddy.
 
 ### Syntax
 
 ```
-/sigil:draw
-/sigil:draw "feature description"
-/sigil:draw PROJ-123
-/sigil:draw continue
-/sigil:draw status
-/sigil:draw help
+/dev-buddy:build
+/dev-buddy:build "feature description"
+/dev-buddy:build PROJ-123
+/dev-buddy:build continue
+/dev-buddy:build status
+/dev-buddy:build help
 ```
 
 ### Variants
 
 | Usage | What It Does |
 |-------|-------------|
-| `/sigil:draw` | Show status dashboard and suggest next action |
-| `/sigil:draw "description"` | Start building a new feature from your description |
-| `/sigil:draw PROJ-123` | Start from an external ticket (Jira, etc.) — fetches ticket details and routes by work type |
-| `/sigil:draw continue` | Resume where you left off |
-| `/sigil:draw status` | Show detailed workflow status |
-| `/sigil:draw help` | Show all available commands |
+| `/dev-buddy:build` | Show status dashboard and suggest next action |
+| `/dev-buddy:build "description"` | Start building a new feature from your description |
+| `/dev-buddy:build PROJ-123` | Start from an external ticket (Jira, etc.) — fetches ticket details and routes by work type |
+| `/dev-buddy:build continue` | Resume where you left off |
+| `/dev-buddy:build status` | Show detailed workflow status |
+| `/dev-buddy:build help` | Show all available commands |
 
 ### What It Does
 
-1. Runs a **preflight check** to verify Sigil is installed correctly
+1. Runs a **preflight check** to verify Dev Buddy is installed correctly
 2. Loads your project context from `project-context.md`
 3. If shared context is active and your constitution has inherited standards, **pulls the latest standards** and refreshes them in your constitution. Flags any conflicts based on enforcement levels (required standards block, recommended standards warn).
-4. **Checks for expired overrides** in `/.sigil/waivers.md` and warns about any that need attention.
+4. **Checks for expired overrides** in `/.dev-buddy/waivers.md` and warns about any that need attention.
 5. Detects your current workflow state
 6. Routes to the appropriate action:
    - No active workflow → Suggests starting one
@@ -94,7 +94,7 @@ The unified entry point for all Sigil workflows. This is the recommended way to 
    - If the feature came from a ticket, **automatically updates the ticket** with a summary and status transition
    - Presents a **next-action prompt**:
      - **Build another feature** — start a new spec immediately
-     - **Hand off to an engineer** — generate a review package inline (same as `/sigil:handoff`)
+     - **Hand off to an engineer** — generate a review package inline (same as `/dev-buddy:handoff`)
      - **Update ticket and close** — (if ticket-driven) update the originating ticket
      - **Done for now** — wrap up the session
 
@@ -104,28 +104,28 @@ You don't need to remember the exact syntax. These all work:
 
 | Instead of... | You can say... |
 |---------------|----------------|
-| `/sigil:draw "Add login"` | "I want to add user login" |
-| `/sigil:draw PROJ-123` | "Work on PROJ-123" or "Pick up PROJ-123" |
-| `/sigil:draw status` | "What's the progress?" |
-| `/sigil:draw continue` | "Keep going" or "Next step" |
-| `/sigil:draw help` | "What can you do?" |
+| `/dev-buddy:build "Add login"` | "I want to add user login" |
+| `/dev-buddy:build PROJ-123` | "Work on PROJ-123" or "Pick up PROJ-123" |
+| `/dev-buddy:build status` | "What's the progress?" |
+| `/dev-buddy:build continue` | "Keep going" or "Next step" |
+| `/dev-buddy:build help` | "What can you do?" |
 
 ### When to Use
 
-- **Every time you start a session** — `/sigil:draw` orients you
-- **Starting a new feature** — `/sigil:draw "your description"`
-- **Returning after a break** — `/sigil:draw continue`
+- **Every time you start a session** — `/dev-buddy:build` orients you
+- **Starting a new feature** — `/dev-buddy:build "your description"`
+- **Returning after a break** — `/dev-buddy:build continue`
 
 ---
 
-## /sigil:constitution
+## /dev-buddy:constitution
 
 View or edit your project's rules and standards.
 
 ### Syntax
 
 ```
-/sigil:constitution
+/dev-buddy:constitution
 ```
 
 ### What It Does
@@ -135,7 +135,7 @@ View or edit your project's rules and standards.
 
 ### First-Time Setup
 
-When you run `/sigil:constitution` for the first time, Sigil asks about:
+When you run `/dev-buddy:constitution` for the first time, Dev Buddy asks about:
 
 1. **Technology Stack** — What languages and frameworks to use
 2. **Code Standards** — Naming conventions and style rules
@@ -148,7 +148,7 @@ When you run `/sigil:constitution` for the first time, Sigil asks about:
 ### Example Session
 
 ```
-Sigil: Let's set up your project constitution.
+Dev Buddy: Let's set up your project constitution.
 I'll ask a few questions about your preferences.
 
 What programming language will this project use?
@@ -198,14 +198,14 @@ The constitution ensures:
 
 ---
 
-## /sigil:handoff
+## /dev-buddy:handoff
 
 Generate a package for engineer review.
 
 ### Syntax
 
 ```
-/sigil:handoff
+/dev-buddy:handoff
 ```
 
 ### What It Does
@@ -263,31 +263,31 @@ Generate a package for engineer review.
 
 ### Plain-Language Summary
 
-Sigil provides a summary you can copy:
+Dev Buddy provides a summary you can copy:
 
 > "This package has everything needed to review the contact form feature. It includes what we asked for, how it was built, and what the automated checks found. Please let me know if anything needs changing before we go live."
 
 ---
 
-## /sigil:learn
+## /dev-buddy:learn
 
 View, search, or review project learnings.
 
 ### Syntax
 
 ```
-/sigil:learn
-/sigil:learn --review
-/sigil:learn --search "query"
+/dev-buddy:learn
+/dev-buddy:learn --review
+/dev-buddy:learn --search "query"
 ```
 
 ### Variants
 
 | Usage | What It Does |
 |-------|-------------|
-| `/sigil:learn` | Show current learnings summary |
-| `/sigil:learn --review` | Start interactive review and cleanup session |
-| `/sigil:learn --search "query"` | Search learnings for specific topics |
+| `/dev-buddy:learn` | Show current learnings summary |
+| `/dev-buddy:learn --review` | Start interactive review and cleanup session |
+| `/dev-buddy:learn --search "query"` | Search learnings for specific topics |
 
 ### What It Does
 
@@ -322,40 +322,40 @@ View, search, or review project learnings.
 
 ---
 
-## /sigil:connect
+## /dev-buddy:connect
 
 Connect your project to a shared context repository for cross-project learnings.
 
 ### Syntax
 
 ```
-/sigil:connect
-/sigil:connect org/repo
+/dev-buddy:connect
+/dev-buddy:connect org/repo
 ```
 
 ### Variants
 
 | Usage | What It Does |
 |-------|-------------|
-| `/sigil:connect` | Start the guided setup wizard (3 steps) |
-| `/sigil:connect org/repo` | Connect directly to a specific shared repo |
+| `/dev-buddy:connect` | Start the guided setup wizard (3 steps) |
+| `/dev-buddy:connect org/repo` | Connect directly to a specific shared repo |
 
 ### What It Does
 
 1. Checks that GitHub MCP is available
 2. Validates access to the shared repository
 3. Scaffolds the repo structure if empty (learnings, profiles, shared-standards)
-4. Creates a local connection file at `~/.sigil/registry.json`
+4. Creates a local connection file at `~/.dev-buddy/registry.json`
 5. Discovers shared standards (with enforcement levels) and applies them to your constitution — required standards are auto-applied, recommended standards ask for confirmation
 6. Discovers external tool integrations (e.g., Jira adapter) and imports org-level defaults
 
 ### After Connecting
 
-- Learnings sync automatically when you use `/sigil:learn`
+- Learnings sync automatically when you use `/dev-buddy:learn`
 - Latest shared context loads automatically at session start
 - A "what's new" summary shows entries added since your last session
 - Shared standards refresh automatically at each session start
-- External tool adapters are available for ticket-driven workflows (e.g., `/sigil:draw PROJ-123`)
+- External tool adapters are available for ticket-driven workflows (e.g., `/dev-buddy:build PROJ-123`)
 
 ### When to Use
 
@@ -365,7 +365,7 @@ Connect your project to a shared context repository for cross-project learnings.
 
 ### Disconnecting
 
-Remove the project's entry from `~/.sigil/registry.json` or delete the file. No separate disconnect command is needed.
+Remove the project's entry from `~/.dev-buddy/registry.json` or delete the file. No separate disconnect command is needed.
 
 ### Related
 
@@ -374,23 +374,23 @@ Remove the project's entry from `~/.sigil/registry.json` or delete the file. No 
 
 ---
 
-## /sigil:profile
+## /dev-buddy:profile
 
 Generate or view your project's profile — a description of your tech stack, exposed APIs, and consumed dependencies.
 
 ### Syntax
 
 ```
-/sigil:profile
-/sigil:profile --view
+/dev-buddy:profile
+/dev-buddy:profile --view
 ```
 
 ### Variants
 
 | Usage | What It Does |
 |-------|-------------|
-| `/sigil:profile` | Interactive profile generation (or update if one exists) |
-| `/sigil:profile --view` | Display the current project profile |
+| `/dev-buddy:profile` | Interactive profile generation (or update if one exists) |
+| `/dev-buddy:profile --view` | Display the current project profile |
 
 ### What It Does
 
@@ -399,7 +399,7 @@ Generate or view your project's profile — a description of your tech stack, ex
 3. Asks for a short project description
 4. Optionally asks what APIs or events your project exposes and consumes
 5. Optionally asks about databases, auth model, domain glossary, and project structure (Steps 7a–7e)
-6. Generates `.sigil/project-profile.yaml`
+6. Generates `.dev-buddy/project-profile.yaml`
 7. If connected to shared context, publishes the profile for sibling projects to see
 
 ### Profile Sections
@@ -428,10 +428,10 @@ Generate or view your project's profile — a description of your tech stack, ex
 ### Example
 
 ```
-/sigil:profile
+/dev-buddy:profile
 ```
 
-**Sigil responds:**
+**Dev Buddy responds:**
 ```
 Project Profile Setup
 ==============================
@@ -448,7 +448,7 @@ Look right? [Y/n]: y
 What does this project do? (1-2 sentences)
 > Customer-facing web application for product catalog and checkout
 
-Profile saved: .sigil/project-profile.yaml
+Profile saved: .dev-buddy/project-profile.yaml
 Published to shared repo: profiles/web-app.yaml
 ```
 
@@ -460,74 +460,74 @@ Published to shared repo: profiles/web-app.yaml
 
 ### Related
 
-- `/sigil:connect` — Connect to a shared repo to share profiles across projects
+- `/dev-buddy:connect` — Connect to a shared repo to share profiles across projects
 
 ---
 
-## /sigil:setup
+## /dev-buddy:setup
 
-Initialize Sigil OS in a new project.
+Initialize Dev Buddy in a new project.
 
 ### Syntax
 
 ```
-/sigil:setup
+/dev-buddy:setup
 ```
 
 ### What It Does
 
-1. Creates the `.sigil/` directory structure
-2. Asks your role (Product/Business or Engineering/Technical) and saves to `.sigil/config.yaml`
+1. Creates the `.dev-buddy/` directory structure
+2. Asks your role (Product/Business or Engineering/Technical) and saves to `.dev-buddy/config.yaml`
 3. Asks about shared context — if you work across multiple projects, connects to a shared repo and discovers organizational standards
 4. Runs the constitution writer to set up project principles (with shared standards applied automatically if available)
 5. Optionally generates a project profile
-6. Creates `SIGIL.md` with enforcement rules
+6. Creates `DEV-BUDDY.md` with enforcement rules
 7. Adds a pointer to `CLAUDE.md`
 
 ### When to Use
 
-- First time using Sigil in a project
-- When `/sigil:draw` detects no `.sigil/` directory and recommends setup
+- First time using Dev Buddy in a project
+- When `/dev-buddy:build` detects no `.dev-buddy/` directory and recommends setup
 
 ### What You Get
 
 After setup completes:
 
 ```
-.sigil/
+.dev-buddy/
 ├── config.yaml        ← Your personal settings (gitignored)
 ├── constitution.md    ← Your project's rules
 ├── project-context.md ← Workflow state tracker
 └── learnings/         ← Empty, ready for use
-SIGIL.md               ← Enforcement rules
+DEV-BUDDY.md               ← Enforcement rules
 CLAUDE.md              ← Updated with pointer
 ```
 
 ---
 
-## /sigil:config
+## /dev-buddy:config
 
-View or change your project's Sigil configuration.
+View or change your project's Dev Buddy configuration.
 
 ### Syntax
 
 ```
-/sigil:config
-/sigil:config set <key> <value>
-/sigil:config reset
+/dev-buddy:config
+/dev-buddy:config set <key> <value>
+/dev-buddy:config reset
 ```
 
 ### Variants
 
 | Usage | What It Does |
 |-------|-------------|
-| `/sigil:config` | Show current settings and offer to change them |
-| `/sigil:config set user_track technical` | Switch to technical mode |
-| `/sigil:config set user_track non-technical` | Switch to non-technical mode |
-| `/sigil:config set execution_mode directed` | Enable directed execution (technical track only) |
-| `/sigil:config set audit_mode true` | Enable workflow audit logging |
-| `/sigil:config set audit_mode false` | Disable workflow audit logging |
-| `/sigil:config reset` | Reset all settings to defaults |
+| `/dev-buddy:config` | Show current settings and offer to change them |
+| `/dev-buddy:config set user_track technical` | Switch to technical mode |
+| `/dev-buddy:config set user_track non-technical` | Switch to non-technical mode |
+| `/dev-buddy:config set execution_mode directed` | Enable directed execution (technical track only) |
+| `/dev-buddy:config set audit_mode true` | Enable workflow audit logging |
+| `/dev-buddy:config set audit_mode false` | Disable workflow audit logging |
+| `/dev-buddy:config reset` | Reset all settings to defaults |
 
 ### Settings
 
@@ -535,7 +535,7 @@ View or change your project's Sigil configuration.
 |---------|---------|---------|-----------------|
 | **User Track** | `non-technical`, `technical` | `non-technical` | Communication style, question depth, detail level |
 | **Execution Mode** | `automatic`, `directed` | `automatic` | How specialists are selected (directed requires technical track) |
-| **Audit Mode** | `true`, `false` | `false` | Whether workflow events are logged to `.sigil/audit-log.md` |
+| **Audit Mode** | `true`, `false` | `false` | Whether workflow events are logged to `.dev-buddy/audit-log.md` |
 
 ### User Track Details
 
@@ -559,31 +559,31 @@ View or change your project's Sigil configuration.
 
 ---
 
-## /sigil:audit
+## /dev-buddy:audit
 
 View or manage the workflow audit log.
 
 ### Syntax
 
 ```
-/sigil:audit
-/sigil:audit full
-/sigil:audit session
-/sigil:audit clear
+/dev-buddy:audit
+/dev-buddy:audit full
+/dev-buddy:audit session
+/dev-buddy:audit clear
 ```
 
 ### Variants
 
 | Usage | What It Does |
 |-------|-------------|
-| `/sigil:audit` | Show summary of the most recent workflow session |
-| `/sigil:audit full` | Show the complete audit log (all sessions) |
-| `/sigil:audit session` | Show details for the current/most recent session only |
-| `/sigil:audit clear` | Archive the current log and start fresh |
+| `/dev-buddy:audit` | Show summary of the most recent workflow session |
+| `/dev-buddy:audit full` | Show the complete audit log (all sessions) |
+| `/dev-buddy:audit session` | Show details for the current/most recent session only |
+| `/dev-buddy:audit clear` | Archive the current log and start fresh |
 
 ### What It Does
 
-1. Reads the audit log at `.sigil/audit-log.md`
+1. Reads the audit log at `.dev-buddy/audit-log.md`
 2. Displays workflow events — which phases ran, in what order, what decisions were made
 3. Adapts detail level to your user track (plain language for non-technical, agent/skill names for technical)
 
@@ -592,10 +592,10 @@ View or manage the workflow audit log.
 Audit mode must be enabled first:
 
 ```
-/sigil:config set audit_mode true
+/dev-buddy:config set audit_mode true
 ```
 
-Once enabled, every `/sigil:draw` workflow automatically logs events. Disable with `/sigil:config set audit_mode false`.
+Once enabled, every `/dev-buddy:build` workflow automatically logs events. Disable with `/dev-buddy:config set audit_mode false`.
 
 ### When to Use
 
@@ -605,18 +605,18 @@ Once enabled, every `/sigil:draw` workflow automatically logs events. Disable wi
 
 ### Related
 
-- `/sigil:config` — Enable/disable audit mode
+- `/dev-buddy:config` — Enable/disable audit mode
 
 ---
 
-## /sigil:update
+## /dev-buddy:update
 
-Check for and install Sigil OS updates.
+Check for and install Dev Buddy updates.
 
 ### Syntax
 
 ```
-/sigil:update
+/dev-buddy:update
 ```
 
 ### What It Does
@@ -634,7 +634,7 @@ Check for and install Sigil OS updates.
 ### Expected Output
 
 ```markdown
-## Sigil OS Update Check
+## Dev Buddy Update Check
 
 Current version: X.Y.Z
 Latest version: X.Y.Z+1
@@ -651,40 +651,40 @@ Run the update? (Y/n)
 
 | Command | Purpose | Example |
 |---------|---------|---------|
-| `/sigil:draw` | Entry point — status + routing | `/sigil:draw "Add user login"` |
-| `/sigil:setup` | Initialize project | `/sigil:setup` |
-| `/sigil:handoff` | Engineer review | `/sigil:handoff` |
-| `/sigil:constitution` | Set project rules | `/sigil:constitution` |
-| `/sigil:learn` | View/review learnings | `/sigil:learn --review` |
-| `/sigil:connect` | Shared context setup | `/sigil:connect org/repo` |
-| `/sigil:profile` | Project profile | `/sigil:profile --view` |
-| `/sigil:config` | Configure Sigil | `/sigil:config set user_track technical` |
-| `/sigil:audit` | View audit log | `/sigil:audit` |
-| `/sigil:update` | Check for updates | `/sigil:update` |
+| `/dev-buddy:build` | Entry point — status + routing | `/dev-buddy:build "Add user login"` |
+| `/dev-buddy:setup` | Initialize project | `/dev-buddy:setup` |
+| `/dev-buddy:handoff` | Engineer review | `/dev-buddy:handoff` |
+| `/dev-buddy:constitution` | Set project rules | `/dev-buddy:constitution` |
+| `/dev-buddy:learn` | View/review learnings | `/dev-buddy:learn --review` |
+| `/dev-buddy:connect` | Shared context setup | `/dev-buddy:connect org/repo` |
+| `/dev-buddy:profile` | Project profile | `/dev-buddy:profile --view` |
+| `/dev-buddy:config` | Configure Dev Buddy | `/dev-buddy:config set user_track technical` |
+| `/dev-buddy:audit` | View audit log | `/dev-buddy:audit` |
+| `/dev-buddy:update` | Check for updates | `/dev-buddy:update` |
 
 ### Typical Workflow
 
 ```
-1. /sigil:setup (one-time project setup)
-2. /sigil:draw "feature description" (all phases run automatically)
-3. /sigil:draw (check progress anytime)
-4. /sigil:draw continue (resume after a break)
-5. /sigil:handoff (before deployment)
+1. /dev-buddy:setup (one-time project setup)
+2. /dev-buddy:build "feature description" (all phases run automatically)
+3. /dev-buddy:build (check progress anytime)
+4. /dev-buddy:build continue (resume after a break)
+5. /dev-buddy:handoff (before deployment)
 ```
 
 ### Retired Commands
 
-These commands have been removed. Use `/sigil:draw` instead — it handles all workflow phases automatically.
+These commands have been removed. Use `/dev-buddy:build` instead — it handles all workflow phases automatically.
 
 | Old Command | What to Use Instead |
 |-------------|-------------------|
-| `sigil-spec` | `/sigil:draw "description"` |
-| `sigil-clarify` | `/sigil:draw continue` (auto-invoked) |
-| `sigil-plan` | `/sigil:draw continue` (auto-invoked) |
-| `sigil-tasks` | `/sigil:draw continue` (auto-invoked) |
+| `sigil-spec` | `/dev-buddy:build "description"` |
+| `sigil-clarify` | `/dev-buddy:build continue` (auto-invoked) |
+| `sigil-plan` | `/dev-buddy:build continue` (auto-invoked) |
+| `sigil-tasks` | `/dev-buddy:build continue` (auto-invoked) |
 | `sigil-validate` | Runs automatically after each task |
 | `sigil-review` | Runs automatically after all tasks pass |
-| `sigil-status` | `/sigil:draw` or `/sigil:draw status` |
+| `sigil-status` | `/dev-buddy:build` or `/dev-buddy:build status` |
 | `sigil-prime` | Context loads automatically at session start |
 
 ---

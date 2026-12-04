@@ -1,16 +1,16 @@
 # MCP Integration Guide
 
-> Connect Sigil to external tools like Jira, Slack, and Confluence.
+> Connect Dev Buddy to external tools like Jira, Slack, and Confluence.
 
-> **Audience:** This guide is for advanced users and developers who want to connect Sigil to external services.
+> **Audience:** This guide is for advanced users and developers who want to connect Dev Buddy to external services.
 
 ---
 
 ## Overview
 
-Sigil can connect to external tools through **MCP** (Model Context Protocol — a standard way to link AI assistants to outside services). These connections are **optional**. Sigil works fully without them.
+Dev Buddy can connect to external tools through **MCP** (Model Context Protocol — a standard way to link AI assistants to outside services). These connections are **optional**. Dev Buddy works fully without them.
 
-MCP lets Claude access project trackers, wikis, chat tools, and more. You add a connection once, and Sigil uses it automatically during your workflow.
+MCP lets Claude access project trackers, wikis, chat tools, and more. You add a connection once, and Dev Buddy uses it automatically during your workflow.
 
 ---
 
@@ -30,7 +30,7 @@ MCP lets Claude access project trackers, wikis, chat tools, and more. You add a 
 
 ## Jira Integration
 
-Sigil's Jira integration does more than sync tasks — it reads your tickets and routes them to the right workflow automatically. A Story with acceptance criteria goes directly to implementation; a chore labeled `tech-debt` goes to Quick Flow.
+Dev Buddy's Jira integration does more than sync tasks — it reads your tickets and routes them to the right workflow automatically. A Story with acceptance criteria goes directly to implementation; a chore labeled `tech-debt` goes to Quick Flow.
 
 ### Prerequisites
 
@@ -59,7 +59,7 @@ Option B — Raw API response (any user):
 
 ### Step 2: Copy the Config Template
 
-Copy `sigil-plugin/integrations/jira.yaml` to your shared context repo:
+Copy `dev-buddy/integrations/jira.yaml` to your shared context repo:
 
 ```
 your-org/platform-context/
@@ -67,7 +67,7 @@ your-org/platform-context/
     └── jira.yaml
 ```
 
-Or inline it under `integrations.jira:` in `.sigil/config.yaml` for project-specific overrides.
+Or inline it under `integrations.jira:` in `.dev-buddy/config.yaml` for project-specific overrides.
 
 ### Step 3: Fill In Your Values
 
@@ -85,15 +85,15 @@ Also update `status_mapping` if your statuses don't match the defaults, and add 
 ### Step 4: Push and Test
 
 1. Commit and push `integrations/jira.yaml` to your shared context repo
-2. Run `/sigil:draw PROJ-123` with a real ticket key
-3. Sigil will show which workflow it selected:
+2. Run `/dev-buddy:build PROJ-123` with a real ticket key
+3. Dev Buddy will show which workflow it selected:
    - Maintenance ticket → Quick Flow
    - Story with AC → Implement-Ready chain
    - Feature/Bug → Standard track
 
 ### Understanding Ticket Routing
 
-When you run `/sigil:draw PROJ-123`, Sigil categorizes the ticket:
+When you run `/dev-buddy:build PROJ-123`, Dev Buddy categorizes the ticket:
 
 | Category | When | Workflow |
 |----------|------|----------|
@@ -102,7 +102,7 @@ When you run `/sigil:draw PROJ-123`, Sigil categorizes the ticket:
 | `bug` | Bug/Defect type | Standard track (capped, no Enterprise) |
 | `feature` / `enhancement` | Everything else | Normal routing via complexity assessment |
 
-**What `pre-decomposed` means:** When a story already has acceptance criteria written out in Jira, Sigil treats it as ready to implement without going through the full spec-writing and clarification phases. The AC becomes the spec, and the story is treated as a single task.
+**What `pre-decomposed` means:** When a story already has acceptance criteria written out in Jira, Dev Buddy treats it as ready to implement without going through the full spec-writing and clarification phases. The AC becomes the spec, and the story is treated as a single task.
 
 **What `maintenance` means:** Maintenance work skips the spec phase entirely and goes straight to Quick Flow — a lighter, faster workflow for chores, refactors, and tech debt.
 
@@ -110,7 +110,7 @@ When you run `/sigil:draw PROJ-123`, Sigil categorizes the ticket:
 
 If your team works across multiple repos, the `load-team-config` hook can automatically detect which team is working on a repo and set routing defaults.
 
-**Setup:** Create `.sigil/team-config.yaml`:
+**Setup:** Create `.dev-buddy/team-config.yaml`:
 
 ```yaml
 teams:
@@ -124,7 +124,7 @@ teams:
     board_id: "456"
 ```
 
-The hook runs at session start, matches the current repo name against the patterns, and writes `sigil_team`, `sigil_team_id`, and `sigil_board_id` to `.sigil/config.yaml`. These values are then available to Jira queries and status reporting.
+The hook runs at session start, matches the current repo name against the patterns, and writes `dev_buddy_team`, `dev_buddy_team_id`, and `dev_buddy_board_id` to `.dev-buddy/config.yaml`. These values are then available to Jira queries and status reporting.
 
 **Pattern matching:** Patterns use glob syntax — `*` matches any characters. Matches are checked against both the repo name and the git remote URL.
 
@@ -165,7 +165,7 @@ Publish specifications and documentation to your team wiki automatically.
 
 **Without MCP:**
 ```
-Spec created → /.sigil/specs/###/spec.md (local only)
+Spec created → /.dev-buddy/specs/###/spec.md (local only)
 Team access → Must check repository
 ```
 
@@ -224,7 +224,7 @@ Architect researches → Direct access to indexed documentation
 
 ### Purpose
 
-Trigger and monitor deployment pipelines from Sigil.
+Trigger and monitor deployment pipelines from Dev Buddy.
 
 ### Integration Points
 
@@ -329,12 +329,12 @@ Access application error data during QA and debugging.
 
 You should now see the service listed when you check your MCP connections.
 
-### Sigil-Specific Configuration
+### Dev Buddy-Specific Configuration
 
 Add MCP preferences to your project context:
 
 ```markdown
-<!-- /.sigil/project-context.md -->
+<!-- /.dev-buddy/project-context.md -->
 
 ## MCP Integrations
 
@@ -349,7 +349,7 @@ Add MCP preferences to your project context:
 
 ## Behavior Without MCP
 
-Sigil is designed to work fully without MCP integrations:
+Dev Buddy is designed to work fully without MCP integrations:
 
 | Feature | Without MCP | With MCP |
 |---------|-------------|----------|
@@ -368,7 +368,7 @@ Sigil is designed to work fully without MCP integrations:
 ### How Data Flows
 
 ```
-Sigil → MCP Server → External Service
+Dev Buddy → MCP Server → External Service
             ↑
      Credentials required
 ```
