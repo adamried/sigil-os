@@ -61,7 +61,7 @@ move() {
 
 rewrite() {
     # rewrite <file> <label>: old paths, command names, and config keys to the new ones.
-    # `.sigil-os` (the legacy global install) is left alone on purpose.
+    # Only the exact folder name is rewritten. A longer name such as `.sigil-other` is left alone.
     [ -f "$1" ] || return 0
     local tmp
     tmp="$(mktemp)"

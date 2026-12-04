@@ -1,140 +1,73 @@
-# Migration Guide: Global Installation to Plugin
+# Migration Guide: Prism OS Global Install to the Dev Buddy Plugin
 
-> **Sunset Notice:** The global `install-global.sh` installation method is no longer supported as of v2.0.0. All users should migrate to the plugin architecture described below.
+This guide applies only if you ran `install-global.sh` in early 2026, when this project was called Prism OS. That installer shipped from 2026-01-26 to 2026-02-05. If you have only ever used the Claude Code plugin, you do not need this page.
 
-This guide is for people who installed Sigil OS, the old name for Dev Buddy, with the global `install-global.sh` script. It moves you to the Claude Code plugin. The paths in Step 1 keep their old names on purpose: they are what is on your machine.
-
-## Overview
-
-In v2.0 the project moved from a shell-script-based installation to a Claude Code plugin. This provides:
-
-- **Automatic enforcement** via lifecycle hooks (no more relying on Claude following instructions)
-- **Standard distribution** via Claude Code's plugin marketplace
-- **Easy updates** via `claude plugin update dev-buddy@dev-buddy`
-- **Team distribution** via project-scoped plugin configuration
-
-## Prerequisites
-
-- Claude Code v1.0+ with plugin support
-- Existing Sigil OS global installation (optional, for migration)
-
-## Migration Steps
-
-### Step 1: Uninstall Global Installation (if present)
-
-If you have an existing global installation:
+Not sure? You have the global install if either of these exists:
 
 ```bash
-# Run the uninstall command
-~/.sigil-os/install-global.sh --uninstall
-
-# Or manually remove:
-rm -rf ~/.claude/agents/
-rm -rf ~/.claude/skills/
-rm -rf ~/.claude/chains/
-rm -rf ~/.claude/commands/
-rm -f ~/.claude/.sigil-version
-rm -rf ~/.sigil-os/
+ls -d ~/.prism-os ~/.claude/.prism-version
 ```
 
-**Note:** This removes the old global components. Your project files in `.sigil/` are not touched here. Step 3 renames them.
+## What the Installer Left Behind
 
-### Step 2: Install the Plugin
+| Location | What it is |
+|----------|------------|
+| `~/.claude/commands/`, `agents/`, `skills/`, `chains/` | Prism OS files, **mixed in with your own** commands, agents, and skills |
+| `~/.claude/CLAUDE.md` | A section between `# PRISM-OS-START` and `# PRISM-OS-END` |
+| `~/.claude/.prism-version` | The installed version |
+| `~/.claude/.prism-backups/` | Backups the installer made of **your own** files before each install |
+| `~/.prism-os/` | The installer's source folder |
+| `~/.prism/` | Shared-context registry and cache from that version |
+
+> **Do not delete the shared folders.** Earlier versions of this guide, and the old installer's own `--uninstall`, removed `~/.claude/agents/`, `~/.claude/skills/`, `~/.claude/chains/`, and `~/.claude/commands/` whole. Those folders hold every personal command, agent, and skill you have, not only Prism OS files. Use the steps below instead. Do not run `~/.prism-os/install-global.sh --uninstall`.
+
+## Step 1: Install the Plugin
 
 ```bash
-# Add marketplace and install
 claude plugin marketplace add adamried/dev-buddy
 claude plugin install dev-buddy@dev-buddy
 ```
 
-### Step 3: Rename the Project Files
+## Step 2: Preview the Cleanup
 
-Start a new Claude Code session in your project:
+In a Claude Code session, run `/dev-buddy:update`. It detects the old install and shows a preview. Or run the script yourself. Without options it changes nothing:
 
 ```bash
-cd your-project
-claude
+bash <plugin-folder>/scripts/remove-legacy-global-install.sh
 ```
 
-Then run:
-```
-/dev-buddy:migrate
-```
+The preview sorts everything into groups:
 
-This renames `.sigil/` to `.dev-buddy/` and `SIGIL.md` to `DEV-BUDDY.md`, updates the pointer line in `CLAUDE.md`, and refreshes the rules file. See the [Sigil OS migration guide](migration-from-sigil.md) for details.
+| Group | What it means | What happens |
+|-------|---------------|--------------|
+| Verified installer files | The file's path **and** its contents match a file the installer shipped | Removed in Step 3 |
+| Left in place: contents differ | The name matches an installer file but the contents do not. You edited it, or it is your own file with the same name | Never removed |
+| Left in place: for you to check | `~/.prism-os/`, `~/.prism/`, `~/.claude/.prism-backups/` | Never removed |
+| Not touched | Every other file, and every folder | Never removed |
 
-### Step 4: Verify Installation
+Verification uses a list of content hashes for every file version the installer ever shipped (`scripts/legacy-global-manifest.txt`). A file is not removed because of its name.
 
-```
-/dev-buddy:build status
-```
+## Step 3: Apply
 
-You should see the Dev Buddy status dashboard.
-
-## What Stays the Same
-
-The contents of these project files are **not affected** by the migration. Only the folder name changes:
-
-| Directory | Purpose | Migration Impact |
-|-----------|---------|------------------|
-| `.dev-buddy/constitution.md` | Project principles | No change |
-| `.dev-buddy/project-context.md` | Workflow state | No change |
-| `.dev-buddy/learnings/` | Captured learnings | No change |
-| `.dev-buddy/specs/` | Feature specifications | No change |
-
-## What Changes
-
-| Before (v1.x) | After (v2.0) |
-|---------------|--------------|
-| Components at `~/.claude/` | Components in plugin |
-| Manual preflight check | Automatic via SessionStart hook |
-| Git-based updates | Plugin marketplace updates |
-| `install-global.sh` | `claude plugin install` |
-| Instruction-based enforcement | Hook-based enforcement |
-
-## Team Installation
-
-For teams, add Dev Buddy to your project's plugin configuration:
-
-**`.claude/settings.json`** (committed to repo):
-```json
-{
-  "plugins": {
-    "dev-buddy": {
-      "enabled": true,
-      "version": "2.1.2"
-    }
-  }
-}
-```
-
-Team members will automatically have Dev Buddy installed when they open the project in Claude Code.
-
-## Troubleshooting
-
-### "Plugin not found" error
-
-Ensure Claude Code v1.0+ is installed and plugin support is enabled:
 ```bash
-claude --version
+bash <plugin-folder>/scripts/remove-legacy-global-install.sh --apply
 ```
 
-### Old enforcement rules still appearing
+This removes the verified files, the version file, and the Prism OS section of `~/.claude/CLAUDE.md`. A copy of `CLAUDE.md` is saved beside it as `CLAUDE.md.before-prism-cleanup` first. A subfolder the installer created is removed only if it is now empty.
 
-If `DEV-BUDDY.md` shows old rules, run `/dev-buddy:build` to trigger the automatic update, or manually delete `DEV-BUDDY.md` to regenerate it.
+Running it again is safe. It reports what is left and removes nothing more.
 
-### Skills not invoking correctly
+## Step 4: Review What Was Left
 
-Verify the plugin is installed:
-```bash
-claude plugin list
-```
+- **Files whose contents differ.** Open each one. If it is an installer file you edited and no longer want, delete it yourself. If it is yours, keep it.
+- **`~/.claude/.prism-backups/`.** These are copies of your own files from before the install. Check them before deleting.
+- **`~/.prism-os/` and `~/.prism/`.** Delete them yourself once you are sure you have no local changes there.
 
-Should show `dev-buddy` in the installed plugins.
+## Projects From That Version
 
-### Hook scripts not running
+A project set up with Prism OS has a `PRISM.md` file and a `memory/` folder. `/dev-buddy:migrate` does not convert those. It handles projects set up as Sigil OS, which have `.sigil/` and `SIGIL.md`. For a Prism OS project, run `/dev-buddy:setup` to start fresh and copy over what you need from `memory/`.
 
-Check that hooks are enabled in your Claude Code settings and that the hook scripts are executable.
+For a Sigil OS project, see the [Sigil OS migration guide](migration-from-sigil.md).
 
 ## Getting Help
 

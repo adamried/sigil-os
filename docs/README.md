@@ -16,7 +16,7 @@ Start here if you use Dev Buddy to build features, manage projects, or work with
 | [Troubleshooting](troubleshooting.md) | Common issues and solutions | Something went wrong |
 | [Glossary](glossary.md) | Plain-English term definitions | You see an unfamiliar term |
 | [Migration from Sigil OS](migration-from-sigil.md) | Renaming an existing project to Dev Buddy | You used this plugin when it was called Sigil OS |
-| [Migration from Global](migration-from-global.md) | Migrating from the v1.x global install | You used Sigil OS before v2.0 |
+| [Migration from Global](migration-from-global.md) | Removing the early-2026 Prism OS global install safely | You ran `install-global.sh` when this project was called Prism OS |
 
 ### Reading Order (New Users)
 

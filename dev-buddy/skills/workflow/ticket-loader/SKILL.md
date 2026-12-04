@@ -104,9 +104,9 @@ Map the ticket's issue type and labels to a Dev Buddy work category:
 - `feature` → full pipeline (no override)
 - `enhancement` → standard assessment
 
-### Step 4b: Tickets Written by PO Buddy
+### Step 4b: Structured Tickets (Including Tickets Written by PO Buddy)
 
-Runs only when the adapter returned a `po_ticket` (see the adapter's Fetch Ticket protocol). These tickets come from an approved PRD, so their content is a set of product decisions, not a starting point for new ones.
+Runs only when the adapter returned a `po_ticket` (see the adapter's Fetch Ticket protocol). Every other ticket, and every plain-text feature description, skips this step. Dev Buddy works the same with or without PO Buddy.
 
 1. **Design check.** Read `po_ticket.design_state`:
    - `ready`, `not_needed`, or `not_stated` → continue.
@@ -117,7 +117,7 @@ Runs only when the adapter returned a `po_ticket` (see the adapter's Fetch Ticke
    - `Design references:` journey and frame links
    - `Out of scope (do not build):` the items with their reasons
    - `Done when:` the exit criteria
-4. **Routing hint.** Set `routing_hints.spec_is_approved: true`.
+4. **Routing hint.** Set `routing_hints.spec_is_approved: true` only when `po_ticket.from_prd` is true, meaning the ticket carries requirement IDs or acceptance-criteria IDs from an approved PRD. A ticket that only has the headings gets steps 1 to 3 and nothing more: its design links and out-of-scope items are honored, and its scope is not locked.
 
 ### Step 5: Assemble Enriched Context
 

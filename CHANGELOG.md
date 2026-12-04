@@ -20,6 +20,13 @@
 - **Old-name detection at session start.** A project that still has `.sigil/` is reported as needing migration. No workflow runs in it until it is migrated, so a second empty layout is never created beside existing specs.
 - **Tickets from PO Buddy.** The Jira adapter, ticket loader, and implement-ready chain read the design links, held-for-design flag, and requirement IDs that PO Buddy writes. See `docs/mcp-integration.md`.
 - **`docs/migration-from-sigil.md`.**
+- **`scripts/test-scripts.sh`** and a CI job that runs it: regression tests for the two scripts that change files on a user's machine.
+
+### Fixed
+
+- **The legacy global cleanup could delete personal customizations.** `/dev-buddy:update` and the legacy guide told users to delete `~/.claude/agents/`, `skills/`, `chains/`, and `commands/` whole. Those folders hold every personal command, agent, and skill a user has. The advice is replaced by `scripts/remove-legacy-global-install.sh`: a preview by default, and a file is removed only when both its path and its contents match a file the old installer shipped. Files whose contents differ, and everything else, stay.
+- **Legacy detection looked for names that never existed.** The global installer shipped only while this project was called Prism OS. The Prism to Sigil rename in February rewrote its literal paths in the docs, so detection checked `~/.sigil-os`, which no machine has. It now checks `~/.prism-os` and `~/.claude/.prism-version`. The session hook's legacy block marker is fixed the same way.
+- **Standalone use is unaffected by the PO Buddy tie-in.** A ticket's scope is treated as approved only when it carries requirement or acceptance-criteria IDs from a PRD, not because it has a Requirements heading.
 
 ### Changed
 

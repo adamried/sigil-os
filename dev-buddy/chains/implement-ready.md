@@ -135,7 +135,7 @@ There is no tasks.md file. The story IS the single task. The Developer follows i
 
 ## Tickets Written by PO Buddy
 
-When ticket-loader passes a `po_ticket`, the story came from an approved PRD through PO Buddy. The chain treats its content as decided:
+This section applies only when `routing_hints.spec_is_approved` is true: the ticket carries requirement or acceptance-criteria IDs from an approved PRD, as PO Buddy's tickets do. Stories without those IDs run this chain exactly as described above. The chain then treats the ticket's content as decided:
 
 - **Acceptance criteria keep their IDs.** The Developer and qa-validator work criterion by criterion and report each one by its ID (for example `AC-PAY-1`), so the result traces back to the PRD.
 - **Requirement IDs are carried, not renumbered.** Commit messages and the handoff summary reference the IDs the ticket uses.

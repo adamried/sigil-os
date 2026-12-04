@@ -68,7 +68,7 @@ The hook outputs JSON with instructions. Follow these steps based on the hook ou
    - If hook indicates `dev_buddy_md_action: "none"` → skip (already current).
 4. **Check CLAUDE.md for pointer:**
    - If hook indicates `needs_pointer: true`:
-     - If `has_legacy_block: true` → remove the entire legacy block (from `<!-- SIGIL-OS-ENFORCEMENT-START` through `<!-- SIGIL-OS-ENFORCEMENT-END -->`), then add the pointer. Report: `Migrated legacy enforcement block to DEV-BUDDY.md.`
+     - If `has_legacy_block: true` → remove the entire legacy block (from `<!-- PRISM-OS-ENFORCEMENT-START` through `<!-- PRISM-OS-ENFORCEMENT-END -->`; the first versions of this project were called Prism OS, and the same markers spelled with `SIGIL` are treated the same way), then add the pointer. Report: `Migrated legacy enforcement block to DEV-BUDDY.md.`
      - Otherwise → add the pointer as the **first line** of the file (or after any frontmatter/YAML header). Report: `Added DEV-BUDDY.md pointer to ./CLAUDE.md.`
    - If no `./CLAUDE.md` exists → create it with only the pointer line. Report: `Created ./CLAUDE.md with DEV-BUDDY.md pointer.`
 

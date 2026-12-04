@@ -60,8 +60,9 @@ if [ -f "$CLAUDE_MD" ]; then
     if ! grep -qF "$POINTER_LINE" "$CLAUDE_MD" 2>/dev/null; then
         NEEDS_POINTER="true"
     fi
-    # Check for legacy enforcement block
-    if grep -q "SIGIL-OS-ENFORCEMENT-START" "$CLAUDE_MD" 2>/dev/null; then
+    # Check for legacy enforcement block. It was written by the first versions of
+    # this project, under the name Prism OS. The SIGIL spelling is matched too.
+    if grep -qE "(PRISM|SIGIL)-OS-ENFORCEMENT-START" "$CLAUDE_MD" 2>/dev/null; then
         HAS_LEGACY="true"
     fi
 else
@@ -81,7 +82,7 @@ cat << EOF
     "if_create": "Create DEV-BUDDY.md with enforcement rules v$ENFORCEMENT_VERSION. Use the content from the preflight-check skill.",
     "if_update": "Update DEV-BUDDY.md to enforcement rules v$ENFORCEMENT_VERSION. Preserve any custom sections below the enforcement rules.",
     "if_pointer": "Add the pointer line as the first line of CLAUDE.md (after any frontmatter): $POINTER_LINE",
-    "if_legacy": "Remove the legacy SIGIL-OS-ENFORCEMENT block from CLAUDE.md before adding the pointer."
+    "if_legacy": "Remove the legacy enforcement block from CLAUDE.md before adding the pointer. It runs from the PRISM-OS-ENFORCEMENT-START marker to the PRISM-OS-ENFORCEMENT-END marker (or the same markers spelled with SIGIL)."
   }
 }
 EOF

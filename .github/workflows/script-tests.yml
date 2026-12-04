@@ -1,0 +1,21 @@
+name: Script tests
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  script-tests:
+    name: Cleanup and migration scripts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shell syntax
+        run: |
+          for f in dev-buddy/hooks/*.sh dev-buddy/scripts/*.sh scripts/*.sh; do
+            bash -n "$f"
+          done
+      - name: Regression tests
+        run: bash scripts/test-scripts.sh

@@ -122,6 +122,8 @@ Called by `ticket-loader` Step 2.
 
 6. **Read PO Buddy ticket sections, when present.** Tickets written by PO Buddy (the stage before Dev Buddy) use fixed headings in the description. PO Buddy writes two shapes: a whole PRD or phase as one ticket, which has all the headings below, and a decomposed story, which has `## Requirements` and a `**Design:**` line. Parse whichever is there into `po_ticket` and return it with the structured data. A ticket with no `## Requirements` heading returns `po_ticket: null` and is handled as before.
 
+   Dev Buddy does not need PO Buddy. These headings are ordinary ticket structure, and a team that never uses PO Buddy may write them too. So the headings alone prove nothing about where a ticket came from. Set `po_ticket.from_prd: true` only when the ticket carries requirement IDs or acceptance-criteria IDs (`ids` or `ac_ids` is not empty). Those IDs are what ties a ticket to an approved PRD.
+
    | Heading in the description | Field | What to extract |
    |----------------------------|-------|-----------------|
    | `## Requirements` | `requirements` | Each bullet, with the requirement IDs in its trailing parentheses (for example `FR-3`, `ER-1`, `NFR-2`) |
@@ -146,7 +148,8 @@ Called by `ticket-loader` Step 2.
        "do_not_build": [{ "item": "Card editing", "reason": "Phase 2" }],
        "gates": [{ "item": "Legal copy approval", "owner": "Legal", "status": "Approved" }],
        "done_when": "...",
-       "ac_ids": ["AC-PAY-1", "AC-PAY-2"]
+       "ac_ids": ["AC-PAY-1", "AC-PAY-2"],
+       "from_prd": true
      }
    }
    ```

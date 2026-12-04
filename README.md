@@ -27,7 +27,9 @@ flowchart LR
 
 ### Where It Fits
 
-Dev Buddy works on its own: describe a feature and it builds it. It is also the third stage of a product pipeline, after [PM Copilot and PO Buddy](https://github.com/adamried/product-plugins):
+Dev Buddy works on its own. It needs no other plugin. `/dev-buddy:setup` prepares a project, and `/dev-buddy:build "description"` takes a plain description through spec, plan, tasks, code, and review. `/dev-buddy:spec` and `/dev-buddy:tasks` run those stages one at a time.
+
+It can also be the third stage of a product pipeline, after [PM Copilot and PO Buddy](https://github.com/adamried/product-plugins). That is optional:
 
 ```text
 PM Copilot  ->  PRD and ready designs  ->  PO Buddy  ->  tickets  ->  Dev Buddy  ->  tested code

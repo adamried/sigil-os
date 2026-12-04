@@ -94,32 +94,32 @@ To install Dev Buddy:
    /dev-buddy:build status
 ```
 
-### Legacy Installation Detected
+### Legacy Global Install Detected
 
-If user has old global installation (`~/.sigil-os` exists):
+The legacy global install is the Prism OS installer from early 2026. Prism OS was this project's first name. It is present when `~/.prism-os/` or `~/.claude/.prism-version` exists.
 
-```
-Dev Buddy Update Check
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Its files were copied into `~/.claude/commands`, `~/.claude/agents`, `~/.claude/skills`, and `~/.claude/chains`. Those folders also hold the user's own commands, agents, and skills. **Never delete or empty those folders, and never suggest a recursive delete on them.** Use the cleanup script. It removes a file only when both its path and its contents match a file the installer shipped.
 
-⚠️ Legacy installation detected
+1. Run the preview. It changes nothing:
 
-You have an old global installation at ~/.sigil-os
-Dev Buddy (formerly Sigil OS) uses the Claude Code plugin system.
+   ```bash
+   bash "${CLAUDE_PLUGIN_ROOT}/scripts/remove-legacy-global-install.sh"
+   ```
 
-To migrate:
+2. Show the user what it printed, in three groups:
+   - **Verified installer files:** these will be removed
+   - **Left in place:** files that share a name with an installer file but have different contents. The user may have edited them, or they may be the user's own. Do not remove these for the user
+   - **For the user to check:** `~/.prism-os/`, `~/.prism/`, and `~/.claude/.prism-backups/`. The backups folder holds copies of the user's own files from before the install
 
-1. Uninstall the old version:
-   rm -rf ~/.claude/agents/ ~/.claude/skills/ ~/.claude/chains/ ~/.claude/commands/
-   rm -f ~/.claude/.sigil-version
-   rm -rf ~/.sigil-os/
+3. Ask before changing anything. If the user agrees:
 
-2. Install the new plugin:
-   /plugin marketplace add adamried/dev-buddy
-   /plugin install dev-buddy@dev-buddy
+   ```bash
+   bash "${CLAUDE_PLUGIN_ROOT}/scripts/remove-legacy-global-install.sh" --apply
+   ```
 
-See: docs/migration-from-global.md
-```
+4. Report what was removed and what was left in place. Point to `docs/migration-from-global.md`.
+
+If the script prints `No Prism OS global install found`, say so and continue with the normal update check.
 
 ## Guidelines
 
