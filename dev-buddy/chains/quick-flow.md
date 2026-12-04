@@ -52,10 +52,10 @@ Per-task commits via `commit-conventions` still apply (same as full pipeline).
          │
          │ [If Simple/Quick Flow]
          ▼
-┌──────────────────────────┐
-│  constitution-check      │ ← File existence check (not a skill invocation)
+┌──────────────────────────────┐
+│  constitution-check          │ ← File existence check (not a skill invocation)
 │  /.dev-buddy/constitution.md │
-└──────────────────────────┘
+└──────────────────────────────┘
          │
          │ [If exists: inject constraints + tech-stack into quick-spec context]
          │ [If missing: warn user, continue without blocking]

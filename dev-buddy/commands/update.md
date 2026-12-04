@@ -96,7 +96,7 @@ To install Dev Buddy:
 
 ### Legacy Installation Detected
 
-If user has old global installation (`~/.dev-buddy` exists):
+If user has old global installation (`~/.sigil-os` exists):
 
 ```
 Dev Buddy Update Check
@@ -104,15 +104,15 @@ Dev Buddy Update Check
 
 ⚠️ Legacy installation detected
 
-You have an old global installation at ~/.dev-buddy
-Dev Buddy v2.0+ uses the Claude Code plugin system.
+You have an old global installation at ~/.sigil-os
+Dev Buddy (formerly Sigil OS) uses the Claude Code plugin system.
 
 To migrate:
 
 1. Uninstall the old version:
    rm -rf ~/.claude/agents/ ~/.claude/skills/ ~/.claude/chains/ ~/.claude/commands/
-   rm -f ~/.claude/.dev-buddy-version
-   rm -rf ~/.dev-buddy/
+   rm -f ~/.claude/.sigil-version
+   rm -rf ~/.sigil-os/
 
 2. Install the new plugin:
    /plugin marketplace add adamried/dev-buddy

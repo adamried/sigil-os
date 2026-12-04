@@ -1,12 +1,12 @@
 # Dev Buddy
 
-**Inscribe it. Ship it.**
+**Describe it. Ship it.**
 
 **Specification-driven development for Claude Code — built for product managers, works for engineers too.**
 
 Dev Buddy is a plugin for Claude Code, Anthropic's AI coding tool. Transform natural language descriptions into implemented, tested features through structured workflows.
 
-> **v0.33.1** · Active development — expect breaking changes between minor versions.
+> **v0.34.0** · Active development — expect breaking changes between minor versions.
 
 ---
 
@@ -25,6 +25,16 @@ flowchart LR
     style E fill:#d1fae5,stroke:#10b981,color:#1e293b
 ```
 
+### Where It Fits
+
+Dev Buddy works on its own: describe a feature and it builds it. It is also the third stage of a product pipeline, after [PM Copilot and PO Buddy](https://github.com/adamried/product-plugins):
+
+```text
+PM Copilot  ->  PRD and ready designs  ->  PO Buddy  ->  tickets  ->  Dev Buddy  ->  tested code
+```
+
+Hand Dev Buddy a ticket key (`/dev-buddy:build PROJ-123`) and it builds against the ticket's acceptance criteria, requirement IDs, and design links instead of writing a new spec. See [Tickets From PO Buddy](docs/mcp-integration.md#tickets-from-po-buddy).
+
 ### Two Ways to Work
 
 Dev Buddy adapts to how you think. During setup, you pick a track that shapes the entire experience.
@@ -38,6 +48,20 @@ Dev Buddy adapts to how you think. During setup, you pick a track that shapes th
 | **Specialists** | Work silently in the background | Named in output so you can see who's doing what |
 
 Switch anytime with `/dev-buddy:config set user_track technical` (or `non-technical`). Your track is a personal setting — it won't affect your teammates.
+
+---
+
+## Coming From Sigil OS?
+
+Dev Buddy is the new name for Sigil OS, as of v0.34.0. The workflow is the same. The names changed:
+
+| Before | Now |
+|---|---|
+| `/sigil:draw` | `/dev-buddy:build` |
+| Other `/sigil:` commands | Same command under `/dev-buddy:` |
+| `.sigil/` and `SIGIL.md` in your project | `.dev-buddy/` and `DEV-BUDDY.md` |
+
+Install the plugin under its new name, then run `/dev-buddy:migrate` once in each existing project. See the [migration guide](docs/migration-from-sigil.md).
 
 ---
 
@@ -136,6 +160,7 @@ sequenceDiagram
 | `/dev-buddy:constitution` | View or edit project rules |
 | `/dev-buddy:profile` | Generate or view project profile |
 | `/dev-buddy:connect` | Link project to shared context repo |
+| `/dev-buddy:migrate` | Move a project set up as Sigil OS to Dev Buddy |
 
 ### Utilities
 

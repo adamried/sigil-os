@@ -296,6 +296,13 @@ To change your role later: /dev-buddy:config set user_track [non-technical|techn
 
 ## Pre-Checks
 
+If `.sigil/` or `SIGIL.md` exists and `.dev-buddy/` does not, this project was set up as Sigil OS, the old name. Do not run setup. Tell the user:
+
+```
+This project was set up as Sigil OS. Run /dev-buddy:migrate to rename it in one step.
+Your specs and settings carry over.
+```
+
 If `.dev-buddy/constitution.md` already exists, warn:
 
 ```

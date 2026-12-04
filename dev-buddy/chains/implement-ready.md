@@ -1,7 +1,7 @@
 ---
 name: implement-ready
 description: Streamlined implementation workflow for pre-decomposed stories with acceptance criteria. Skips spec-writer, clarifier, and task-decomposer.
-version: 1.0.0
+version: 1.1.0
 track: quick, standard
 entry_skill: ticket-loader
 ---
@@ -133,6 +133,18 @@ The Developer Agent receives:
 
 There is no tasks.md file. The story IS the single task. The Developer follows its normal workflow (load learnings → understand → test first → implement → verify → capture learnings) with the AC as acceptance criteria.
 
+## Tickets Written by PO Buddy
+
+When ticket-loader passes a `po_ticket`, the story came from an approved PRD through PO Buddy. The chain treats its content as decided:
+
+- **Acceptance criteria keep their IDs.** The Developer and qa-validator work criterion by criterion and report each one by its ID (for example `AC-PAY-1`), so the result traces back to the PRD.
+- **Requirement IDs are carried, not renumbered.** Commit messages and the handoff summary reference the IDs the ticket uses.
+- **Design references go to the Developer.** The frame links in `po_ticket.design` are the visual source of truth. `uiux-designer` is still not invoked: the design already exists. If a frame cannot be opened, say so and ask, rather than inventing the layout.
+- **Out of scope is binding.** Items under "do not build" are constraints on the Developer and are checked in code review. Building one is a defect, not a bonus.
+- **Product questions go back, not forward.** When something the ticket does not answer is a product decision (scope, behavior, copy), ask the user and note it for the ticket. Do not settle it by assumption. Technical decisions stay with Dev Buddy as usual.
+
+If the story escalates to the full pipeline (score 17 or above), `routing_hints.spec_is_approved` goes with it. `spec-writer` then records the ticket's requirements and acceptance criteria as given, with their IDs, and `clarifier` asks only technical questions. Neither adds, drops, or reinterprets scope.
+
 ## QA Fix Loop Limits
 
 | Track | Max Fix Iterations |
@@ -185,9 +197,11 @@ Between skills, preserve:
 - `ticket_metadata`: Full ticket metadata from ticket-loader
 - `ticket_category`: `pre-decomposed`
 - `acceptance_criteria`: The AC text from Jira
+- `po_ticket`: Parsed PO Buddy sections (requirements with IDs, design, do-not-build, gates, done-when, AC IDs), or `null`
 
 ## Version History
 
 | Version | Date | Changes |
 |---------|------|---------|
-| 1.0.0 | 2026-02-25 | Initial release — GB-fork: implement-ready chain for pre-decomposed stories |
+| 1.1.0 | 2026-12-04 | Tickets written by PO Buddy: AC and requirement IDs kept, design references passed to the Developer, do-not-build enforced, approved spec carried through escalation |
+| 1.0.0 | 2026-02-25 | Initial release — implement-ready chain for pre-decomposed stories |

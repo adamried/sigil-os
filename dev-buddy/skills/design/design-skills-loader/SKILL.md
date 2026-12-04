@@ -162,7 +162,7 @@ To register:
   /dev-buddy:design add <url>
 ```
 
-> **Note:** The URLs above are placeholders. Dev Buddy does not curate the actual list — projects supply their own design-skill repositories. The pattern matches gb-code-buddy v0.39.0 verbatim with the disclaimer intact.
+> **Note:** The URLs above are placeholders. Dev Buddy does not curate the actual list — projects supply their own design-skill repositories. The disclaimer is part of the pattern and stays intact.
 
 ### Step 8: List (`action: list`)
 

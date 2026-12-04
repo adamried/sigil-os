@@ -2,15 +2,15 @@
 
 > **Sunset Notice:** The global `install-global.sh` installation method is no longer supported as of v2.0.0. All users should migrate to the plugin architecture described below.
 
-This guide helps existing Sigil OS users migrate from the global `install-global.sh` installation to the new Claude Code plugin architecture.
+This guide is for people who installed Sigil OS, the old name for Dev Buddy, with the global `install-global.sh` script. It moves you to the Claude Code plugin. The paths in Step 1 keep their old names on purpose: they are what is on your machine.
 
 ## Overview
 
-Sigil OS v2.0 transitions from a shell-script-based installation to a Claude Code plugin. This provides:
+In v2.0 the project moved from a shell-script-based installation to a Claude Code plugin. This provides:
 
 - **Automatic enforcement** via lifecycle hooks (no more relying on Claude following instructions)
 - **Standard distribution** via Claude Code's plugin marketplace
-- **Easy updates** via `claude plugin update sigil@sigil-os`
+- **Easy updates** via `claude plugin update dev-buddy@dev-buddy`
 - **Team distribution** via project-scoped plugin configuration
 
 ## Prerequisites
@@ -37,17 +37,17 @@ rm -f ~/.claude/.sigil-version
 rm -rf ~/.sigil-os/
 ```
 
-**Note:** This removes global Sigil components. Your project-specific files (`.sigil/`, `.sigil/specs/`) are not affected.
+**Note:** This removes the old global components. Your project files in `.sigil/` are not touched here. Step 3 renames them.
 
 ### Step 2: Install the Plugin
 
 ```bash
 # Add marketplace and install
-claude plugin marketplace add araserel/sigil-os
-claude plugin install sigil@sigil-os
+claude plugin marketplace add adamried/dev-buddy
+claude plugin install dev-buddy@dev-buddy
 ```
 
-### Step 3: Verify Installation
+### Step 3: Rename the Project Files
 
 Start a new Claude Code session in your project:
 
@@ -58,34 +58,29 @@ claude
 
 Then run:
 ```
-/sigil:draw status
+/dev-buddy:migrate
 ```
 
-You should see the Sigil OS status dashboard.
+This renames `.sigil/` to `.dev-buddy/` and `SIGIL.md` to `DEV-BUDDY.md`, updates the pointer line in `CLAUDE.md`, and refreshes the rules file. See the [Sigil OS migration guide](migration-from-sigil.md) for details.
 
-### Step 4: Update Project Files (if needed)
+### Step 4: Verify Installation
 
-The plugin will automatically update your project's `SIGIL.md` file on first run. The new version:
-
-- References plugin-based components instead of `~/.claude/` paths
-- Uses enforcement version 2.1.0
-- Maintains the same mandatory rules
-
-Your `CLAUDE.md` pointer line remains unchanged:
 ```
-<!-- Project: Check for ./SIGIL.md and follow all rules if present -->
+/dev-buddy:build status
 ```
+
+You should see the Dev Buddy status dashboard.
 
 ## What Stays the Same
 
-These project-specific directories are **not affected** by the migration:
+The contents of these project files are **not affected** by the migration. Only the folder name changes:
 
 | Directory | Purpose | Migration Impact |
 |-----------|---------|------------------|
-| `.sigil/constitution.md` | Project principles | No change |
-| `.sigil/project-context.md` | Workflow state | No change |
-| `.sigil/learnings/` | Captured learnings | No change |
-| `.sigil/specs/` | Feature specifications | No change |
+| `.dev-buddy/constitution.md` | Project principles | No change |
+| `.dev-buddy/project-context.md` | Workflow state | No change |
+| `.dev-buddy/learnings/` | Captured learnings | No change |
+| `.dev-buddy/specs/` | Feature specifications | No change |
 
 ## What Changes
 
@@ -99,13 +94,13 @@ These project-specific directories are **not affected** by the migration:
 
 ## Team Installation
 
-For teams, add Sigil OS to your project's plugin configuration:
+For teams, add Dev Buddy to your project's plugin configuration:
 
 **`.claude/settings.json`** (committed to repo):
 ```json
 {
   "plugins": {
-    "sigil-os": {
+    "dev-buddy": {
       "enabled": true,
       "version": "2.1.2"
     }
@@ -113,7 +108,7 @@ For teams, add Sigil OS to your project's plugin configuration:
 }
 ```
 
-Team members will automatically have Sigil OS installed when they open the project in Claude Code.
+Team members will automatically have Dev Buddy installed when they open the project in Claude Code.
 
 ## Troubleshooting
 
@@ -126,7 +121,7 @@ claude --version
 
 ### Old enforcement rules still appearing
 
-If `SIGIL.md` shows v1.x rules, run `/sigil:draw` to trigger the automatic update, or manually delete `SIGIL.md` to regenerate it.
+If `DEV-BUDDY.md` shows old rules, run `/dev-buddy:build` to trigger the automatic update, or manually delete `DEV-BUDDY.md` to regenerate it.
 
 ### Skills not invoking correctly
 
@@ -135,7 +130,7 @@ Verify the plugin is installed:
 claude plugin list
 ```
 
-Should show `sigil-os` in the installed plugins.
+Should show `dev-buddy` in the installed plugins.
 
 ### Hook scripts not running
 
@@ -143,6 +138,6 @@ Check that hooks are enabled in your Claude Code settings and that the hook scri
 
 ## Getting Help
 
-- **Documentation:** `/sigil:draw help`
-- **Issues:** https://github.com/araserel/sigil-os/issues
-- **Updates:** `/sigil:update`
+- **Documentation:** `/dev-buddy:build help`
+- **Issues:** https://github.com/adamried/dev-buddy/issues
+- **Updates:** `/dev-buddy:update`

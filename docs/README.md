@@ -15,7 +15,8 @@ Start here if you use Dev Buddy to build features, manage projects, or work with
 | [Command Reference](command-reference.md) | Every slash command with examples | You need command syntax |
 | [Troubleshooting](troubleshooting.md) | Common issues and solutions | Something went wrong |
 | [Glossary](glossary.md) | Plain-English term definitions | You see an unfamiliar term |
-| [Migration from Global](migration-from-global.md) | Migrating from v1.x global install | You used Dev Buddy before v2.0 |
+| [Migration from Sigil OS](migration-from-sigil.md) | Renaming an existing project to Dev Buddy | You used this plugin when it was called Sigil OS |
+| [Migration from Global](migration-from-global.md) | Migrating from the v1.x global install | You used Sigil OS before v2.0 |
 
 ### Reading Order (New Users)
 

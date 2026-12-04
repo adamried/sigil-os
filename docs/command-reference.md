@@ -25,6 +25,7 @@
 | `/dev-buddy:config` | View or change configuration (user track, execution mode, audit mode) | Adjusting Dev Buddy's behavior |
 | `/dev-buddy:audit` | View or manage the workflow audit log | Reviewing what happened in a workflow |
 | `/dev-buddy:update` | Check for and install Dev Buddy updates | Keeping Dev Buddy current |
+| `/dev-buddy:migrate` | Move a project set up as Sigil OS to Dev Buddy | Once per existing project after upgrading to v0.34.0 |
 
 ---
 
@@ -672,9 +673,13 @@ Run the update? (Y/n)
 5. /dev-buddy:handoff (before deployment)
 ```
 
+### Renamed in v0.34.0
+
+Sigil OS became Dev Buddy. `/sigil:draw` is now `/dev-buddy:build`, and every other `/sigil:` command kept its name under `/dev-buddy:`. Existing projects run `/dev-buddy:migrate` once. See the [migration guide](migration-from-sigil.md).
+
 ### Retired Commands
 
-These commands have been removed. Use `/dev-buddy:build` instead — it handles all workflow phases automatically.
+These commands, listed under their original names, were removed in earlier versions. Use `/dev-buddy:build` instead — it handles all workflow phases automatically.
 
 | Old Command | What to Use Instead |
 |-------------|-------------------|

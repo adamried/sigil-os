@@ -1,7 +1,7 @@
 ---
 name: handoff-back
 description: Posts implementation summary back to the originating external ticket (Jira, etc.) after a feature completes. Adds a comment with results, transitions status, and links artifacts.
-version: 1.0.0
+version: 1.1.0
 category: workflow
 chainable: false
 invokes: [jira]
@@ -66,6 +66,9 @@ Build a concise implementation summary from the chain context:
 
 ### Key Files
 {Top 5 files changed, grouped by type}
+
+### Acceptance Criteria
+{Only when the ticket's criteria carry IDs. One line per ID: `AC-PAY-1: met` or `AC-PAY-2: not met, <reason>`}
 
 ### Quality Checks
 - QA Validation: Passed
@@ -137,4 +140,5 @@ Display a brief confirmation:
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.1.0 | 2026-12-04 | Summary lists each acceptance criterion by ID when the ticket's criteria carry IDs |
 | 1.0.0 | 2026-02-20 | Initial release — S4-104 Phase 2: post summary, transition status, link artifacts with graceful degradation |

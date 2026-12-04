@@ -1,7 +1,7 @@
 ---
 name: clarifier
 description: Reduces specification ambiguity through structured Q&A. Invoke when spec has ambiguity flags or user requests clarification.
-version: 1.2.0
+version: 1.3.0
 category: workflow
 chainable: true
 invokes: [] # Routing after completion handled by orchestrator, not direct invocation
@@ -84,6 +84,8 @@ Classify each ambiguity into categories:
 | **Priority** | Importance/ordering | "Is real-time sync required or batch ok?" |
 | **Technical** | Implementation constraints | "Must this work offline?" |
 | **Accessibility** | A11y-specific needs | "How should errors be announced?" |
+
+**When the spec is already approved** (`routing_hints.spec_is_approved: true`, a ticket written by PO Buddy): the product decisions were made upstream. Ask only **Technical**, **Integration**, and **Data** questions. A **Scope**, **Behavior**, **Edge Case**, or **Priority** ambiguity is a question for the PO: tell the user what is unclear and that it belongs on the ticket, and do not resolve it by assumption or auto-resolution.
 
 ### Step 3: Generate Questions
 
@@ -287,5 +289,6 @@ Clarifier: All questions resolved. Updating spec and proceeding to planning.
 | Version | Date | Changes |
 |---------|------|---------|
 | 1.0.0 | 2026-01-20 | Initial release |
+| 1.3.0 | 2026-12-04 | Approved specs: product questions on PO Buddy tickets go back to the PO, only technical questions are asked |
 | 1.2.0 | 2026-02-19 | S3-100: Added user_track branching — non-technical auto-resolves Technical ambiguities, technical surfaces all categories with trade-off framing |
 | 1.1.0 | 2026-02-09 | SX-003: Added `[human]` source tags to clarifications for provenance tracking |

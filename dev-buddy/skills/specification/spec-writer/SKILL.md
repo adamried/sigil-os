@@ -1,7 +1,7 @@
 ---
 name: spec-writer
 description: Generates feature specifications from natural language descriptions. Invoke when user describes a feature, says "spec", "specify", or "write spec".
-version: 1.1.0
+version: 1.2.0
 category: specification
 chainable: true
 invokes: [clarifier, visual-analyzer]
@@ -94,6 +94,15 @@ Using the template and analysis:
 8. List out-of-scope items
 9. Flag ambiguities as open questions
 ```
+
+#### When the Spec Is Already Approved
+
+If the chain context has `routing_hints.spec_is_approved: true`, the input is a ticket written by PO Buddy from an approved PRD. Record it. Do not redesign it.
+
+- Copy the ticket's requirements and acceptance criteria into the spec as written, with their IDs exactly as given (`FR-3` stays `FR-3`, `AC-PAY-1` stays `AC-PAY-1`). Do not renumber them into this template's `FR-001` style.
+- Copy the ticket's "do not build" items into the out-of-scope list.
+- Do not add requirements, drop requirements, or reinterpret scope. If something looks missing or wrong, flag it as an open question for the PO. Do not fix it yourself.
+- Add the design references from `po_ticket.design` under the user scenarios they belong to.
 
 ### Step 5: Constitution Validation
 
@@ -206,5 +215,6 @@ User: /dev-buddy:build "Create the checkout flow based on these mockups"
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.2.0 | 2026-12-04 | Approved specs: tickets from PO Buddy are recorded as written, IDs kept, no scope changes |
 | 1.1.0 | 2026-03-11 | Moved from workflow/ to specification/ category |
 | 1.0.0 | 2026-01-20 | Initial release |

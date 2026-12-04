@@ -10,7 +10,7 @@ set -e
 PROJECT_ROOT="${CLAUDE_PROJECT_ROOT:-.}"
 DEV_BUDDY_MD="$PROJECT_ROOT/DEV-BUDDY.md"
 CLAUDE_MD="$PROJECT_ROOT/CLAUDE.md"
-ENFORCEMENT_VERSION="2.5.0"
+ENFORCEMENT_VERSION="2.6.0"
 
 # Output JSON response
 output_json() {
@@ -25,6 +25,12 @@ if [ -f "$CLAUDE_MD" ]; then
     fi
 fi
 
+# Projects set up under the old name (Sigil OS) need a one-time migration.
+# Report it and stop, so a second set of files is never created beside the old one.
+if [ ! -d "$PROJECT_ROOT/.dev-buddy" ] && { [ -d "$PROJECT_ROOT/.sigil" ] || [ -f "$PROJECT_ROOT/SIGIL.md" ]; }; then
+    output_json '{"status": "migrate", "reason": "sigil_project", "message": "This project was set up under the old name, Sigil OS.", "instructions": {"if_migrate": "Do not create DEV-BUDDY.md and do not edit CLAUDE.md. Tell the user this project uses the old Sigil OS layout and that /dev-buddy:migrate renames it in one step. Do not run any other Dev Buddy workflow in this project until it has been migrated."}}'
+fi
+
 # Initialize status flags
 NEEDS_DEV_BUDDY_MD="false"
 DEV_BUDDY_MD_ACTION="none"
@@ -33,7 +39,7 @@ HAS_LEGACY="false"
 
 # Check DEV-BUDDY.md existence and version
 if [ -f "$DEV_BUDDY_MD" ]; then
-    # Extract version from first line: <!-- DEV BUDDY-OS v1.0.0 -->
+    # Extract version from first line: <!-- DEV-BUDDY v1.0.0 -->
     CURRENT_VERSION=$(head -1 "$DEV_BUDDY_MD" | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+' | sed 's/v//' || echo "")
     if [ -z "$CURRENT_VERSION" ]; then
         NEEDS_DEV_BUDDY_MD="true"
@@ -55,7 +61,7 @@ if [ -f "$CLAUDE_MD" ]; then
         NEEDS_POINTER="true"
     fi
     # Check for legacy enforcement block
-    if grep -q "DEV-BUDDY-ENFORCEMENT-START" "$CLAUDE_MD" 2>/dev/null; then
+    if grep -q "SIGIL-OS-ENFORCEMENT-START" "$CLAUDE_MD" 2>/dev/null; then
         HAS_LEGACY="true"
     fi
 else
@@ -75,7 +81,7 @@ cat << EOF
     "if_create": "Create DEV-BUDDY.md with enforcement rules v$ENFORCEMENT_VERSION. Use the content from the preflight-check skill.",
     "if_update": "Update DEV-BUDDY.md to enforcement rules v$ENFORCEMENT_VERSION. Preserve any custom sections below the enforcement rules.",
     "if_pointer": "Add the pointer line as the first line of CLAUDE.md (after any frontmatter): $POINTER_LINE",
-    "if_legacy": "Remove the legacy DEV-BUDDY-ENFORCEMENT block from CLAUDE.md before adding the pointer."
+    "if_legacy": "Remove the legacy SIGIL-OS-ENFORCEMENT block from CLAUDE.md before adding the pointer."
   }
 }
 EOF

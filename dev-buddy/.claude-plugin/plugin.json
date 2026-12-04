@@ -1,6 +1,6 @@
 {
   "name": "dev-buddy",
-  "version": "0.33.1",
+  "version": "0.34.0",
   "description": "Specification-driven development system for Claude Code",
   "author": {
     "name": "Adam Riedthaler"

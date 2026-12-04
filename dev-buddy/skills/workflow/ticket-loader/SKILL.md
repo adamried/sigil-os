@@ -1,7 +1,7 @@
 ---
 name: ticket-loader
 description: Loads and enriches ticket context from external issue trackers via adapter skills. Validates adapter availability, fetches ticket and parent data, categorizes work type, and hands off enriched context to the orchestrator.
-version: 1.0.0
+version: 1.1.0
 category: workflow
 chainable: true
 invokes: [jira]
@@ -104,6 +104,21 @@ Map the ticket's issue type and labels to a Dev Buddy work category:
 - `feature` → full pipeline (no override)
 - `enhancement` → standard assessment
 
+### Step 4b: Tickets Written by PO Buddy
+
+Runs only when the adapter returned a `po_ticket` (see the adapter's Fetch Ticket protocol). These tickets come from an approved PRD, so their content is a set of product decisions, not a starting point for new ones.
+
+1. **Design check.** Read `po_ticket.design_state`:
+   - `ready` or `not_needed` → continue.
+   - `missing` → stop before any code is written. Tell the user which journey has no design and that the ticket was written to be built against one. Offer two options: wait for the design, or continue without it. Continuing is the user's call, never the default, including in autonomous mode. If they continue, log a waiver in `.dev-buddy/waivers.md` naming the ticket and the journey.
+2. **Open gates.** For each `po_ticket.gates` row whose status is not approved, decided, or done, name it to the user before building. Gates do not block by themselves. They tell the user what is still undecided.
+3. **Carry the decisions forward.** Add `po_ticket` to the enriched context, and append these blocks to `enriched_description` so every downstream skill sees them:
+   - `Requirements (approved, keep the IDs):` the bullets with their IDs
+   - `Design references:` journey and frame links
+   - `Out of scope (do not build):` the items with their reasons
+   - `Done when:` the exit criteria
+4. **Routing hint.** Set `routing_hints.spec_is_approved: true`.
+
 ### Step 5: Assemble Enriched Context
 
 Build the structured context object:
@@ -132,10 +147,12 @@ Build the structured context object:
     "description": "Epic description..."
   },
   "enriched_description": "Feature: As a user, I want to reset my password\n\nFrom ticket PROJ-123 (Story, High priority, 5 story points)\nEpic: User Authentication (PROJ-100)\n\nFull ticket description...",
+  "po_ticket": null,
   "routing_hints": {
     "suggested_track": null,
     "skip_complexity": false,
-    "cap_track": null
+    "cap_track": null,
+    "spec_is_approved": false
   }
 }
 ```
@@ -176,4 +193,5 @@ Return the enriched context to the orchestrator. The orchestrator uses `enriched
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.1.0 | 2026-12-04 | Step 4b: PO Buddy tickets. Design check with waiver, open gates surfaced, approved requirements and out-of-scope items carried into the enriched context, `spec_is_approved` routing hint |
 | 1.0.0 | 2026-02-20 | Initial release — S4-104 Phase 1: ticket validation, fetch, categorization, enriched context assembly |

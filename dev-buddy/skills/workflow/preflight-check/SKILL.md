@@ -1,7 +1,7 @@
 ---
 name: preflight-check
 description: Creates DEV-BUDDY.md with enforcement rules and adds a pointer to the project's CLAUDE.md. Now invoked automatically via SessionStart hook.
-version: 2.5.0
+version: 2.6.0
 category: workflow
 chainable: true
 invoked_by: [hook:SessionStart]
@@ -20,7 +20,7 @@ Create a standalone `DEV-BUDDY.md` file with mandatory enforcement rules and ens
 ## Constants
 
 ```
-ENFORCEMENT_VERSION: 2.5.0
+ENFORCEMENT_VERSION: 2.6.0
 ```
 
 **Versioning:** `ENFORCEMENT_VERSION` tracks independently from the Dev Buddy plugin version in `plugin.json`. Bump it only when the enforcement section content changes (new rules, modified instructions). Plugin releases that don't change enforcement content leave this version unchanged.
@@ -42,6 +42,18 @@ If `.dev-buddy/` directory does not exist, this project has not been set up with
 
 > Dev Buddy is not set up in this project. Run `/dev-buddy:setup` to get started.
 
+### Part A3: Projects Set Up as Sigil OS
+
+Dev Buddy was called Sigil OS before v0.34.0. A project set up under the old name has a `.sigil/` folder and a `SIGIL.md` file.
+
+When the hook reports `status: "migrate"`:
+
+- Do not create `DEV-BUDDY.md` and do not edit `CLAUDE.md`. Creating them would leave two sets of files and hide the project's existing specs and state.
+- Tell the user: `This project was set up as Sigil OS. Run /dev-buddy:migrate to rename it in one step.`
+- Do not continue with Part B. Do not start any other workflow until the project is migrated.
+
+After migration the hook reports `dev_buddy_md_action: "update"`, because the migrated file still carries the old enforcement version. Part B then refreshes it.
+
 ### Part B: Create/Update DEV-BUDDY.md and Add Pointer to CLAUDE.md
 
 The hook outputs JSON with instructions. Follow these steps based on the hook output:
@@ -51,12 +63,12 @@ The hook outputs JSON with instructions. Follow these steps based on the hook ou
 1. Read `./CLAUDE.md` from the project root.
 2. **Dev repo guard:** If the file contains the string `Dev Buddy Development Environment`, skip entirely. This is the Dev Buddy development repository — enforcement rules are not appropriate here. Report nothing.
 3. **Check/create DEV-BUDDY.md:**
-   - If hook indicates `dev_buddy_md_action: "create"` → create DEV-BUDDY.md with content below. Report: `Created DEV-BUDDY.md with Dev Buddy enforcement rules (v2.5.0).`
-   - If hook indicates `dev_buddy_md_action: "update"` → overwrite DEV-BUDDY.md with content below. When the old DEV-BUDDY.md has a `## Configuration` section with a YAML block, extract the `user_track` and `execution_mode` values, write them to `.dev-buddy/config.yaml`, and add `.dev-buddy/config.yaml` to `.gitignore` if not already present. Omit the `## Configuration` YAML block from the new DEV-BUDDY.md (the template below no longer includes it). Report: `Updated DEV-BUDDY.md enforcement rules to v2.5.0.` If config was migrated, also report: `Migrated personal config to .dev-buddy/config.yaml.`
+   - If hook indicates `dev_buddy_md_action: "create"` → create DEV-BUDDY.md with content below. Report: `Created DEV-BUDDY.md with Dev Buddy enforcement rules (v2.6.0).`
+   - If hook indicates `dev_buddy_md_action: "update"` → overwrite DEV-BUDDY.md with content below. When the old DEV-BUDDY.md has a `## Configuration` section with a YAML block, extract the `user_track` and `execution_mode` values, write them to `.dev-buddy/config.yaml`, and add `.dev-buddy/config.yaml` to `.gitignore` if not already present. Omit the `## Configuration` YAML block from the new DEV-BUDDY.md (the template below no longer includes it). Report: `Updated DEV-BUDDY.md enforcement rules to v2.6.0.` If config was migrated, also report: `Migrated personal config to .dev-buddy/config.yaml.`
    - If hook indicates `dev_buddy_md_action: "none"` → skip (already current).
 4. **Check CLAUDE.md for pointer:**
    - If hook indicates `needs_pointer: true`:
-     - If `has_legacy_block: true` → remove the entire legacy block (from `<!-- DEV-BUDDY-ENFORCEMENT-START` through `<!-- DEV-BUDDY-ENFORCEMENT-END -->`), then add the pointer. Report: `Migrated legacy enforcement block to DEV-BUDDY.md.`
+     - If `has_legacy_block: true` → remove the entire legacy block (from `<!-- SIGIL-OS-ENFORCEMENT-START` through `<!-- SIGIL-OS-ENFORCEMENT-END -->`), then add the pointer. Report: `Migrated legacy enforcement block to DEV-BUDDY.md.`
      - Otherwise → add the pointer as the **first line** of the file (or after any frontmatter/YAML header). Report: `Added DEV-BUDDY.md pointer to ./CLAUDE.md.`
    - If no `./CLAUDE.md` exists → create it with only the pointer line. Report: `Created ./CLAUDE.md with DEV-BUDDY.md pointer.`
 
@@ -71,8 +83,8 @@ Use this exact content as the pointer:
 #### Report
 
 Only print a message if something changed:
-- Created DEV-BUDDY.md: `Created DEV-BUDDY.md with Dev Buddy enforcement rules (v2.5.0).`
-- Updated DEV-BUDDY.md version: `Updated DEV-BUDDY.md enforcement rules to v2.5.0.`
+- Created DEV-BUDDY.md: `Created DEV-BUDDY.md with Dev Buddy enforcement rules (v2.6.0).`
+- Updated DEV-BUDDY.md version: `Updated DEV-BUDDY.md enforcement rules to v2.6.0.`
 - Created CLAUDE.md: `Created ./CLAUDE.md with DEV-BUDDY.md pointer.`
 - Added pointer to existing CLAUDE.md: `Added DEV-BUDDY.md pointer to ./CLAUDE.md.`
 - Migrated legacy block: `Migrated legacy enforcement block to DEV-BUDDY.md.`
@@ -83,7 +95,7 @@ Only print a message if something changed:
 The following is the canonical DEV-BUDDY.md content. Use this exact content (substituting the current `ENFORCEMENT_VERSION` into the version marker) when creating or updating the file.
 
 ```markdown
-<!-- DEV BUDDY-OS v2.5.0 -->
+<!-- DEV-BUDDY v2.6.0 -->
 # Dev Buddy — Enforcement Rules
 
 These rules are MANDATORY. They override default Claude Code behavior for all workflow actions.

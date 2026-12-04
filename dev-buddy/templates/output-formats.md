@@ -214,6 +214,7 @@ Project Commands:
   /dev-buddy:connect            Connect to shared context repo
   /dev-buddy:profile            Generate or view project profile
   /dev-buddy:update             Check for Dev Buddy updates
+  /dev-buddy:migrate            Move a Sigil OS project to Dev Buddy
 
 Natural Language:
   Just describe what you want! Dev Buddy understands:

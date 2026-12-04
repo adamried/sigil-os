@@ -1,7 +1,7 @@
 ---
 name: jira
 description: Adapter for Atlassian Jira — fetches tickets, parents, categorizes work types, and writes implementation results back via Atlassian MCP tools.
-version: 1.2.1
+version: 1.3.0
 category: integration
 chainable: false
 invokes: []
@@ -117,6 +117,38 @@ Called by `ticket-loader` Step 2.
    - `parent_key` → `fields.parent.key` (if exists)
    - `subtask_count` → length of `fields.subtasks`
    - `link_count` → length of `fields.issuelinks`
+
+5. **Request the Acceptance Criteria field explicitly.** A default issue read can leave custom fields out. When `config.custom_fields.acceptance_criteria` is set, pass that field ID in the tool's field-selection argument if it has one. If the field is missing from the response, read the issue again with the field requested before treating it as empty. An unread field is not an empty field.
+
+6. **Read PO Buddy ticket sections, when present.** Tickets written by PO Buddy (the stage before Dev Buddy) use fixed headings in the description. Parse them into `po_ticket` and return it with the structured data. A ticket without these headings returns `po_ticket: null` and is handled as before.
+
+   | Heading in the description | Field | What to extract |
+   |----------------------------|-------|-----------------|
+   | `## Requirements` | `requirements` | Each bullet, with the requirement IDs in its trailing parentheses (for example `FR-3`, `ER-1`, `NFR-2`) |
+   | `## Design` | `design` | Each table row: journey, frame links, notes. Set `design_state` (see below) |
+   | `## Do not build` | `do_not_build` | Each table row: item and reason |
+   | `## Gates` | `gates` | Each table row: decision or approval, owner, status |
+   | `## Done when` | `done_when` | The exit criteria |
+   | Acceptance Criteria field | `ac_ids` | Every ID shaped like `AC-<EPIC>-<n>`, in order |
+
+   `design_state` is one of:
+   - `not_needed`: the section says nothing is user-facing
+   - `ready`: every row has at least one frame link
+   - `missing`: the section exists but a row has no link, or the text says the design is held, pending, or blocked
+
+   ```json
+   {
+     "po_ticket": {
+       "requirements": [{ "text": "Show the saved card on the review step", "ids": ["FR-3", "ER-1"] }],
+       "design": [{ "journey": "Journey 1", "frames": ["https://..."], "notes": "PM-produced" }],
+       "design_state": "ready",
+       "do_not_build": [{ "item": "Card editing", "reason": "Phase 2" }],
+       "gates": [{ "item": "Legal copy approval", "owner": "Legal", "status": "Approved" }],
+       "done_when": "...",
+       "ac_ids": ["AC-PAY-1", "AC-PAY-2"]
+     }
+   }
+   ```
 
 **On error:**
 - 404 / Not found → return `{ error: "not_found", message: "Ticket {key} not found" }`
@@ -275,6 +307,7 @@ Called by `handoff-back` Step 3.
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.3.0 | 2026-12-04 | Request the Acceptance Criteria field explicitly; parse PO Buddy ticket sections (requirements with IDs, design frames and state, do-not-build, gates, done-when, AC IDs) into `po_ticket` |
 | 1.2.1 | 2026-03-09 | Configurable custom fields (story_points, acceptance_criteria); epic name override for maintenance routing; pre-decomposed detection for Stories with AC; generalized config schema with maintenance_epic_patterns. |
 | 1.1.0 | 2026-02-20 | S4-104 Phase 2: Added write protocols — Post Summary (addComment), Transition Status (transitionJiraIssue), Link Artifact (remote links with fallback). |
 | 1.0.0 | 2026-02-20 | Initial release — S4-104 Phase 1: Fetch Ticket, Fetch Parent, Categorize protocols (read-only) |

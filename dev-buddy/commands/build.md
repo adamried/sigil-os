@@ -24,6 +24,8 @@ The preflight check is now handled automatically by the SessionStart hook (`hook
 
 If the hook output indicates files need to be created/updated, follow the instructions before proceeding.
 
+**Old-name projects:** if the hook reports `status: "migrate"`, or `.sigil/` exists and `.dev-buddy/` does not, stop here. Tell the user the project was set up as Sigil OS and that `/dev-buddy:migrate` renames it in one step. Do not create files and do not route to any workflow until it is migrated.
+
 ---
 
 ### Step 0b: Load Configuration (three-layer cascade — S4-001 FR-A07)
@@ -239,6 +241,7 @@ If input came from ticket-loader (enriched context):
 - Pass `ticket_metadata` alongside the `enriched_description` to spec-writer
 - spec-writer receives the ticket context and uses it to pre-populate the spec
 - `ticket_metadata` is preserved in the chain context for downstream skills (complexity-assessor, handoff-back)
+- If ticket-loader returned a `po_ticket` (a ticket written by PO Buddy), pass it and `routing_hints.spec_is_approved` through the chain too. spec-writer records the ticket's requirements as written, and clarifier asks only technical questions
 
 If user provided a feature description (plain text or enriched):
 
@@ -325,7 +328,7 @@ Runs after task-decomposer completes OR when `/dev-buddy:build continue` resumes
 1. Read tasks file from spec path (`/.dev-buddy/specs/###-feature/tasks.md`)
 2. **Create a feature branch** (S4-001 FR-A02) before committing spec artifacts:
    - Check the current branch with `git rev-parse --abbrev-ref HEAD`
-   - If already on a non-default branch matching a Dev Buddy feature pattern (e.g., `dev-buddy/###-feature-name`, `feature/###-feature-name`, or a constitution-defined pattern), reuse it
+   - If already on a non-default branch matching a Dev Buddy feature pattern (e.g., `dev-buddy/###-feature-name`, `feature/###-feature-name`, a constitution-defined pattern, or `sigil/###-feature-name` from before the rename), reuse it
    - Otherwise, determine the branch name:
      - If `.dev-buddy/constitution.md` Article 2 defines a branch naming convention, use it (e.g., `feature/<ticket>-<slug>`)
      - Else, default to `dev-buddy/<spec-dir-name>` (e.g., `dev-buddy/003-user-auth`)
