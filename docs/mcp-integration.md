@@ -116,14 +116,14 @@ A PO Buddy ticket carries decisions that were already made. Dev Buddy reads them
 |---------------|-----------------------------|
 | Acceptance Criteria field, with IDs such as `AC-PAY-1` | Treats it as the spec. Builds and validates criterion by criterion, and reports each ID in the summary it posts back |
 | `## Requirements`, each bullet ending in IDs such as `(FR-3, ER-1)` | Keeps the IDs in the spec, commits, and summary |
-| `## Design`, a table of frame links per journey | Passes the frames to the developer agent as the visual source of truth |
+| `## Design` table of frame links per journey, or `**Design:**` lines on a story | Passes the frames to the developer agent as the visual source of truth |
 | `## Do not build` | Treats each item as a constraint. Code review checks for it |
 | `## Gates` | Names any decision that is still open before building |
 | `## Done when` | Adds it to the exit criteria |
 
 **One setting makes this work.** Set `custom_fields.acceptance_criteria` in your Jira adapter config to the same field ID PO Buddy writes to. That ID is in PO Buddy's `atlassian-config-reference.md`. While it is empty, Dev Buddy cannot see the criteria, does not recognize the ticket as ready to build, and specifies it a second time.
 
-**Missing designs stop the build.** If the `## Design` section has a journey with no frame link, Dev Buddy stops and asks before writing code. You can wait for the design or continue without it. Continuing is logged as a waiver.
+**Missing designs stop the build.** If the ticket names a design but has no frame link for it, or says the design is held or blocked, Dev Buddy stops and asks before writing code. You can wait for the design or continue without it. Continuing is logged as a waiver.
 
 **Product questions go back to the PO.** When the ticket does not answer a scope or behavior question, Dev Buddy says so and leaves it for the ticket. It does not guess. Technical decisions are still handled as your track setting says.
 

@@ -109,7 +109,7 @@ Map the ticket's issue type and labels to a Dev Buddy work category:
 Runs only when the adapter returned a `po_ticket` (see the adapter's Fetch Ticket protocol). These tickets come from an approved PRD, so their content is a set of product decisions, not a starting point for new ones.
 
 1. **Design check.** Read `po_ticket.design_state`:
-   - `ready` or `not_needed` → continue.
+   - `ready`, `not_needed`, or `not_stated` → continue.
    - `missing` → stop before any code is written. Tell the user which journey has no design and that the ticket was written to be built against one. Offer two options: wait for the design, or continue without it. Continuing is the user's call, never the default, including in autonomous mode. If they continue, log a waiver in `.dev-buddy/waivers.md` naming the ticket and the journey.
 2. **Open gates.** For each `po_ticket.gates` row whose status is not approved, decided, or done, name it to the user before building. Gates do not block by themselves. They tell the user what is still undecided.
 3. **Carry the decisions forward.** Add `po_ticket` to the enriched context, and append these blocks to `enriched_description` so every downstream skill sees them:

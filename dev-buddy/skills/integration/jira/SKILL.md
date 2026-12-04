@@ -120,12 +120,12 @@ Called by `ticket-loader` Step 2.
 
 5. **Request the Acceptance Criteria field explicitly.** A default issue read can leave custom fields out. When `config.custom_fields.acceptance_criteria` is set, pass that field ID in the tool's field-selection argument if it has one. If the field is missing from the response, read the issue again with the field requested before treating it as empty. An unread field is not an empty field.
 
-6. **Read PO Buddy ticket sections, when present.** Tickets written by PO Buddy (the stage before Dev Buddy) use fixed headings in the description. Parse them into `po_ticket` and return it with the structured data. A ticket without these headings returns `po_ticket: null` and is handled as before.
+6. **Read PO Buddy ticket sections, when present.** Tickets written by PO Buddy (the stage before Dev Buddy) use fixed headings in the description. PO Buddy writes two shapes: a whole PRD or phase as one ticket, which has all the headings below, and a decomposed story, which has `## Requirements` and a `**Design:**` line. Parse whichever is there into `po_ticket` and return it with the structured data. A ticket with no `## Requirements` heading returns `po_ticket: null` and is handled as before.
 
    | Heading in the description | Field | What to extract |
    |----------------------------|-------|-----------------|
    | `## Requirements` | `requirements` | Each bullet, with the requirement IDs in its trailing parentheses (for example `FR-3`, `ER-1`, `NFR-2`) |
-   | `## Design` | `design` | Each table row: journey, frame links, notes. Set `design_state` (see below) |
+   | `## Design` table, or one or more `**Design:**` lines | `design` | Each table row or line: journey or frame name, frame links, notes. Set `design_state` (see below) |
    | `## Do not build` | `do_not_build` | Each table row: item and reason |
    | `## Gates` | `gates` | Each table row: decision or approval, owner, status |
    | `## Done when` | `done_when` | The exit criteria |
@@ -134,7 +134,8 @@ Called by `ticket-loader` Step 2.
    `design_state` is one of:
    - `not_needed`: the section says nothing is user-facing
    - `ready`: every row has at least one frame link
-   - `missing`: the section exists but a row has no link, or the text says the design is held, pending, or blocked
+   - `missing`: a design section or line exists but has no link, or the ticket says the design is held, pending, or blocked
+   - `not_stated`: the ticket has no design section or line at all. Nothing to check
 
    ```json
    {
