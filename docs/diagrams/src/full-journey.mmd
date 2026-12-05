@@ -1,0 +1,41 @@
+sequenceDiagram
+    participant You
+    participant Hollin
+    participant Agents as AI Agents
+    participant Code as Your Code
+
+    rect rgb(224, 242, 254)
+        Note over You,Hollin: 1. Describe
+        You->>Hollin: "Add a contact form"
+    end
+
+    rect rgb(224, 231, 255)
+        Note over Hollin,Agents: 2. Specify
+        Hollin->>Agents: Analyze request
+        Agents->>Hollin: Create specification
+        Hollin-->>You: Show spec for review
+        You->>Hollin: Approve (or request changes)
+    end
+
+    rect rgb(254, 243, 199)
+        Note over Hollin,Agents: 3. Clarify
+        Hollin->>Agents: Check for ambiguities
+        Agents-->>You: Ask clarifying questions
+        You->>Hollin: Provide answers
+    end
+
+    rect rgb(209, 250, 229)
+        Note over Hollin,Code: 4. Build
+        Hollin->>Agents: Create plan
+        Agents->>Agents: Break into tasks
+        loop Each Task
+            Agents->>Code: Write code
+            Agents->>Agents: Run tests
+        end
+    end
+
+    rect rgb(220, 252, 231)
+        Note over Hollin,You: 5. Deliver
+        Agents->>Agents: Quality checks
+        Hollin-->>You: Feature complete!
+    end

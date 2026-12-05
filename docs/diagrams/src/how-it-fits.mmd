@@ -1,0 +1,35 @@
+flowchart TD
+    subgraph You
+        A[Your Ideas]
+    end
+
+    subgraph Hollin[Hollin]
+        B[Orchestrator]
+        B --> C[Business Analyst]
+        B --> D[Architect]
+        B --> E[Developer]
+        B --> F[QA Engineer]
+
+        C --> G[Specifications]
+        D --> H[Plans]
+        E --> I[Code]
+        F --> J[Quality Checks]
+    end
+
+    subgraph Claude[Claude Code]
+        K[AI Engine]
+    end
+
+    subgraph Project[Your Project]
+        L[Working Software]
+    end
+
+    A --> B
+    B --> K
+    K --> B
+    J --> L
+
+    style You fill:#e0f2fe,stroke:#0ea5e9
+    style Hollin fill:#e0e7ff,stroke:#6366f1
+    style Claude fill:#fef3c7,stroke:#f59e0b
+    style Project fill:#d1fae5,stroke:#10b981

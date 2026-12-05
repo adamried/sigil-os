@@ -113,11 +113,7 @@ When you run `/hollin:build`, several things happen in the background to keep yo
 
 Follow these steps when you start Hollin for the first time.
 
-```mermaid
-flowchart LR
-    A["1. /hollin:setup"] --> B["2. /hollin:build"]
-    B --> C["3. /hollin:build 'description'"]
-```
+![Your first session in three steps: run /hollin:setup, then /hollin:build, then /hollin:build with a description.](diagrams/first-session.svg)
 
 1. **Set up your project.**
    ```
@@ -538,13 +534,7 @@ You can also run `/hollin:handoff` independently at any time to create a package
 | Build Plan | How to build it |
 | Task Breakdown | What to do and in what order |
 
-```mermaid
-flowchart LR
-    A["/hollin:handoff"] --> B["Feature Doc"]
-    A --> C["Follow-Up Answers"]
-    A --> D["Build Plan"]
-    A --> E["Task Breakdown"]
-```
+![/hollin:handoff produces four documents: a Feature Doc, Follow-Up Answers, a Build Plan, and a Task Breakdown.](diagrams/handoff-outputs.svg)
 
 **After handoff:**
 
@@ -669,13 +659,7 @@ Hollin captures lessons as you work. This builds a shared memory that helps avoi
 
 **How the cycle works:**
 
-```mermaid
-flowchart LR
-    A[Capture] --> B[Reference]
-    B --> C[Review]
-    C --> D[Promote]
-    D --> E[Archive]
-```
+![The learning loop in five stages: Capture, Reference, Review, Promote, Archive.](diagrams/learning-loop.svg)
 
 1. **Capture** -- Lessons are recorded after each task.
 2. **Reference** -- Relevant lessons load before each task starts.

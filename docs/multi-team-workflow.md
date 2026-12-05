@@ -6,29 +6,7 @@ This guide explains how Hollin shares learnings, standards, and project context 
 
 Hollin connects product decisions, engineering knowledge, and project standards. Shared context lets all of this flow between projects without manual copying.
 
-```mermaid
-flowchart TD
-    subgraph SharedRepo["Shared Context Repo (GitHub)"]
-        LEARN["learnings/"]
-        PROF["profiles/"]
-        STD["shared-standards/"]
-    end
-
-    subgraph RepoA["Repo A: Web App"]
-        CONST_A["Constitution"]
-        MEM_A["Local Memory"]
-    end
-
-    subgraph RepoB["Repo B: API Server"]
-        CONST_B["Constitution"]
-        MEM_B["Local Memory"]
-    end
-
-    MEM_A <-->|"push / pull via MCP"| LEARN
-    MEM_B <-->|"push / pull via MCP"| LEARN
-    STD -->|"@inherit"| CONST_A
-    STD -->|"@inherit"| CONST_B
-```
+![A shared context repo on GitHub holds learnings, profiles, and shared standards. Repo A, a web app, and Repo B, an API server, each have a constitution and local memory. Each repo's local memory pushes to and pulls from the shared learnings through MCP, and each constitution inherits from the shared standards.](diagrams/multi-team-big-picture.svg)
 
 <!-- Alt text: A diagram showing a shared context repo on GitHub with learnings, profiles, and shared-standards directories. Two project repos (Web App and API Server) push and pull learnings via MCP. Shared standards flow into each repo's constitution via @inherit markers. -->
 
@@ -36,33 +14,7 @@ flowchart TD
 
 Product people use Hollin to build a working prototype. Engineers take over to connect real services, clean up code, and handle edge cases.
 
-```mermaid
-flowchart TD
-    subgraph Product["Product Person builds prototype"]
-        P1["`**1.** Describe feature`"]
-        P2["`**2.** Answer questions`"]
-        P3["`**3.** Review spec`"]
-        P4["`**4.** Build prototype`"]
-        P5["`**5.** Validate & review`"]
-        P6["`**6.** Create handoff`"]
-        P1 --> P2 --> P3 --> P4 --> P5 --> P6
-    end
-
-    P6 --> HP["Handoff Package"]
-
-    subgraph Engineering["Engineers finish the project"]
-        E1["`**7.** Review handoff`"]
-        E2["`**8.** Connect services`"]
-        E3["`**9.** Fix UI/UX gaps`"]
-        E4["`**10.** Final validation`"]
-        E1 --> E2 --> E3 --> E4
-    end
-
-    HP --> E1
-
-    E4 -->|"learnings captured"| SR["Shared Context Repo"]
-    SR -->|"available to all"| E5["Next session, any project"]
-```
+![A product person builds a prototype in six steps: describe the feature, answer questions, review the spec, build the prototype, validate and review, and create a handoff. The handoff package goes to engineers, who review it, connect services, fix UI and UX gaps, and run final validation. Learnings are captured in the shared context repo and are available in the next session of any project.](diagrams/product-to-engineering.svg)
 
 <!-- Alt text: A top-down flow with two swim lanes. The product person describes, clarifies, specs, builds, validates, and hands off. The engineer reviews, connects services, fixes gaps, and validates. Learnings flow into the shared context repo, available to anyone in any project. -->
 
@@ -99,19 +51,7 @@ Each person's learnings sync through a shared GitHub repository accessed via Git
 
 ### How syncing happens
 
-```mermaid
-flowchart LR
-    subgraph SessionA["Engineer A's session"]
-        CAPTURE["`Runs **/hollin:learn**`"]
-    end
-
-    CAPTURE -->|"push via MCP"| REPO[("Shared Repo")]
-    CAPTURE -->|"writes locally"| LOCAL["Local files"]
-
-    REPO -->|"pull via MCP"| SessionB["`Engineer B **starts a session**`"]
-
-    SessionB --> READY["Sees 'what's new' summary"]
-```
+![Engineer A runs /hollin:learn, which writes the learning to local files and pushes it to the shared repo through MCP. When Engineer B starts a session, it pulls from the shared repo and shows a what's new summary.](diagrams/learning-sync.svg)
 
 <!-- Alt text: Engineer A runs /hollin:learn, which pushes to the shared repo via MCP and writes locally. The shared repo delivers the learning when Engineer B starts a session, showing a what's new summary. -->
 

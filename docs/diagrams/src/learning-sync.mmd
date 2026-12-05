@@ -1,0 +1,11 @@
+flowchart LR
+    subgraph SessionA["Engineer A's session"]
+        CAPTURE["`Runs **/hollin:learn**`"]
+    end
+
+    CAPTURE -->|"push via MCP"| REPO[("Shared Repo")]
+    CAPTURE -->|"writes locally"| LOCAL["Local files"]
+
+    REPO -->|"pull via MCP"| SessionB["`Engineer B **starts a session**`"]
+
+    SessionB --> READY["Sees 'what's new' summary"]

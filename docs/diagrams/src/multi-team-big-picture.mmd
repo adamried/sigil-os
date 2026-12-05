@@ -1,0 +1,21 @@
+flowchart TD
+    subgraph SharedRepo["Shared Context Repo (GitHub)"]
+        LEARN["learnings/"]
+        PROF["profiles/"]
+        STD["shared-standards/"]
+    end
+
+    subgraph RepoA["Repo A: Web App"]
+        CONST_A["Constitution"]
+        MEM_A["Local Memory"]
+    end
+
+    subgraph RepoB["Repo B: API Server"]
+        CONST_B["Constitution"]
+        MEM_B["Local Memory"]
+    end
+
+    MEM_A <-->|"push / pull via MCP"| LEARN
+    MEM_B <-->|"push / pull via MCP"| LEARN
+    STD -->|"@inherit"| CONST_A
+    STD -->|"@inherit"| CONST_B
