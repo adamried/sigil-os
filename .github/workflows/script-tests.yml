@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Shell syntax
         run: |
-          for f in dev-buddy/hooks/*.sh dev-buddy/scripts/*.sh scripts/*.sh; do
+          for f in hollin/hooks/*.sh hollin/scripts/*.sh scripts/*.sh; do
             bash -n "$f"
           done
       - name: Regression tests

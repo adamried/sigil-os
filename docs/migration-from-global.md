@@ -1,4 +1,4 @@
-# Migration Guide: Prism OS Global Install to the Dev Buddy Plugin
+# Migration Guide: Prism OS Global Install to the Hollin Plugin
 
 This guide applies only if you ran `install-global.sh` in early 2026, when this project was called Prism OS. That installer shipped from 2026-01-26 to 2026-02-05. If you have only ever used the Claude Code plugin, you do not need this page.
 
@@ -24,13 +24,13 @@ ls -d ~/.prism-os ~/.claude/.prism-version
 ## Step 1: Install the Plugin
 
 ```bash
-claude plugin marketplace add adamried/dev-buddy
-claude plugin install dev-buddy@dev-buddy
+claude plugin marketplace add adamried/hollin
+claude plugin install hollin@hollin
 ```
 
 ## Step 2: Preview the Cleanup
 
-In a Claude Code session, run `/dev-buddy:update`. It detects the old install and shows a preview. Or run the script yourself. Without options it changes nothing:
+In a Claude Code session, run `/hollin:update`. It detects the old install and shows a preview. Or run the script yourself. Without options it changes nothing:
 
 ```bash
 bash <plugin-folder>/scripts/remove-legacy-global-install.sh
@@ -65,12 +65,12 @@ Running it again is safe. It reports what is left and removes nothing more.
 
 ## Projects From That Version
 
-A project set up with Prism OS has a `PRISM.md` file and a `memory/` folder. `/dev-buddy:migrate` does not convert those. It handles projects set up as Sigil OS, which have `.sigil/` and `SIGIL.md`. For a Prism OS project, run `/dev-buddy:setup` to start fresh and copy over what you need from `memory/`.
+A project set up with Prism OS has a `PRISM.md` file and a `memory/` folder. `/hollin:migrate` does not convert those. It handles projects set up as Sigil OS, which have `.sigil/` and `SIGIL.md`. For a Prism OS project, run `/hollin:setup` to start fresh and copy over what you need from `memory/`.
 
 For a Sigil OS project, see the [Sigil OS migration guide](migration-from-sigil.md).
 
 ## Getting Help
 
-- **Documentation:** `/dev-buddy:build help`
-- **Issues:** https://github.com/adamried/dev-buddy/issues
-- **Updates:** `/dev-buddy:update`
+- **Documentation:** `/hollin:build help`
+- **Issues:** https://github.com/adamried/hollin/issues
+- **Updates:** `/hollin:update`

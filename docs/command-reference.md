@@ -1,6 +1,6 @@
 # Command Reference
 
-> Quick reference for all Dev Buddy commands.
+> Quick reference for all Hollin commands.
 
 ---
 
@@ -8,79 +8,79 @@
 
 | Command | Purpose | When to Use |
 |---------|---------|-------------|
-| `/dev-buddy:build` | **Unified entry point** — status, start, resume | Starting any workflow |
-| `/dev-buddy:setup` | Initialize Dev Buddy in a new project | First-time project setup |
-| `/dev-buddy:dashboard` | Project status overview + suggested next action (read-only) | Quick check-in, no prompts |
-| `/dev-buddy:status` | Detailed mid-workflow status view (read-only) | Long-running implementations |
-| `/dev-buddy:continue` | Resume the current workflow | Terser alternative to `/dev-buddy:build continue` |
-| `/dev-buddy:spec` | Write or manage a specification on its own | Spec-only work, no auto-pipeline |
-| `/dev-buddy:tasks` | Decompose an existing plan into tasks | When `plan.md` exists and you want tasks |
-| `/dev-buddy:review` | Run code or security review on demand | Reviewing changes outside the pipeline |
-| `/dev-buddy:export` | Produce a stakeholder-friendly summary | Sharing progress with non-engineering audiences |
-| `/dev-buddy:handoff` | Generate engineer review package | Ready for technical review |
-| `/dev-buddy:constitution` | View or edit project rules | First-time setup or updates |
-| `/dev-buddy:learn` | View, search, or review learnings | Reviewing institutional memory |
-| `/dev-buddy:connect` | Connect project to shared context repo | Multi-project sharing setup |
-| `/dev-buddy:profile` | Generate or view project profile | Describing your tech stack and APIs |
-| `/dev-buddy:config` | View or change configuration (user track, execution mode, audit mode) | Adjusting Dev Buddy's behavior |
-| `/dev-buddy:audit` | View or manage the workflow audit log | Reviewing what happened in a workflow |
-| `/dev-buddy:update` | Check for and install Dev Buddy updates | Keeping Dev Buddy current |
-| `/dev-buddy:migrate` | Move a project set up as Sigil OS to Dev Buddy | Once per existing project after upgrading to v0.34.0 |
+| `/hollin:build` | **Unified entry point** — status, start, resume | Starting any workflow |
+| `/hollin:setup` | Initialize Hollin in a new project | First-time project setup |
+| `/hollin:dashboard` | Project status overview + suggested next action (read-only) | Quick check-in, no prompts |
+| `/hollin:status` | Detailed mid-workflow status view (read-only) | Long-running implementations |
+| `/hollin:continue` | Resume the current workflow | Terser alternative to `/hollin:build continue` |
+| `/hollin:spec` | Write or manage a specification on its own | Spec-only work, no auto-pipeline |
+| `/hollin:tasks` | Decompose an existing plan into tasks | When `plan.md` exists and you want tasks |
+| `/hollin:review` | Run code or security review on demand | Reviewing changes outside the pipeline |
+| `/hollin:export` | Produce a stakeholder-friendly summary | Sharing progress with non-engineering audiences |
+| `/hollin:handoff` | Generate engineer review package | Ready for technical review |
+| `/hollin:constitution` | View or edit project rules | First-time setup or updates |
+| `/hollin:learn` | View, search, or review learnings | Reviewing institutional memory |
+| `/hollin:connect` | Connect project to shared context repo | Multi-project sharing setup |
+| `/hollin:profile` | Generate or view project profile | Describing your tech stack and APIs |
+| `/hollin:config` | View or change configuration (user track, execution mode, audit mode) | Adjusting Hollin's behavior |
+| `/hollin:audit` | View or manage the workflow audit log | Reviewing what happened in a workflow |
+| `/hollin:update` | Check for and install Hollin updates | Keeping Hollin current |
+| `/hollin:migrate` | Move a project set up as Sigil OS to Hollin | Once per existing project after upgrading to v0.34.0 |
 
 ---
 
 ## Command Flow
 
-`/dev-buddy:build` is the recommended entry point. It detects your project state and routes to the right phase automatically. All workflow phases (specification, clarification, planning, tasks, validation, review) are handled automatically by the orchestrator.
+`/hollin:build` is the recommended entry point. It detects your project state and routes to the right phase automatically. All workflow phases (specification, clarification, planning, tasks, validation, review) are handled automatically by the orchestrator.
 
 ```
-/dev-buddy:setup (one-time project setup)
+/hollin:setup (one-time project setup)
         ↓
-/dev-buddy:build "description" (start a feature — all phases run automatically)
+/hollin:build "description" (start a feature — all phases run automatically)
         ↓
     Specify → Clarify → Plan → Tasks → Implement → Validate → Review
         ↓
     Next-action prompt: build another feature, hand off, or wrap up
 ```
 
-After code review passes, Dev Buddy offers your next step inline — including engineer handoff. You can also run `/dev-buddy:handoff` independently at any time.
+After code review passes, Hollin offers your next step inline — including engineer handoff. You can also run `/hollin:handoff` independently at any time.
 
-You can use `/dev-buddy:build` or `/dev-buddy:build status` at any point to see where you are.
+You can use `/hollin:build` or `/hollin:build status` at any point to see where you are.
 
 ---
 
-## /dev-buddy:build
+## /hollin:build
 
-The unified entry point for all Dev Buddy workflows. This is the recommended way to interact with Dev Buddy.
+The unified entry point for all Hollin workflows. This is the recommended way to interact with Hollin.
 
 ### Syntax
 
 ```
-/dev-buddy:build
-/dev-buddy:build "feature description"
-/dev-buddy:build PROJ-123
-/dev-buddy:build continue
-/dev-buddy:build status
-/dev-buddy:build help
+/hollin:build
+/hollin:build "feature description"
+/hollin:build PROJ-123
+/hollin:build continue
+/hollin:build status
+/hollin:build help
 ```
 
 ### Variants
 
 | Usage | What It Does |
 |-------|-------------|
-| `/dev-buddy:build` | Show status dashboard and suggest next action |
-| `/dev-buddy:build "description"` | Start building a new feature from your description |
-| `/dev-buddy:build PROJ-123` | Start from an external ticket (Jira, etc.) — fetches ticket details and routes by work type |
-| `/dev-buddy:build continue` | Resume where you left off |
-| `/dev-buddy:build status` | Show detailed workflow status |
-| `/dev-buddy:build help` | Show all available commands |
+| `/hollin:build` | Show status dashboard and suggest next action |
+| `/hollin:build "description"` | Start building a new feature from your description |
+| `/hollin:build PROJ-123` | Start from an external ticket (Jira, etc.) — fetches ticket details and routes by work type |
+| `/hollin:build continue` | Resume where you left off |
+| `/hollin:build status` | Show detailed workflow status |
+| `/hollin:build help` | Show all available commands |
 
 ### What It Does
 
-1. Runs a **preflight check** to verify Dev Buddy is installed correctly
+1. Runs a **preflight check** to verify Hollin is installed correctly
 2. Loads your project context from `project-context.md`
 3. If shared context is active and your constitution has inherited standards, **pulls the latest standards** and refreshes them in your constitution. Flags any conflicts based on enforcement levels (required standards block, recommended standards warn).
-4. **Checks for expired overrides** in `/.dev-buddy/waivers.md` and warns about any that need attention.
+4. **Checks for expired overrides** in `/.hollin/waivers.md` and warns about any that need attention.
 5. Detects your current workflow state
 6. Routes to the appropriate action:
    - No active workflow → Suggests starting one
@@ -95,7 +95,7 @@ The unified entry point for all Dev Buddy workflows. This is the recommended way
    - If the feature came from a ticket, **automatically updates the ticket** with a summary and status transition
    - Presents a **next-action prompt**:
      - **Build another feature** — start a new spec immediately
-     - **Hand off to an engineer** — generate a review package inline (same as `/dev-buddy:handoff`)
+     - **Hand off to an engineer** — generate a review package inline (same as `/hollin:handoff`)
      - **Update ticket and close** — (if ticket-driven) update the originating ticket
      - **Done for now** — wrap up the session
 
@@ -105,28 +105,28 @@ You don't need to remember the exact syntax. These all work:
 
 | Instead of... | You can say... |
 |---------------|----------------|
-| `/dev-buddy:build "Add login"` | "I want to add user login" |
-| `/dev-buddy:build PROJ-123` | "Work on PROJ-123" or "Pick up PROJ-123" |
-| `/dev-buddy:build status` | "What's the progress?" |
-| `/dev-buddy:build continue` | "Keep going" or "Next step" |
-| `/dev-buddy:build help` | "What can you do?" |
+| `/hollin:build "Add login"` | "I want to add user login" |
+| `/hollin:build PROJ-123` | "Work on PROJ-123" or "Pick up PROJ-123" |
+| `/hollin:build status` | "What's the progress?" |
+| `/hollin:build continue` | "Keep going" or "Next step" |
+| `/hollin:build help` | "What can you do?" |
 
 ### When to Use
 
-- **Every time you start a session** — `/dev-buddy:build` orients you
-- **Starting a new feature** — `/dev-buddy:build "your description"`
-- **Returning after a break** — `/dev-buddy:build continue`
+- **Every time you start a session** — `/hollin:build` orients you
+- **Starting a new feature** — `/hollin:build "your description"`
+- **Returning after a break** — `/hollin:build continue`
 
 ---
 
-## /dev-buddy:constitution
+## /hollin:constitution
 
 View or edit your project's rules and standards.
 
 ### Syntax
 
 ```
-/dev-buddy:constitution
+/hollin:constitution
 ```
 
 ### What It Does
@@ -136,7 +136,7 @@ View or edit your project's rules and standards.
 
 ### First-Time Setup
 
-When you run `/dev-buddy:constitution` for the first time, Dev Buddy asks about:
+When you run `/hollin:constitution` for the first time, Hollin asks about:
 
 1. **Technology Stack** — What languages and frameworks to use
 2. **Code Standards** — Naming conventions and style rules
@@ -149,7 +149,7 @@ When you run `/dev-buddy:constitution` for the first time, Dev Buddy asks about:
 ### Example Session
 
 ```
-Dev Buddy: Let's set up your project constitution.
+Hollin: Let's set up your project constitution.
 I'll ask a few questions about your preferences.
 
 What programming language will this project use?
@@ -199,14 +199,14 @@ The constitution ensures:
 
 ---
 
-## /dev-buddy:handoff
+## /hollin:handoff
 
 Generate a package for engineer review.
 
 ### Syntax
 
 ```
-/dev-buddy:handoff
+/hollin:handoff
 ```
 
 ### What It Does
@@ -264,31 +264,31 @@ Generate a package for engineer review.
 
 ### Plain-Language Summary
 
-Dev Buddy provides a summary you can copy:
+Hollin provides a summary you can copy:
 
 > "This package has everything needed to review the contact form feature. It includes what we asked for, how it was built, and what the automated checks found. Please let me know if anything needs changing before we go live."
 
 ---
 
-## /dev-buddy:learn
+## /hollin:learn
 
 View, search, or review project learnings.
 
 ### Syntax
 
 ```
-/dev-buddy:learn
-/dev-buddy:learn --review
-/dev-buddy:learn --search "query"
+/hollin:learn
+/hollin:learn --review
+/hollin:learn --search "query"
 ```
 
 ### Variants
 
 | Usage | What It Does |
 |-------|-------------|
-| `/dev-buddy:learn` | Show current learnings summary |
-| `/dev-buddy:learn --review` | Start interactive review and cleanup session |
-| `/dev-buddy:learn --search "query"` | Search learnings for specific topics |
+| `/hollin:learn` | Show current learnings summary |
+| `/hollin:learn --review` | Start interactive review and cleanup session |
+| `/hollin:learn --search "query"` | Search learnings for specific topics |
 
 ### What It Does
 
@@ -323,40 +323,40 @@ View, search, or review project learnings.
 
 ---
 
-## /dev-buddy:connect
+## /hollin:connect
 
 Connect your project to a shared context repository for cross-project learnings.
 
 ### Syntax
 
 ```
-/dev-buddy:connect
-/dev-buddy:connect org/repo
+/hollin:connect
+/hollin:connect org/repo
 ```
 
 ### Variants
 
 | Usage | What It Does |
 |-------|-------------|
-| `/dev-buddy:connect` | Start the guided setup wizard (3 steps) |
-| `/dev-buddy:connect org/repo` | Connect directly to a specific shared repo |
+| `/hollin:connect` | Start the guided setup wizard (3 steps) |
+| `/hollin:connect org/repo` | Connect directly to a specific shared repo |
 
 ### What It Does
 
 1. Checks that GitHub MCP is available
 2. Validates access to the shared repository
 3. Scaffolds the repo structure if empty (learnings, profiles, shared-standards)
-4. Creates a local connection file at `~/.dev-buddy/registry.json`
+4. Creates a local connection file at `~/.hollin/registry.json`
 5. Discovers shared standards (with enforcement levels) and applies them to your constitution — required standards are auto-applied, recommended standards ask for confirmation
 6. Discovers external tool integrations (e.g., Jira adapter) and imports org-level defaults
 
 ### After Connecting
 
-- Learnings sync automatically when you use `/dev-buddy:learn`
+- Learnings sync automatically when you use `/hollin:learn`
 - Latest shared context loads automatically at session start
 - A "what's new" summary shows entries added since your last session
 - Shared standards refresh automatically at each session start
-- External tool adapters are available for ticket-driven workflows (e.g., `/dev-buddy:build PROJ-123`)
+- External tool adapters are available for ticket-driven workflows (e.g., `/hollin:build PROJ-123`)
 
 ### When to Use
 
@@ -366,7 +366,7 @@ Connect your project to a shared context repository for cross-project learnings.
 
 ### Disconnecting
 
-Remove the project's entry from `~/.dev-buddy/registry.json` or delete the file. No separate disconnect command is needed.
+Remove the project's entry from `~/.hollin/registry.json` or delete the file. No separate disconnect command is needed.
 
 ### Related
 
@@ -375,23 +375,23 @@ Remove the project's entry from `~/.dev-buddy/registry.json` or delete the file.
 
 ---
 
-## /dev-buddy:profile
+## /hollin:profile
 
 Generate or view your project's profile — a description of your tech stack, exposed APIs, and consumed dependencies.
 
 ### Syntax
 
 ```
-/dev-buddy:profile
-/dev-buddy:profile --view
+/hollin:profile
+/hollin:profile --view
 ```
 
 ### Variants
 
 | Usage | What It Does |
 |-------|-------------|
-| `/dev-buddy:profile` | Interactive profile generation (or update if one exists) |
-| `/dev-buddy:profile --view` | Display the current project profile |
+| `/hollin:profile` | Interactive profile generation (or update if one exists) |
+| `/hollin:profile --view` | Display the current project profile |
 
 ### What It Does
 
@@ -400,7 +400,7 @@ Generate or view your project's profile — a description of your tech stack, ex
 3. Asks for a short project description
 4. Optionally asks what APIs or events your project exposes and consumes
 5. Optionally asks about databases, auth model, domain glossary, and project structure (Steps 7a–7e)
-6. Generates `.dev-buddy/project-profile.yaml`
+6. Generates `.hollin/project-profile.yaml`
 7. If connected to shared context, publishes the profile for sibling projects to see
 
 ### Profile Sections
@@ -429,10 +429,10 @@ Generate or view your project's profile — a description of your tech stack, ex
 ### Example
 
 ```
-/dev-buddy:profile
+/hollin:profile
 ```
 
-**Dev Buddy responds:**
+**Hollin responds:**
 ```
 Project Profile Setup
 ==============================
@@ -449,7 +449,7 @@ Look right? [Y/n]: y
 What does this project do? (1-2 sentences)
 > Customer-facing web application for product catalog and checkout
 
-Profile saved: .dev-buddy/project-profile.yaml
+Profile saved: .hollin/project-profile.yaml
 Published to shared repo: profiles/web-app.yaml
 ```
 
@@ -461,74 +461,74 @@ Published to shared repo: profiles/web-app.yaml
 
 ### Related
 
-- `/dev-buddy:connect` — Connect to a shared repo to share profiles across projects
+- `/hollin:connect` — Connect to a shared repo to share profiles across projects
 
 ---
 
-## /dev-buddy:setup
+## /hollin:setup
 
-Initialize Dev Buddy in a new project.
+Initialize Hollin in a new project.
 
 ### Syntax
 
 ```
-/dev-buddy:setup
+/hollin:setup
 ```
 
 ### What It Does
 
-1. Creates the `.dev-buddy/` directory structure
-2. Asks your role (Product/Business or Engineering/Technical) and saves to `.dev-buddy/config.yaml`
+1. Creates the `.hollin/` directory structure
+2. Asks your role (Product/Business or Engineering/Technical) and saves to `.hollin/config.yaml`
 3. Asks about shared context — if you work across multiple projects, connects to a shared repo and discovers organizational standards
 4. Runs the constitution writer to set up project principles (with shared standards applied automatically if available)
 5. Optionally generates a project profile
-6. Creates `DEV-BUDDY.md` with enforcement rules
+6. Creates `HOLLIN.md` with enforcement rules
 7. Adds a pointer to `CLAUDE.md`
 
 ### When to Use
 
-- First time using Dev Buddy in a project
-- When `/dev-buddy:build` detects no `.dev-buddy/` directory and recommends setup
+- First time using Hollin in a project
+- When `/hollin:build` detects no `.hollin/` directory and recommends setup
 
 ### What You Get
 
 After setup completes:
 
 ```
-.dev-buddy/
+.hollin/
 ├── config.yaml        ← Your personal settings (gitignored)
 ├── constitution.md    ← Your project's rules
 ├── project-context.md ← Workflow state tracker
 └── learnings/         ← Empty, ready for use
-DEV-BUDDY.md               ← Enforcement rules
+HOLLIN.md               ← Enforcement rules
 CLAUDE.md              ← Updated with pointer
 ```
 
 ---
 
-## /dev-buddy:config
+## /hollin:config
 
-View or change your project's Dev Buddy configuration.
+View or change your project's Hollin configuration.
 
 ### Syntax
 
 ```
-/dev-buddy:config
-/dev-buddy:config set <key> <value>
-/dev-buddy:config reset
+/hollin:config
+/hollin:config set <key> <value>
+/hollin:config reset
 ```
 
 ### Variants
 
 | Usage | What It Does |
 |-------|-------------|
-| `/dev-buddy:config` | Show current settings and offer to change them |
-| `/dev-buddy:config set user_track technical` | Switch to technical mode |
-| `/dev-buddy:config set user_track non-technical` | Switch to non-technical mode |
-| `/dev-buddy:config set execution_mode directed` | Enable directed execution (technical track only) |
-| `/dev-buddy:config set audit_mode true` | Enable workflow audit logging |
-| `/dev-buddy:config set audit_mode false` | Disable workflow audit logging |
-| `/dev-buddy:config reset` | Reset all settings to defaults |
+| `/hollin:config` | Show current settings and offer to change them |
+| `/hollin:config set user_track technical` | Switch to technical mode |
+| `/hollin:config set user_track non-technical` | Switch to non-technical mode |
+| `/hollin:config set execution_mode directed` | Enable directed execution (technical track only) |
+| `/hollin:config set audit_mode true` | Enable workflow audit logging |
+| `/hollin:config set audit_mode false` | Disable workflow audit logging |
+| `/hollin:config reset` | Reset all settings to defaults |
 
 ### Settings
 
@@ -536,7 +536,7 @@ View or change your project's Dev Buddy configuration.
 |---------|---------|---------|-----------------|
 | **User Track** | `non-technical`, `technical` | `non-technical` | Communication style, question depth, detail level |
 | **Execution Mode** | `automatic`, `directed` | `automatic` | How specialists are selected (directed requires technical track) |
-| **Audit Mode** | `true`, `false` | `false` | Whether workflow events are logged to `.dev-buddy/audit-log.md` |
+| **Audit Mode** | `true`, `false` | `false` | Whether workflow events are logged to `.hollin/audit-log.md` |
 
 ### User Track Details
 
@@ -560,31 +560,31 @@ View or change your project's Dev Buddy configuration.
 
 ---
 
-## /dev-buddy:audit
+## /hollin:audit
 
 View or manage the workflow audit log.
 
 ### Syntax
 
 ```
-/dev-buddy:audit
-/dev-buddy:audit full
-/dev-buddy:audit session
-/dev-buddy:audit clear
+/hollin:audit
+/hollin:audit full
+/hollin:audit session
+/hollin:audit clear
 ```
 
 ### Variants
 
 | Usage | What It Does |
 |-------|-------------|
-| `/dev-buddy:audit` | Show summary of the most recent workflow session |
-| `/dev-buddy:audit full` | Show the complete audit log (all sessions) |
-| `/dev-buddy:audit session` | Show details for the current/most recent session only |
-| `/dev-buddy:audit clear` | Archive the current log and start fresh |
+| `/hollin:audit` | Show summary of the most recent workflow session |
+| `/hollin:audit full` | Show the complete audit log (all sessions) |
+| `/hollin:audit session` | Show details for the current/most recent session only |
+| `/hollin:audit clear` | Archive the current log and start fresh |
 
 ### What It Does
 
-1. Reads the audit log at `.dev-buddy/audit-log.md`
+1. Reads the audit log at `.hollin/audit-log.md`
 2. Displays workflow events — which phases ran, in what order, what decisions were made
 3. Adapts detail level to your user track (plain language for non-technical, agent/skill names for technical)
 
@@ -593,10 +593,10 @@ View or manage the workflow audit log.
 Audit mode must be enabled first:
 
 ```
-/dev-buddy:config set audit_mode true
+/hollin:config set audit_mode true
 ```
 
-Once enabled, every `/dev-buddy:build` workflow automatically logs events. Disable with `/dev-buddy:config set audit_mode false`.
+Once enabled, every `/hollin:build` workflow automatically logs events. Disable with `/hollin:config set audit_mode false`.
 
 ### When to Use
 
@@ -606,18 +606,18 @@ Once enabled, every `/dev-buddy:build` workflow automatically logs events. Disab
 
 ### Related
 
-- `/dev-buddy:config` — Enable/disable audit mode
+- `/hollin:config` — Enable/disable audit mode
 
 ---
 
-## /dev-buddy:update
+## /hollin:update
 
-Check for and install Dev Buddy updates.
+Check for and install Hollin updates.
 
 ### Syntax
 
 ```
-/dev-buddy:update
+/hollin:update
 ```
 
 ### What It Does
@@ -635,7 +635,7 @@ Check for and install Dev Buddy updates.
 ### Expected Output
 
 ```markdown
-## Dev Buddy Update Check
+## Hollin Update Check
 
 Current version: X.Y.Z
 Latest version: X.Y.Z+1
@@ -652,44 +652,44 @@ Run the update? (Y/n)
 
 | Command | Purpose | Example |
 |---------|---------|---------|
-| `/dev-buddy:build` | Entry point — status + routing | `/dev-buddy:build "Add user login"` |
-| `/dev-buddy:setup` | Initialize project | `/dev-buddy:setup` |
-| `/dev-buddy:handoff` | Engineer review | `/dev-buddy:handoff` |
-| `/dev-buddy:constitution` | Set project rules | `/dev-buddy:constitution` |
-| `/dev-buddy:learn` | View/review learnings | `/dev-buddy:learn --review` |
-| `/dev-buddy:connect` | Shared context setup | `/dev-buddy:connect org/repo` |
-| `/dev-buddy:profile` | Project profile | `/dev-buddy:profile --view` |
-| `/dev-buddy:config` | Configure Dev Buddy | `/dev-buddy:config set user_track technical` |
-| `/dev-buddy:audit` | View audit log | `/dev-buddy:audit` |
-| `/dev-buddy:update` | Check for updates | `/dev-buddy:update` |
+| `/hollin:build` | Entry point — status + routing | `/hollin:build "Add user login"` |
+| `/hollin:setup` | Initialize project | `/hollin:setup` |
+| `/hollin:handoff` | Engineer review | `/hollin:handoff` |
+| `/hollin:constitution` | Set project rules | `/hollin:constitution` |
+| `/hollin:learn` | View/review learnings | `/hollin:learn --review` |
+| `/hollin:connect` | Shared context setup | `/hollin:connect org/repo` |
+| `/hollin:profile` | Project profile | `/hollin:profile --view` |
+| `/hollin:config` | Configure Hollin | `/hollin:config set user_track technical` |
+| `/hollin:audit` | View audit log | `/hollin:audit` |
+| `/hollin:update` | Check for updates | `/hollin:update` |
 
 ### Typical Workflow
 
 ```
-1. /dev-buddy:setup (one-time project setup)
-2. /dev-buddy:build "feature description" (all phases run automatically)
-3. /dev-buddy:build (check progress anytime)
-4. /dev-buddy:build continue (resume after a break)
-5. /dev-buddy:handoff (before deployment)
+1. /hollin:setup (one-time project setup)
+2. /hollin:build "feature description" (all phases run automatically)
+3. /hollin:build (check progress anytime)
+4. /hollin:build continue (resume after a break)
+5. /hollin:handoff (before deployment)
 ```
 
 ### Renamed in v0.34.0
 
-Sigil OS became Dev Buddy. `/sigil:draw` is now `/dev-buddy:build`, and every other `/sigil:` command kept its name under `/dev-buddy:`. Existing projects run `/dev-buddy:migrate` once. See the [migration guide](migration-from-sigil.md).
+Sigil OS became Hollin. `/sigil:draw` is now `/hollin:build`, and every other `/sigil:` command kept its name under `/hollin:`. Existing projects run `/hollin:migrate` once. See the [migration guide](migration-from-sigil.md).
 
 ### Retired Commands
 
-These commands, listed under their original names, were removed in earlier versions. Use `/dev-buddy:build` instead — it handles all workflow phases automatically.
+These commands, listed under their original names, were removed in earlier versions. Use `/hollin:build` instead — it handles all workflow phases automatically.
 
 | Old Command | What to Use Instead |
 |-------------|-------------------|
-| `sigil-spec` | `/dev-buddy:build "description"` |
-| `sigil-clarify` | `/dev-buddy:build continue` (auto-invoked) |
-| `sigil-plan` | `/dev-buddy:build continue` (auto-invoked) |
-| `sigil-tasks` | `/dev-buddy:build continue` (auto-invoked) |
+| `sigil-spec` | `/hollin:build "description"` |
+| `sigil-clarify` | `/hollin:build continue` (auto-invoked) |
+| `sigil-plan` | `/hollin:build continue` (auto-invoked) |
+| `sigil-tasks` | `/hollin:build continue` (auto-invoked) |
 | `sigil-validate` | Runs automatically after each task |
 | `sigil-review` | Runs automatically after all tasks pass |
-| `sigil-status` | `/dev-buddy:build` or `/dev-buddy:build status` |
+| `sigil-status` | `/hollin:build` or `/hollin:build status` |
 | `sigil-prime` | Context loads automatically at session start |
 
 ---

@@ -1,22 +1,22 @@
 # Changelog
 
-> Dev Buddy was named Sigil OS before v0.34.0. Entries below that version use the old name.
+> Hollin was named Sigil OS before v0.34.0. Entries below that version use the old name.
 
 ## [0.34.0] - 2026-12-04
 
-> **Sigil OS is now Dev Buddy.** A rename release. The workflow, agents, and skills are unchanged. Every name a user types or sees changed, and existing projects run one migration step. Dev Buddy is also now the build stage after PM Copilot and PO Buddy.
+> **Sigil OS is now Hollin.** A rename release. The workflow, agents, and skills are unchanged. Every name a user types or sees changed, and existing projects run one migration step. Hollin is also now the build stage after PM Copilot and PO Buddy.
 
 ### Breaking
 
-- **Plugin and marketplace renamed.** `sigil@sigil-os` is now `dev-buddy@dev-buddy`. The repository moves to `adamried/dev-buddy`. The marketplace carries a `renames` entry so an updated install is carried over to the new plugin name.
-- **Commands renamed.** `/sigil:draw` is now `/dev-buddy:build`. Every other command keeps its name under the `/dev-buddy:` prefix.
-- **Project files renamed.** `.sigil/` is now `.dev-buddy/`, and `SIGIL.md` is now `DEV-BUDDY.md`. Personal settings move from `~/.sigil/` to `~/.dev-buddy/`.
-- **Config keys renamed.** `sigil_team`, `sigil_team_id`, and `sigil_board_id` are now `dev_buddy_team`, `dev_buddy_team_id`, and `dev_buddy_board_id`.
-- **Feature branches and commit type.** New feature branches use the `dev-buddy/` prefix and workflow-artifact commits use the `dev-buddy:` type. Existing `sigil/` branches are still recognized.
+- **Plugin and marketplace renamed.** `sigil@sigil-os` is now `hollin@hollin`. The repository moves to `adamried/hollin`. The marketplace carries a `renames` entry so an updated install is carried over to the new plugin name.
+- **Commands renamed.** `/sigil:draw` is now `/hollin:build`. Every other command keeps its name under the `/hollin:` prefix.
+- **Project files renamed.** `.sigil/` is now `.hollin/`, and `SIGIL.md` is now `HOLLIN.md`. Personal settings move from `~/.sigil/` to `~/.hollin/`.
+- **Config keys renamed.** `sigil_team`, `sigil_team_id`, and `sigil_board_id` are now `hollin_team`, `hollin_team_id`, and `hollin_board_id`.
+- **Feature branches and commit type.** New feature branches use the `hollin/` prefix and workflow-artifact commits use the `hollin:` type. Existing `sigil/` branches are still recognized.
 
 ### Added
 
-- **`/dev-buddy:migrate`** and `scripts/migrate-from-sigil.sh`. One step per project: previews, asks, renames the folder and rules file, updates old paths and command names, and moves personal settings. Never deletes, never commits, safe to run twice, and stops without changes when both the old and new folder exist.
+- **`/hollin:migrate`** and `scripts/migrate-from-sigil.sh`. One step per project: previews, asks, renames the folder and rules file, updates old paths and command names, and moves personal settings. Never deletes, never commits, safe to run twice, and stops without changes when both the old and new folder exist.
 - **Old-name detection at session start.** A project that still has `.sigil/` is reported as needing migration. No workflow runs in it until it is migrated, so a second empty layout is never created beside existing specs.
 - **Tickets from PO Buddy.** The Jira adapter, ticket loader, and implement-ready chain read the design links, held-for-design flag, and requirement IDs that PO Buddy writes. See `docs/mcp-integration.md`.
 - **`docs/migration-from-sigil.md`.**
@@ -24,13 +24,13 @@
 
 ### Fixed
 
-- **The legacy global cleanup could delete personal customizations.** `/dev-buddy:update` and the legacy guide told users to delete `~/.claude/agents/`, `skills/`, `chains/`, and `commands/` whole. Those folders hold every personal command, agent, and skill a user has. The advice is replaced by `scripts/remove-legacy-global-install.sh`: a preview by default, and a file is removed only when both its path and its contents match a file the old installer shipped. Files whose contents differ, and everything else, stay.
+- **The legacy global cleanup could delete personal customizations.** `/hollin:update` and the legacy guide told users to delete `~/.claude/agents/`, `skills/`, `chains/`, and `commands/` whole. Those folders hold every personal command, agent, and skill a user has. The advice is replaced by `scripts/remove-legacy-global-install.sh`: a preview by default, and a file is removed only when both its path and its contents match a file the old installer shipped. Files whose contents differ, and everything else, stay.
 - **Legacy detection looked for names that never existed.** The global installer shipped only while this project was called Prism OS. The Prism to Sigil rename in February rewrote its literal paths in the docs, so detection checked `~/.sigil-os`, which no machine has. It now checks `~/.prism-os` and `~/.claude/.prism-version`. The session hook's legacy block marker is fixed the same way.
 - **Standalone use is unaffected by the PO Buddy tie-in.** A ticket's scope is treated as approved only when it carries requirement or acceptance-criteria IDs from a PRD, not because it has a Requirements heading.
 
 ### Changed
 
-- Enforcement rules version 2.6.0. `DEV-BUDDY.md` is refreshed automatically after migration.
+- Enforcement rules version 2.6.0. `HOLLIN.md` is refreshed automatically after migration.
 - Tagline is now "Describe it. Ship it."
 - Release notes and changelog entries before this version keep the name they shipped under.
 

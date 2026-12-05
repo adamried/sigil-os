@@ -126,4 +126,4 @@ Each task gets a fresh merge. Specialist state does not carry between tasks.
 
 - [Agents README](../../agents/README.md) — Specialist catalog and inheritance model
 - [specialist-selection SKILL.md](../../skills/workflow/specialist-selection/SKILL.md) — Assignment rules
-- [`/dev-buddy:build` command](../../commands/build.md) — Implementation loop that executes the merge
+- [`/hollin:build` command](../../commands/build.md) — Implementation loop that executes the merge

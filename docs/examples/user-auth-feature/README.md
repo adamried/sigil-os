@@ -1,6 +1,6 @@
 # Example: User Authentication Feature
 
-This walkthrough shows how a Product Manager used Dev Buddy to specify, plan, and hand off a user authentication feature. Follow along to see each stage of the workflow in action.
+This walkthrough shows how a Product Manager used Hollin to specify, plan, and hand off a user authentication feature. Follow along to see each stage of the workflow in action.
 
 ---
 
@@ -10,7 +10,7 @@ This walkthrough shows how a Product Manager used Dev Buddy to specify, plan, an
 
 **The Challenge:** Sarah knows *what* users need (login, registration, password reset) but isn't sure how to communicate all the technical details to her engineering team. Previous handoffs have resulted in back-and-forth questions, misunderstandings, and rework.
 
-**The Goal:** Use Dev Buddy to create a complete, unambiguous specification that engineers can implement without confusion.
+**The Goal:** Use Hollin to create a complete, unambiguous specification that engineers can implement without confusion.
 
 ---
 
@@ -18,7 +18,7 @@ This walkthrough shows how a Product Manager used Dev Buddy to specify, plan, an
 
 Before creating any features, Sarah's team established a project constitution. This document captures the "rules of the road" that all features must follow.
 
-**Command:** `/dev-buddy:constitution`
+**Command:** `/hollin:constitution`
 
 **What Sarah Did:** She worked with her tech lead to answer questions about the project's technology choices, coding standards, and requirements.
 
@@ -41,17 +41,17 @@ Before creating any features, Sarah's team established a project constitution. T
 
 With the constitution in place, Sarah was ready to describe the authentication feature.
 
-**Command:** `/dev-buddy:build "Add user authentication to the application"`
+**Command:** `/hollin:build "Add user authentication to the application"`
 
 **What Sarah Provided:**
 
 > "We need users to be able to create accounts with email and password, log in, log out, and reset their passwords if they forget them. Sessions should persist so users don't have to log in every time. We might want social login later."
 
-**What Dev Buddy Produced:** A structured specification (see `spec.md`) containing:
+**What Hollin Produced:** A structured specification (see `spec.md`) containing:
 
 ### User Scenarios
 
-Dev Buddy identified 8 user scenarios and assigned priorities:
+Hollin identified 8 user scenarios and assigned priorities:
 
 | Priority | Scenario | Description |
 |----------|----------|-------------|
@@ -85,17 +85,17 @@ User: id, email, passwordHash, createdAt, lastLoginAt, emailVerified
 Session: id, userId, token, expiresAt, createdAt
 ```
 
-**What Sarah Noticed:** The spec captured details she hadn't explicitly mentioned, like rate limiting for security and accessibility requirements. Dev Buddy filled in best practices based on the constitution.
+**What Sarah Noticed:** The spec captured details she hadn't explicitly mentioned, like rate limiting for security and accessibility requirements. Hollin filled in best practices based on the constitution.
 
 ---
 
 ## Step 3: Clarification Session
 
-Some requirements were ambiguous. Dev Buddy asked targeted questions to resolve them.
+Some requirements were ambiguous. Hollin asked targeted questions to resolve them.
 
-**What happened next:** Dev Buddy automatically started clarification
+**What happened next:** Hollin automatically started clarification
 
-**What Happened:** Over two rounds, Dev Buddy asked 7 questions (see `clarifications.md`):
+**What Happened:** Over two rounds, Hollin asked 7 questions (see `clarifications.md`):
 
 ### Round 1: Core Decisions
 
@@ -150,11 +150,11 @@ Some requirements were ambiguous. Dev Buddy asked targeted questions to resolve 
 
 ## Step 4: Reviewing the Plan
 
-With requirements clarified, Dev Buddy generated an implementation plan.
+With requirements clarified, Hollin generated an implementation plan.
 
-**What happened next:** Dev Buddy automatically generated the plan
+**What happened next:** Hollin automatically generated the plan
 
-**What Dev Buddy Produced:** A technical plan (see `plan.md`) with:
+**What Hollin Produced:** A technical plan (see `plan.md`) with:
 
 ### Constitution Gate Checks
 
@@ -218,11 +218,11 @@ Potential problems and how they'd be prevented:
 
 ## Step 5: Task Breakdown
 
-Finally, Dev Buddy converted the plan into actionable tasks.
+Finally, Hollin converted the plan into actionable tasks.
 
-**What happened next:** Dev Buddy automatically broke the plan into tasks
+**What happened next:** Hollin automatically broke the plan into tasks
 
-**What Dev Buddy Produced:** 18 tasks across 3 phases (see `tasks.md`):
+**What Hollin Produced:** 18 tasks across 3 phases (see `tasks.md`):
 
 ### Understanding the Task List
 
@@ -282,7 +282,7 @@ T002 (Schema) ──► T003 (Migration) ──┘
 
 With everything documented, Sarah was ready to hand off to engineering.
 
-**Command:** `/dev-buddy:handoff`
+**Command:** `/hollin:handoff`
 
 **What Engineers Received:**
 
@@ -309,7 +309,7 @@ With everything documented, Sarah was ready to hand off to engineering.
 
 ### Tips for Your Projects
 
-1. **Be specific in your initial description** - The more detail you provide to `/dev-buddy:build "description"`, the fewer clarification rounds needed.
+1. **Be specific in your initial description** - The more detail you provide to `/hollin:build "description"`, the fewer clarification rounds needed.
 
 2. **Answer clarification questions thoughtfully** - These decisions affect implementation. Take time to consider the options.
 

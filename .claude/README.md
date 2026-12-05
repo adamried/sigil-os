@@ -1,6 +1,6 @@
 # .claude Directory
 
-This directory contains Claude Code configuration for the Dev Buddy plugin.
+This directory contains Claude Code configuration for the Hollin plugin.
 
 ## Structure
 

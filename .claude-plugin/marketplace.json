@@ -1,17 +1,17 @@
 {
-  "name": "dev-buddy",
+  "name": "hollin",
   "owner": {
     "name": "Adam Riedthaler"
   },
   "plugins": [
     {
-      "name": "dev-buddy",
-      "source": "./dev-buddy",
+      "name": "hollin",
+      "source": "./hollin",
       "description": "Non-technical user focused spec-driven development framework for Claude Code",
       "version": "0.34.0"
     }
   ],
   "renames": {
-    "sigil": "dev-buddy"
+    "sigil": "hollin"
   }
 }

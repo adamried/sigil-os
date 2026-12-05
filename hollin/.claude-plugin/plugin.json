@@ -1,0 +1,17 @@
+{
+  "name": "hollin",
+  "version": "0.34.0",
+  "description": "Specification-driven development system for Claude Code",
+  "author": {
+    "name": "Adam Riedthaler"
+  },
+  "repository": "https://github.com/adamried/hollin",
+  "license": "MIT",
+  "keywords": [
+    "workflow",
+    "specification",
+    "development",
+    "qa",
+    "review"
+  ]
+}

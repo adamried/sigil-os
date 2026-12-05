@@ -2,8 +2,8 @@
 # test-scripts.sh: regression tests for the two scripts that change files on a
 # user's machine.
 #
-#   dev-buddy/scripts/remove-legacy-global-install.sh
-#   dev-buddy/scripts/migrate-from-sigil.sh
+#   hollin/scripts/remove-legacy-global-install.sh
+#   hollin/scripts/migrate-from-sigil.sh
 #
 # Every test runs in a throwaway folder with a fake home. Nothing outside it is read
 # or written. Usage: scripts/test-scripts.sh
@@ -11,9 +11,9 @@
 set -u
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-CLEANUP="$REPO_ROOT/dev-buddy/scripts/remove-legacy-global-install.sh"
-MIGRATE="$REPO_ROOT/dev-buddy/scripts/migrate-from-sigil.sh"
-MANIFEST="$REPO_ROOT/dev-buddy/scripts/legacy-global-manifest.txt"
+CLEANUP="$REPO_ROOT/hollin/scripts/remove-legacy-global-install.sh"
+MIGRATE="$REPO_ROOT/hollin/scripts/migrate-from-sigil.sh"
+MANIFEST="$REPO_ROOT/hollin/scripts/legacy-global-manifest.txt"
 
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
@@ -76,14 +76,14 @@ TEST_MANIFEST="$WORK/manifest.txt"
 } > "$TEST_MANIFEST"
 
 before="$(snapshot "$H")"
-out="$(DEV_BUDDY_HOME_OVERRIDE="$H" bash "$CLEANUP" --manifest "$TEST_MANIFEST" 2>&1)"; code=$?
+out="$(HOLLIN_HOME_OVERRIDE="$H" bash "$CLEANUP" --manifest "$TEST_MANIFEST" 2>&1)"; code=$?
 check "preview exits 0" '[ "$code" -eq 0 ]'
 check "preview changes nothing" '[ "$before" = "$(snapshot "$H")" ]'
 check "preview lists the verified legacy file" 'echo "$out" | grep -q "^  commands/prism.md$"'
 check "preview reports the same-name personal agent as left in place" 'echo "$out" | grep -q "^  agents/developer.md$"'
 check "preview never lists an unrelated personal file" '! echo "$out" | grep -Eq "my-personal-skill|my-agent|deploy.md|my-note"'
 
-out="$(DEV_BUDDY_HOME_OVERRIDE="$H" bash "$CLEANUP" --manifest "$TEST_MANIFEST" --apply 2>&1)"; code=$?
+out="$(HOLLIN_HOME_OVERRIDE="$H" bash "$CLEANUP" --manifest "$TEST_MANIFEST" --apply 2>&1)"; code=$?
 check "apply exits 0" '[ "$code" -eq 0 ]'
 check "verified legacy command removed" '[ ! -e "$C/commands/prism.md" ]'
 check "verified legacy skills removed" '[ ! -e "$C/skills/workflow/spec-writer.md" ] && [ ! -e "$C/skills/qa/qa-validator.md" ]'
@@ -104,11 +104,11 @@ check "installer backups folder left in place" '[ -f "$C/.prism-backups/2026-01-
 check "installer source folder left in place" '[ -f "$H/.prism-os/README.md" ]'
 
 after="$(snapshot "$H")"
-DEV_BUDDY_HOME_OVERRIDE="$H" bash "$CLEANUP" --manifest "$TEST_MANIFEST" --apply >/dev/null 2>&1; code=$?
+HOLLIN_HOME_OVERRIDE="$H" bash "$CLEANUP" --manifest "$TEST_MANIFEST" --apply >/dev/null 2>&1; code=$?
 check "second apply exits 0 and changes nothing" '[ "$code" -eq 0 ] && [ "$after" = "$(snapshot "$H")" ]'
 
 mkdir -p "$WORK/clean/.claude/skills/mine"; printf 'x\n' > "$WORK/clean/.claude/skills/mine/SKILL.md"
-out="$(DEV_BUDDY_HOME_OVERRIDE="$WORK/clean" bash "$CLEANUP" --apply 2>&1)"
+out="$(HOLLIN_HOME_OVERRIDE="$WORK/clean" bash "$CLEANUP" --apply 2>&1)"
 check "machine with no legacy install: nothing to do" 'echo "$out" | grep -q "Nothing to do" && [ -f "$WORK/clean/.claude/skills/mine/SKILL.md" ]'
 
 bash "$CLEANUP" --nope >/dev/null 2>&1; code=$?
@@ -135,29 +135,29 @@ printf 'node_modules/\n.sigil/config.yaml\n' > "$P/.gitignore"
 printf 'user_track: technical\n' > "$MH/.sigil/config.yaml"
 
 before="$(snapshot "$WORK/project"; snapshot "$MH")"
-DEV_BUDDY_HOME_OVERRIDE="$MH" bash "$MIGRATE" --dry-run --project "$P" >/dev/null 2>&1; code=$?
+HOLLIN_HOME_OVERRIDE="$MH" bash "$MIGRATE" --dry-run --project "$P" >/dev/null 2>&1; code=$?
 check "dry run exits 0 and changes nothing" '[ "$code" -eq 0 ] && [ "$before" = "$(snapshot "$WORK/project"; snapshot "$MH")" ]'
 
-DEV_BUDDY_HOME_OVERRIDE="$MH" bash "$MIGRATE" --project "$P" >/dev/null 2>&1; code=$?
+HOLLIN_HOME_OVERRIDE="$MH" bash "$MIGRATE" --project "$P" >/dev/null 2>&1; code=$?
 check "apply exits 0" '[ "$code" -eq 0 ]'
-check "project folder renamed" '[ -d "$P/.dev-buddy" ] && [ ! -e "$P/.sigil" ]'
-check "rules file renamed" '[ -f "$P/DEV-BUDDY.md" ] && [ ! -e "$P/SIGIL.md" ]'
-check "spec carried over" '[ -f "$P/.dev-buddy/specs/001-x/spec.md" ]'
-check "paths and commands updated in project state" 'grep -q "/.dev-buddy/specs/001-x/spec.md" "$P/.dev-buddy/project-context.md" && grep -q "/dev-buddy:build continue" "$P/.dev-buddy/project-context.md"'
-check "config keys renamed" 'grep -q "^dev_buddy_team: Payments" "$P/.dev-buddy/config.yaml" && grep -q "^dev_buddy_board_id: 3" "$P/.dev-buddy/config.yaml"'
-check "CLAUDE.md pointer updated" 'grep -q "Check for ./DEV-BUDDY.md" "$P/CLAUDE.md"'
+check "project folder renamed" '[ -d "$P/.hollin" ] && [ ! -e "$P/.sigil" ]'
+check "rules file renamed" '[ -f "$P/HOLLIN.md" ] && [ ! -e "$P/SIGIL.md" ]'
+check "spec carried over" '[ -f "$P/.hollin/specs/001-x/spec.md" ]'
+check "paths and commands updated in project state" 'grep -q "/.hollin/specs/001-x/spec.md" "$P/.hollin/project-context.md" && grep -q "/hollin:build continue" "$P/.hollin/project-context.md"'
+check "config keys renamed" 'grep -q "^hollin_team: Payments" "$P/.hollin/config.yaml" && grep -q "^hollin_board_id: 3" "$P/.hollin/config.yaml"'
+check "CLAUDE.md pointer updated" 'grep -q "Check for ./HOLLIN.md" "$P/CLAUDE.md"'
 check "longer folder name in CLAUDE.md left alone" 'grep -q "~/.sigil-other/ stays" "$P/CLAUDE.md"'
-check ".gitignore updated" 'grep -q "^.dev-buddy/config.yaml$" "$P/.gitignore"'
-check "audit history left as written" 'grep -q "/sigil:draw" "$P/.dev-buddy/audit/2026-07.md"'
-check "user settings moved" '[ -f "$MH/.dev-buddy/config.yaml" ] && [ ! -e "$MH/.sigil" ]'
+check ".gitignore updated" 'grep -q "^.hollin/config.yaml$" "$P/.gitignore"'
+check "audit history left as written" 'grep -q "/sigil:draw" "$P/.hollin/audit/2026-07.md"'
+check "user settings moved" '[ -f "$MH/.hollin/config.yaml" ] && [ ! -e "$MH/.sigil" ]'
 
 after="$(snapshot "$WORK/project"; snapshot "$MH")"
-out="$(DEV_BUDDY_HOME_OVERRIDE="$MH" bash "$MIGRATE" --project "$P" 2>&1)"; code=$?
+out="$(HOLLIN_HOME_OVERRIDE="$MH" bash "$MIGRATE" --project "$P" 2>&1)"; code=$?
 check "second run is a no-op" '[ "$code" -eq 0 ] && echo "$out" | grep -q "Nothing to migrate" && [ "$after" = "$(snapshot "$WORK/project"; snapshot "$MH")" ]'
 
-mkdir -p "$WORK/conflict/.sigil" "$WORK/conflict/.dev-buddy"; printf 'a\n' > "$WORK/conflict/.sigil/a"
+mkdir -p "$WORK/conflict/.sigil" "$WORK/conflict/.hollin"; printf 'a\n' > "$WORK/conflict/.sigil/a"
 before="$(snapshot "$WORK/conflict")"
-DEV_BUDDY_HOME_OVERRIDE="$MH" bash "$MIGRATE" --project "$WORK/conflict" >/dev/null 2>&1; code=$?
+HOLLIN_HOME_OVERRIDE="$MH" bash "$MIGRATE" --project "$WORK/conflict" >/dev/null 2>&1; code=$?
 check "conflict exits 2 and changes nothing" '[ "$code" -eq 2 ] && [ "$before" = "$(snapshot "$WORK/conflict")" ]'
 
 echo ""

@@ -4,21 +4,21 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - "dev-buddy/**"
+      - "hollin/**"
       - "codex-source/neutral/**"
       - "tools/workflow-linter.py"
       - ".github/workflows/lint.yml"
   push:
     branches: [main]
     paths:
-      - "dev-buddy/**"
+      - "hollin/**"
       - "codex-source/neutral/**"
       - "tools/workflow-linter.py"
       - ".github/workflows/lint.yml"
 
 jobs:
   workflow-linter:
-    name: Workflow linter (dev-buddy)
+    name: Workflow linter (hollin)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

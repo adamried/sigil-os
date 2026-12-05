@@ -1,4 +1,4 @@
-# Dev Buddy Command & Workflow Diagrams
+# Hollin Command & Workflow Diagrams
 
 *Comprehensive reference for all commands, flows, agents, and expected outputs*
 
@@ -25,7 +25,7 @@
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                           /dev-buddy:build [args]                                │
+│                            /hollin:build [args]                                  │
 └─────────────────────────────────────────────────────────────────────────────┘
                                     │
                     ┌───────────────┼───────────────┐
@@ -45,26 +45,26 @@
 ### Command Reference Table
 
 Individual workflow phases are accessed via standalone slash commands, not as
-`/dev-buddy:build` subcommands. The `/dev-buddy:build` command itself handles entry, status,
+`/hollin:build` subcommands. The `/hollin:build` command itself handles entry, status,
 resume, and help.
 
 | Command | Function | Primary Agent/Skill |
 |---------|----------|---------------------|
-| `/dev-buddy:build` | Show status, offer menu | Orchestrator |
-| `/dev-buddy:build "feature"` | Start feature workflow | Orchestrator → Track routing |
-| `/dev-buddy:build continue` | Resume current workflow | Orchestrator → Phase resume |
-| `/dev-buddy:build status` | Display progress | Orchestrator → Status Reporter |
-| `/dev-buddy:build help` | Show available commands | Orchestrator |
-| `/dev-buddy:setup` | Initialize Dev Buddy in a project | Setup Wizard |
-| `/dev-buddy:handoff` | Generate engineer review package | handoff-packager |
-| `/dev-buddy:constitution` | Create/view constitution | constitution-writer |
-| `/dev-buddy:learn` | View/search project learnings | Learning Reader |
-| `/dev-buddy:connect` | Connect project to shared context repo | Connect Wizard |
-| `/dev-buddy:profile` | Generate or view project profile | Profile Generator |
-| `/dev-buddy:update` | Check for & install updates | Global update script |
+| `/hollin:build` | Show status, offer menu | Orchestrator |
+| `/hollin:build "feature"` | Start feature workflow | Orchestrator → Track routing |
+| `/hollin:build continue` | Resume current workflow | Orchestrator → Phase resume |
+| `/hollin:build status` | Display progress | Orchestrator → Status Reporter |
+| `/hollin:build help` | Show available commands | Orchestrator |
+| `/hollin:setup` | Initialize Hollin in a project | Setup Wizard |
+| `/hollin:handoff` | Generate engineer review package | handoff-packager |
+| `/hollin:constitution` | Create/view constitution | constitution-writer |
+| `/hollin:learn` | View/search project learnings | Learning Reader |
+| `/hollin:connect` | Connect project to shared context repo | Connect Wizard |
+| `/hollin:profile` | Generate or view project profile | Profile Generator |
+| `/hollin:update` | Check for & install updates | Global update script |
 
 **Note:** Workflow phases (specify, clarify, plan, tasks, validate, review) and
-context loading are handled automatically by the `/dev-buddy:build` orchestrator and do
+context loading are handled automatically by the `/hollin:build` orchestrator and do
 not have standalone commands.
 
 ---
@@ -78,7 +78,7 @@ signals). Only if the codebase is mature does the request proceed to
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                    /dev-buddy:build "Add user authentication"                    │
+│                     /hollin:build "Add user authentication"                      │
 └─────────────────────────────────────────────────────────────────────────────┘
                                     │
                                     ▼
@@ -389,7 +389,7 @@ Chain: quick-flow
    └────────────────────┘      with simplified constraints)
             │
             ▼
-    📄 quick-spec → /.dev-buddy/specs/stories/
+    📄 quick-spec → /.hollin/specs/stories/
             │
             │  ╔═══════════════════════════════╗
             │  ║  SKIPPED:                     ║
@@ -713,7 +713,7 @@ STAGE 4: PROJECT FOUNDATION
    └────────────────────────┘
             │
             ▼
-   📄 /.dev-buddy/project-foundation.md
+   📄 /.hollin/project-foundation.md
    ├── Tech Stack (locked in)
    ├── Architecture Patterns
    ├── Quality Standards
@@ -734,7 +734,7 @@ STAGE 5: CONSTITUTION (Pre-Populated)
    └────────────────────────┘
             │
             ▼
-   📄 /.dev-buddy/constitution.md
+   📄 /.hollin/constitution.md
             │
             ▼
    ✅ READY FOR FEATURE DEVELOPMENT
@@ -764,7 +764,7 @@ STAGE 5: CONSTITUTION (Pre-Populated)
 ## 7. Constitution Creation Flow
 
 ```
-/dev-buddy:constitution
+/hollin:constitution
 ══════════════════════════════════════════════════════════════════════════════
 
                     ┌────────────────────┐
@@ -865,7 +865,7 @@ STAGE 5: CONSTITUTION (Pre-Populated)
            │
            ▼
     ┌──────────────────────────────────────────────────────────────────────┐
-    │ 📄 /.dev-buddy/constitution.md                                       │
+    │ 📄 /.hollin/constitution.md                                          │
     ├──────────────────────────────────────────────────────────────────────┤
     │ # Project Constitution                                               │
     │                                                                      │
@@ -886,7 +886,7 @@ STAGE 5: CONSTITUTION (Pre-Populated)
     ┌──────────────────┐
     │ .gitignore update│
     └──────────────────┘
-    • Auto-add: .dev-buddy/project-context.md, .dev-buddy/specs/**/clarifications.md
+    • Auto-add: .hollin/project-context.md, .hollin/specs/**/clarifications.md
     • Prompt user: "Share constitution via git?" [Y/N]
 ```
 
@@ -913,7 +913,7 @@ LEARNING LOOP
 
 Learning files are organized per-feature in a directory structure:
 
-  .dev-buddy/learnings/
+  .hollin/learnings/
   ├── active/
   │   ├── patterns.md          ← Validated reusable rules
   │   ├── gotchas.md           ← Project-specific traps
@@ -936,17 +936,17 @@ BEFORE TASK EXECUTION
            ▼
     ┌──────────────────────────────────────────────────────────────────────┐
     │ Step 0: Load shared learnings (if connected)                         │
-    │ • Read from ~/.dev-buddy/cache/shared/ (last successful pull)        │
+    │ • Read from ~/.hollin/cache/shared/ (last successful pull)           │
     │ • Shared learnings load first; local layer on top                    │
     │                                                                      │
     │ Always loads (if they exist):                                        │
-    │ • .dev-buddy/learnings/active/patterns.md                            │
-    │ • .dev-buddy/learnings/active/gotchas.md                             │
+    │ • .hollin/learnings/active/patterns.md                               │
+    │ • .hollin/learnings/active/gotchas.md                                │
     │                                                                      │
     │ Conditionally loads:                                                 │
-    │ • .dev-buddy/learnings/active/features/[feature-id].md               │
+    │ • .hollin/learnings/active/features/[feature-id].md                  │
     │   (only for current feature)                                         │
-    │ • .dev-buddy/learnings/active/decisions.md                           │
+    │ • .hollin/learnings/active/decisions.md                              │
     │   (only when task involves one of these):                            │
     │     - Architecture or design choices                                 │
     │     - Technology selection                                           │
@@ -994,7 +994,7 @@ AFTER TASK COMPLETION
     │ | Discovered a reusable rule?         | Pattern candidate |          │
     │ | What was actually done?             | Task note         |          │
     │                                                                      │
-    │ Writes to: .dev-buddy/learnings/active/features/[feature-id].md      │
+    │ Writes to: .hollin/learnings/active/features/[feature-id].md         │
     │                                                                      │
     │ Skips capture for:                                                   │
     │ • Trivial tasks (docs-only, config tweaks, formatting)               │
@@ -1019,10 +1019,10 @@ AFTER TASK COMPLETION
 |-------|---------|------------|
 | `learning-reader` | Load shared + local learnings before tasks | Orchestrator, Developer |
 | `learning-capture` | Record learnings after task completion + shared push (silent, non-blocking) | Developer |
-| `learning-review` | Prune, promote, archive learnings | Manual via `/dev-buddy:learn` |
+| `learning-review` | Prune, promote, archive learnings | Manual via `/hollin:learn` |
 | `shared-context-sync` | Push/pull learnings and profiles to/from shared GitHub repo via MCP | learning-capture, profile-generator, session start |
-| `connect-wizard` | Interactive setup for shared context connection | `/dev-buddy:connect` |
-| `profile-generator` | Auto-detect tech stack and generate project profile | `/dev-buddy:profile` |
+| `connect-wizard` | Interactive setup for shared context connection | `/hollin:connect` |
+| `profile-generator` | Auto-detect tech stack and generate project profile | `/hollin:profile` |
 
 ---
 
@@ -1164,7 +1164,7 @@ ESCALATION SCENARIO (After 5 failed iterations)
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                        DEV BUDDY AGENT REFERENCE                            │
+│                         HOLLIN AGENT REFERENCE                              │
 │                        9 Core Agents                                        │
 ├─────────────────────────────────────────────────────────────────────────────┤
 │                                                                             │
@@ -1296,7 +1296,7 @@ Each agent operates at a specific human oversight level:
 | `knowledge-search` | research | Search project knowledge base |
 | `foundation-writer` | workflow | Compile Discovery outputs |
 | `status-reporter` | workflow | Generate workflow status reports |
-| `preflight-check` | workflow | Verify Dev Buddy installation |
+| `preflight-check` | workflow | Verify Hollin installation |
 | `handoff-packager` | workflow | Generate technical review packages |
 | `visual-analyzer` | workflow | Analyze mockups/wireframes |
 | `story-preparer` | workflow | Convert tasks to user story format |
@@ -1320,11 +1320,11 @@ and human checkpoints for a track.
 
 ### Chain Execution Notes
 
-- The `/dev-buddy:build` command reads chain definitions and executes them step by step.
-- `/dev-buddy:build continue` resumes a chain at the current phase by reading
+- The `/hollin:build` command reads chain definitions and executes them step by step.
+- `/hollin:build continue` resumes a chain at the current phase by reading
   `project-context.md` for workflow state.
 - The per-task implementation loop (Developer → qa-validator → qa-fixer) is
-  orchestrated by the `/dev-buddy:build` command's Step 4b, not by a separate chain file.
+  orchestrated by the `/hollin:build` command's Step 4b, not by a separate chain file.
 - Enterprise track uses the same `full-pipeline` chain as Standard, with
   additional steps activated by the track designation (researcher skill,
   mandatory ADRs, required security review).
@@ -1339,58 +1339,58 @@ OUTPUT FILES BY WORKFLOW STAGE
 
 SPECIFY PHASE
 ─────────────
-📄 .dev-buddy/specs/[NNN-feature]/spec.md          ─── Full specification
+📄 .hollin/specs/[NNN-feature]/spec.md          ─── Full specification
 
 CLARIFY PHASE
 ─────────────
-📄 .dev-buddy/specs/[NNN-feature]/clarifications.md ─── Q&A log (ephemeral, gitignored)
+📄 .hollin/specs/[NNN-feature]/clarifications.md ─── Q&A log (ephemeral, gitignored)
 
 PLAN PHASE
 ──────────
-📄 .dev-buddy/specs/[NNN-feature]/plan.md          ─── Technical approach
-📄 .dev-buddy/specs/[NNN-feature]/adr-NNN-*.md     ─── Architecture Decision Records
+📄 .hollin/specs/[NNN-feature]/plan.md          ─── Technical approach
+📄 .hollin/specs/[NNN-feature]/adr-NNN-*.md     ─── Architecture Decision Records
 
 TASKS PHASE
 ───────────
-📄 .dev-buddy/specs/[NNN-feature]/tasks.md         ─── Decomposed implementation tasks
+📄 .hollin/specs/[NNN-feature]/tasks.md         ─── Decomposed implementation tasks
 
 IMPLEMENT PHASE
 ───────────────
-📄 .dev-buddy/learnings/active/features/[feature-id].md ─── Per-feature learnings
-📄 .dev-buddy/learnings/active/patterns.md  ─── Validated reusable rules
-📄 .dev-buddy/learnings/active/gotchas.md   ─── Project-specific traps
-📄 .dev-buddy/project-context.md            ─── Current state (auto-updated)
+📄 .hollin/learnings/active/features/[feature-id].md ─── Per-feature learnings
+📄 .hollin/learnings/active/patterns.md  ─── Validated reusable rules
+📄 .hollin/learnings/active/gotchas.md   ─── Project-specific traps
+📄 .hollin/project-context.md            ─── Current state (auto-updated)
 📄 [source files]                       ─── Actual implementation
 
 VALIDATE PHASE
 ──────────────
-📄 .dev-buddy/specs/[NNN-feature]/qa/task-{id}-validation.md ─── Per-task validation
-📄 .dev-buddy/specs/[NNN-feature]/qa/task-{id}-fix-{N}.md    ─── Fix attempt reports
+📄 .hollin/specs/[NNN-feature]/qa/task-{id}-validation.md ─── Per-task validation
+📄 .hollin/specs/[NNN-feature]/qa/task-{id}-fix-{N}.md    ─── Fix attempt reports
 
 REVIEW PHASE
 ────────────
-📄 .dev-buddy/specs/[NNN-feature]/reviews/         ─── Review reports
+📄 .hollin/specs/[NNN-feature]/reviews/         ─── Review reports
 
 PERSISTENT FILES
 ────────────────
-📄 .dev-buddy/constitution.md               ─── Project guardrails (7 articles)
-📄 .dev-buddy/project-foundation.md         ─── Discovery outcomes (if applicable)
-📄 .dev-buddy/project-context.md            ─── Workflow state (auto-updated)
-📄 .dev-buddy/project-profile.yaml          ─── Tech stack, APIs, dependencies (S2-102)
-📄 .dev-buddy/learnings/                    ─── Growing knowledge base
-📄 CLAUDE.md                            ─── Dev Buddy pointer
-📄 DEV-BUDDY.md                             ─── Enforcement rules
+📄 .hollin/constitution.md               ─── Project guardrails (7 articles)
+📄 .hollin/project-foundation.md         ─── Discovery outcomes (if applicable)
+📄 .hollin/project-context.md            ─── Workflow state (auto-updated)
+📄 .hollin/project-profile.yaml          ─── Tech stack, APIs, dependencies (S2-102)
+📄 .hollin/learnings/                    ─── Growing knowledge base
+📄 CLAUDE.md                            ─── Hollin pointer
+📄 HOLLIN.md                             ─── Enforcement rules
 ```
 
 ### Directory Structure
 
 ```
 project-root/
-├── CLAUDE.md                            ─── Dev Buddy pointer (minimal)
-├── DEV-BUDDY.md                             ─── Enforcement rules (auto-generated)
+├── CLAUDE.md                            ─── Hollin pointer (minimal)
+├── HOLLIN.md                             ─── Enforcement rules (auto-generated)
 ├── .gitignore                           ─── Updated during constitution setup
 │
-├── .dev-buddy/
+├── .hollin/
 │   ├── constitution.md                  ─── Project guardrails (7 articles)
 │   ├── project-context.md               ─── Current workflow state (ephemeral)
 │   ├── project-foundation.md            ─── Discovery outcomes (if applicable)
@@ -1405,7 +1405,7 @@ project-root/
 │       │       └── [feature-id].md      ─── Per-feature learnings
 │       └── archive/                     ─── Pruned/outdated learnings
 │
-├── .dev-buddy/specs/
+├── .hollin/specs/
 │   └── [NNN-feature-name]/
 │       ├── spec.md                      ─── Full specification
 │       ├── clarifications.md            ─── Q&A log (gitignored)
@@ -1453,16 +1453,16 @@ Specify → Clarify → Plan → Tasks → Implement → Validate → Review
 
 | Command | Purpose |
 |---------|---------|
-| `/dev-buddy:build` | Status + menu |
-| `/dev-buddy:build "desc"` | Start feature |
-| `/dev-buddy:build continue` | Resume work |
-| `/dev-buddy:setup` | Project setup |
-| `/dev-buddy:handoff` | Engineer review package |
-| `/dev-buddy:constitution` | Project principles |
-| `/dev-buddy:learn` | View learnings |
-| `/dev-buddy:connect` | Shared context setup |
-| `/dev-buddy:profile` | Project profile |
-| `/dev-buddy:update` | Check for updates |
+| `/hollin:build` | Status + menu |
+| `/hollin:build "desc"` | Start feature |
+| `/hollin:build continue` | Resume work |
+| `/hollin:setup` | Project setup |
+| `/hollin:handoff` | Engineer review package |
+| `/hollin:constitution` | Project principles |
+| `/hollin:learn` | View learnings |
+| `/hollin:connect` | Shared context setup |
+| `/hollin:profile` | Project profile |
+| `/hollin:update` | Check for updates |
 
 ### Key Skill Invocations
 
@@ -1476,12 +1476,12 @@ Specify → Clarify → Plan → Tasks → Implement → Validate → Review
 | Task creation | task-decomposer |
 | Before any implementation task | learning-reader |
 | After any implementation task | learning-capture (→ shared-context-sync push if connected) |
-| `/dev-buddy:connect` invoked | connect-wizard |
-| `/dev-buddy:profile` invoked | profile-generator (→ shared-context-sync profile push if connected) |
+| `/hollin:connect` invoked | connect-wizard |
+| `/hollin:profile` invoked | profile-generator (→ shared-context-sync profile push if connected) |
 | Session start with shared context | shared-context-sync pull (learnings + profiles) + @inherit expansion |
 | Quality check | qa-validator (→ qa-fixer if issues) |
 | After all tasks complete | code-reviewer |
 
 ---
 
-*Dev Buddy Version: 0.23.0*
+*Hollin Version: 0.23.0*

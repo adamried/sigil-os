@@ -16,19 +16,19 @@
 
 ## Artifact Catalog
 
-### Project Root (`/.dev-buddy/`)
+### Project Root (`/.hollin/`)
 
 | Artifact | Skill | Created When |
 |----------|-------|-------------|
 | `constitution.md` | constitution-writer | Project setup |
 | `project-context.md` | (auto-updated) | Session start, phase changes |
 | `project-foundation.md` | foundation-writer | Discovery track |
-| `project-profile.yaml` | profile-generator | `/dev-buddy:profile` |
-| `config.yaml` | `/dev-buddy:setup` | Project setup (gitignored) |
+| `project-profile.yaml` | profile-generator | `/hollin:profile` |
+| `config.yaml` | `/hollin:setup` | Project setup (gitignored) |
 | `tech-debt.md` | code-reviewer | After code review (suggestions) |
 | `waivers.md` | (manual) | Constitution waivers |
 
-### Feature Specs (`/.dev-buddy/specs/###-feature/`)
+### Feature Specs (`/.hollin/specs/###-feature/`)
 
 | Artifact | Skill | Created When |
 |----------|-------|-------------|
@@ -43,14 +43,14 @@
 | `stories-jira.json` | story-preparer | Jira export (Option B) |
 | `stories.csv` | story-preparer | CSV export (Option B) |
 
-### QA Reports (`/.dev-buddy/specs/###-feature/qa/`)
+### QA Reports (`/.hollin/specs/###-feature/qa/`)
 
 | Artifact | Skill | Created When |
 |----------|-------|-------------|
 | `task-{id}-validation.md` | qa-validator | Per-task validation |
 | `task-{id}-fix-{N}.md` | qa-fixer | Fix attempt reports |
 
-### Review Reports (`/.dev-buddy/specs/###-feature/reviews/`)
+### Review Reports (`/.hollin/specs/###-feature/reviews/`)
 
 | Artifact | Skill | Created When |
 |----------|-------|-------------|
@@ -58,13 +58,13 @@
 | `security-review.md` | security-reviewer | Review phase |
 | `deploy-readiness.md` | deploy-checker | Review phase |
 
-### ADRs (`/.dev-buddy/specs/###-feature/adr/`)
+### ADRs (`/.hollin/specs/###-feature/adr/`)
 
 | Artifact | Skill | Created When |
 |----------|-------|-------------|
 | `ADR-###-{slug}.md` | adr-writer | Plan phase (significant decisions) |
 
-### Learnings (`/.dev-buddy/learnings/`)
+### Learnings (`/.hollin/learnings/`)
 
 | Artifact | Skill | Location |
 |----------|-------|----------|
@@ -73,7 +73,7 @@
 | `decisions.md` | learning-capture | `active/` |
 | `{feature-id}.md` | learning-capture | `active/features/` |
 
-### Quick Flow (`/.dev-buddy/specs/stories/`)
+### Quick Flow (`/.hollin/specs/stories/`)
 
 | Artifact | Skill | Created When |
 |----------|-------|-------------|
@@ -84,7 +84,7 @@
 ## Directory Structure
 
 ```
-/.dev-buddy/
+/.hollin/
 ├── constitution.md
 ├── project-context.md
 ├── project-foundation.md
