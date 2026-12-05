@@ -1,0 +1,25 @@
+flowchart TD
+    subgraph Product["Product Person builds prototype"]
+        P1["`**1.** Describe feature`"]
+        P2["`**2.** Answer questions`"]
+        P3["`**3.** Review spec`"]
+        P4["`**4.** Build prototype`"]
+        P5["`**5.** Validate & review`"]
+        P6["`**6.** Create handoff`"]
+        P1 --> P2 --> P3 --> P4 --> P5 --> P6
+    end
+
+    P6 --> HP["Handoff Package"]
+
+    subgraph Engineering["Engineers finish the project"]
+        E1["`**7.** Review handoff`"]
+        E2["`**8.** Connect services`"]
+        E3["`**9.** Fix UI/UX gaps`"]
+        E4["`**10.** Final validation`"]
+        E1 --> E2 --> E3 --> E4
+    end
+
+    HP --> E1
+
+    E4 -->|"learnings captured"| SR["Shared Context Repo"]
+    SR -->|"available to all"| E5["Next session, any project"]

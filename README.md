@@ -14,16 +14,7 @@ Hollin is a plugin for Claude Code, Anthropic's AI coding tool. Transform natura
 
 Hollin is like having a technical team that speaks your language. You describe what you want to build in plain English, and Hollin's agents write specs, plan implementation, and generate code — with checkpoints along the way where you review and approve before anything ships. Simple requests get fast-tracked; complex ones get full specification-and-review workflows automatically.
 
-```mermaid
-flowchart LR
-    A["You describe<br>a feature"] --> B["Hollin writes<br>the spec"] --> C["You review<br>& approve"] --> D["Hollin builds<br>& tests"] --> E["Working<br>code"]
-
-    style A fill:#e0f2fe,stroke:#0ea5e9,color:#1e293b
-    style B fill:#a5b4fc,stroke:#6366f1,color:#1e293b
-    style C fill:#fef3c7,stroke:#f59e0b,color:#1e293b
-    style D fill:#a5b4fc,stroke:#6366f1,color:#1e293b
-    style E fill:#d1fae5,stroke:#10b981,color:#1e293b
-```
+![Five steps from left to right: you describe a feature, Hollin writes the spec, you review and approve, Hollin builds and tests, and you get working code.](docs/diagrams/overview-flow.svg)
 
 ### Where It Fits
 
@@ -114,25 +105,7 @@ See the [Quick Start Guide](docs/quick-start.md) for a detailed walkthrough.
 
 Once Hollin starts building, each task goes through a validate-and-fix cycle before moving on. After all tasks pass, you review the final result.
 
-```mermaid
-sequenceDiagram
-    actor You
-    participant Dev as Developer
-    participant QA
-
-    loop Each task
-        Dev->>Dev: Build task
-        Dev->>QA: Validate
-        loop Auto-fix (up to 5 attempts)
-            QA-->>Dev: Issues found
-            Dev->>QA: Fix applied
-        end
-        QA-->>Dev: Pass
-    end
-
-    Dev->>You: Code review
-    You->>Dev: Approved
-```
+![The build loop. For each task the Developer builds it and QA validates it. If QA finds issues, the Developer fixes them and QA checks again, up to 5 attempts, until the task passes. After all tasks, the Developer sends the code to you for review and you approve it.](docs/diagrams/build-loop.svg)
 
 ---
 
@@ -172,49 +145,7 @@ See the [Command Reference](docs/command-reference.md) for detailed usage.
 
 Connect multiple projects to a shared GitHub repo. Learnings and project profiles sync automatically so each project benefits from what the others have learned.
 
-```mermaid
----
-config:
-  layout: dagre
----
-flowchart LR
-    subgraph Project A
-        A1[Learnings]
-        A2[Profile]
-    end
-
-    subgraph Project B
-        B1[Learnings]
-        B2[Profile]
-    end
-
-    subgraph Project C
-        C1[Learnings]
-        C2[Profile]
-    end
-
-    subgraph Shared Repo
-        S1[("Shared<br>Learnings")]
-        S2[("Project<br>Profiles")]
-    end
-
-    A1 <-->|sync| S1
-    B1 <-->|sync| S1
-    C1 <-->|sync| S1
-
-    A2 <-->|sync| S2
-    B2 <-->|sync| S2
-    C2 <-->|sync| S2
-
-    style S1 fill:#a5b4fc,stroke:#6366f1,color:#1e293b
-    style S2 fill:#a5b4fc,stroke:#6366f1,color:#1e293b
-    style A1 fill:#d1fae5,stroke:#10b981,color:#1e293b
-    style A2 fill:#d1fae5,stroke:#10b981,color:#1e293b
-    style B1 fill:#e0f2fe,stroke:#0ea5e9,color:#1e293b
-    style B2 fill:#e0f2fe,stroke:#0ea5e9,color:#1e293b
-    style C1 fill:#fef3c7,stroke:#f59e0b,color:#1e293b
-    style C2 fill:#fef3c7,stroke:#f59e0b,color:#1e293b
-```
+![Three projects, A, B, and C, each with learnings and a profile. Every project syncs its learnings and its profile in both directions with one shared repo that holds shared learnings and project profiles.](docs/diagrams/shared-context.svg)
 
 See the [Shared Context Setup Guide](docs/shared-context-setup.md) to get started.
 

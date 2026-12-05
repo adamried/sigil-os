@@ -33,6 +33,7 @@
 - Enforcement rules version 2.6.0. `HOLLIN.md` is refreshed automatically after migration.
 - Tagline is now "Describe it. Ship it."
 - Release notes and changelog entries before this version keep the name they shipped under.
+- Diagrams in the README and docs are SVG files, rendered from Mermaid sources in `docs/diagrams/src/`. `scripts/render-diagrams.sh` regenerates them.
 
 ### Removed
 

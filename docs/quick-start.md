@@ -10,15 +10,7 @@ Hollin is like having a technical team that speaks your language. You describe w
 
 Think of it like this: You're the architect describing your dream house. Hollin is the construction crew that builds it, but checks in with you at each major step to make sure they understood correctly.
 
-```mermaid
-flowchart LR
-    A[Your Idea] --> B[Hollin]
-    B --> C[Working Code]
-
-    style A fill:#e0f2fe,stroke:#0ea5e9
-    style B fill:#6366f1,stroke:#4f46e5,color:#fff
-    style C fill:#d1fae5,stroke:#10b981
-```
+![Your idea goes into Hollin, and working code comes out.](diagrams/idea-to-code.svg)
 
 ---
 
@@ -205,22 +197,7 @@ Hollin understands both.
 
 Hollin analyzes your request and creates a structured specification — a detailed description of what will be built.
 
-```mermaid
-sequenceDiagram
-    participant You
-    participant Hollin
-    participant Spec as Specification
-
-    You->>Hollin: "Add a contact form"
-    Hollin->>Hollin: Analyze request
-    Hollin->>Spec: Create specification
-    Hollin-->>You: Show spec for review
-
-    Note over You,Hollin: ⏸️ Checkpoint: Review & Approve
-
-    You->>Hollin: "Looks good" or "Change X"
-    Hollin->>Hollin: Continue to planning...
-```
+![You ask for a contact form. Hollin analyzes the request, creates a specification, and shows it to you for review. At the checkpoint you either approve it or ask for a change, and Hollin continues to planning.](diagrams/spec-checkpoint.svg)
 
 You'll see something like:
 
@@ -568,43 +545,7 @@ For the full list of commands, see the [Command Reference](command-reference.md)
 
 Here's how all the pieces fit together:
 
-```mermaid
-flowchart TD
-    subgraph You
-        A[Your Ideas]
-    end
-
-    subgraph Hollin[Hollin]
-        B[Orchestrator]
-        B --> C[Business Analyst]
-        B --> D[Architect]
-        B --> E[Developer]
-        B --> F[QA Engineer]
-
-        C --> G[Specifications]
-        D --> H[Plans]
-        E --> I[Code]
-        F --> J[Quality Checks]
-    end
-
-    subgraph Claude[Claude Code]
-        K[AI Engine]
-    end
-
-    subgraph Project[Your Project]
-        L[Working Software]
-    end
-
-    A --> B
-    B --> K
-    K --> B
-    J --> L
-
-    style You fill:#e0f2fe,stroke:#0ea5e9
-    style Hollin fill:#e0e7ff,stroke:#6366f1
-    style Claude fill:#fef3c7,stroke:#f59e0b
-    style Project fill:#d1fae5,stroke:#10b981
-```
+![How the pieces fit. Your ideas go to Hollin's Orchestrator, which works with Claude Code's AI engine and directs four agents: the Business Analyst writes specifications, the Architect writes plans, the Developer writes code, and the QA Engineer runs quality checks. Passing quality checks lead to working software in your project.](diagrams/how-it-fits.svg)
 
 **You** describe what you want in plain English.
 
@@ -625,49 +566,7 @@ flowchart TD
 
 Here's the complete journey from idea to working code:
 
-```mermaid
-sequenceDiagram
-    participant You
-    participant Hollin
-    participant Agents as AI Agents
-    participant Code as Your Code
-
-    rect rgb(224, 242, 254)
-        Note over You,Hollin: 1. Describe
-        You->>Hollin: "Add a contact form"
-    end
-
-    rect rgb(224, 231, 255)
-        Note over Hollin,Agents: 2. Specify
-        Hollin->>Agents: Analyze request
-        Agents->>Hollin: Create specification
-        Hollin-->>You: Show spec for review
-        You->>Hollin: Approve (or request changes)
-    end
-
-    rect rgb(254, 243, 199)
-        Note over Hollin,Agents: 3. Clarify
-        Hollin->>Agents: Check for ambiguities
-        Agents-->>You: Ask clarifying questions
-        You->>Hollin: Provide answers
-    end
-
-    rect rgb(209, 250, 229)
-        Note over Hollin,Code: 4. Build
-        Hollin->>Agents: Create plan
-        Agents->>Agents: Break into tasks
-        loop Each Task
-            Agents->>Code: Write code
-            Agents->>Agents: Run tests
-        end
-    end
-
-    rect rgb(220, 252, 231)
-        Note over Hollin,You: 5. Deliver
-        Agents->>Agents: Quality checks
-        Hollin-->>You: Feature complete!
-    end
-```
+![The full journey in five stages. 1, Describe: you ask for a feature. 2, Specify: the agents create a specification and you approve it or request changes. 3, Clarify: the agents ask clarifying questions and you answer. 4, Build: the agents create a plan, break it into tasks, then write code and run tests for each task. 5, Deliver: after quality checks, Hollin tells you the feature is complete.](diagrams/full-journey.svg)
 
 </details>
 

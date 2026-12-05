@@ -1,0 +1,17 @@
+sequenceDiagram
+    actor You
+    participant Dev as Developer
+    participant QA
+
+    loop Each task
+        Dev->>Dev: Build task
+        Dev->>QA: Validate
+        loop Auto-fix (up to 5 attempts)
+            QA-->>Dev: Issues found
+            Dev->>QA: Fix applied
+        end
+        QA-->>Dev: Pass
+    end
+
+    Dev->>You: Code review
+    You->>Dev: Approved

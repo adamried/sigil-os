@@ -1,0 +1,41 @@
+---
+config:
+  layout: dagre
+---
+flowchart LR
+    subgraph Project A
+        A1[Learnings]
+        A2[Profile]
+    end
+
+    subgraph Project B
+        B1[Learnings]
+        B2[Profile]
+    end
+
+    subgraph Project C
+        C1[Learnings]
+        C2[Profile]
+    end
+
+    subgraph Shared Repo
+        S1[("Shared<br>Learnings")]
+        S2[("Project<br>Profiles")]
+    end
+
+    A1 <-->|sync| S1
+    B1 <-->|sync| S1
+    C1 <-->|sync| S1
+
+    A2 <-->|sync| S2
+    B2 <-->|sync| S2
+    C2 <-->|sync| S2
+
+    style S1 fill:#a5b4fc,stroke:#6366f1,color:#1e293b
+    style S2 fill:#a5b4fc,stroke:#6366f1,color:#1e293b
+    style A1 fill:#d1fae5,stroke:#10b981,color:#1e293b
+    style A2 fill:#d1fae5,stroke:#10b981,color:#1e293b
+    style B1 fill:#e0f2fe,stroke:#0ea5e9,color:#1e293b
+    style B2 fill:#e0f2fe,stroke:#0ea5e9,color:#1e293b
+    style C1 fill:#fef3c7,stroke:#f59e0b,color:#1e293b
+    style C2 fill:#fef3c7,stroke:#f59e0b,color:#1e293b

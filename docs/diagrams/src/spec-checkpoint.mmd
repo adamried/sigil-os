@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant You
+    participant Hollin
+    participant Spec as Specification
+
+    You->>Hollin: "Add a contact form"
+    Hollin->>Hollin: Analyze request
+    Hollin->>Spec: Create specification
+    Hollin-->>You: Show spec for review
+
+    Note over You,Hollin: ⏸️ Checkpoint: Review & Approve
+
+    You->>Hollin: "Looks good" or "Change X"
+    Hollin->>Hollin: Continue to planning...
