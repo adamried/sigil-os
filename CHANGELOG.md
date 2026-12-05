@@ -2,6 +2,12 @@
 
 > Hollin was named Sigil OS before v0.34.0. Entries below that version use the old name.
 
+## [0.34.2] - 2026-12-04
+
+### Fixed
+
+- **`/hollin:update` assumed one install id.** It told every user to update `hollin@hollin`. That is wrong when Hollin was installed through another marketplace that lists it, where the id ends in that marketplace's name. The command now reads the real id from the plugin list and uses it. It also refreshes the marketplace before updating, names the terminal commands that exist (`claude plugin update` and `claude plugin details`), and says when Hollin is installed twice.
+
 ## [0.34.1] - 2026-12-04
 
 > Adds the Codex edition as a preview, with the tooling to build and test it. The Claude edition gets a set of consistency fixes that were written alongside it.

@@ -21,6 +21,16 @@ Hollin is installed as a Claude Code plugin. Check the current state:
 
 1. Verify the plugin is installed by checking if `/hollin:build` command is available
 2. If installed, read the current version from the plugin manifest (`plugin.json` → `version` field)
+3. Find the **install id**. It has the form `hollin@<marketplace>`, where the marketplace is the catalog Hollin was installed from. It is `hollin@hollin` when installed from this project's own marketplace, and something else, such as `hollin@my-team-plugins`, when installed through another marketplace that lists Hollin. Do not assume it:
+
+   ```bash
+   claude plugin list
+   ```
+
+   Use the entry whose name starts with `hollin@`. Every command below uses that id, written as `<install id>`, and the part after `@`, written as `<marketplace>`.
+
+   - If the command is not available, tell the user to look in their plugin list for the entry that starts with `hollin@`, and use what they report.
+   - If two entries start with `hollin@`, Hollin is installed twice. Say so, and recommend removing one before updating, because both copies provide the same commands.
 
 ### Step 2: Route Based on Arguments
 
@@ -46,14 +56,17 @@ Hollin Update Check
 
 Current version: [read from plugin.json → version field]
 Installation: Plugin-based (Claude Code)
-Marketplace: hollin
+Installed as: <install id>
 
-To check for updates:
-  /plugin update hollin@hollin
+To update, run these in a terminal:
+  claude plugin marketplace update <marketplace>
+  claude plugin update <install id>
 
 To see plugin details:
-  /plugin info hollin@hollin
+  claude plugin details <install id>
 ```
+
+The first command refreshes the catalog, so the second one can see a new version. Claude Code must be restarted for an update to apply.
 
 ### Update Now
 
@@ -65,10 +78,11 @@ Hollin Update
 
 Updating Hollin plugin...
 
-Run this command to update:
-  /plugin update hollin@hollin
+Run these in a terminal:
+  claude plugin marketplace update <marketplace>
+  claude plugin update <install id>
 
-After updating, verify with:
+Then restart Claude Code and verify with:
   /hollin:build status
 ```
 
@@ -89,6 +103,8 @@ To install Hollin:
 
 2. Install the plugin:
    /plugin install hollin@hollin
+
+If the user's team lists Hollin in its own marketplace, they can install it from there instead. The install id then ends in that marketplace's name.
 
 3. Verify installation:
    /hollin:build status
@@ -124,6 +140,6 @@ If the script prints `No Prism OS global install found`, say so and continue wit
 ## Guidelines
 
 - Always show clear status information
-- Direct users to `/plugin update` for actual updates
+- Direct users to `claude plugin update <install id>` for actual updates, using the id found in Step 1. Never assume it is `hollin@hollin`
 - Detect and help migrate legacy installations
 - Keep the familiar `/hollin:update` interface for discoverability
