@@ -35,18 +35,43 @@ Explain these in ordinary language and persist the answers:
 - whether Hollin may create branches and commits; commits default off;
 - whether project audit history is enabled;
 - whether to use an opted-in global preferences file under `~/.hollin`;
-- whether to generate optional project-scoped custom agents;
+- whether to generate the optional custom agents, for this project or for every
+  project, and which model tier settings they use;
 - optional Jira, Figma, and shared-context setup.
 
 Hollin workflow pacing does not change Codex sandbox or approval settings.
 
 ## Optional custom agents
 
-The sequential coordinator is the baseline. If the user opts in, explain that
-agent files will be added under `.codex/agents/`, Codex loads them as project
-configuration, parent policy still wins, and a new session is required. Run
-`scripts/hollin-agent-generate` only after confirmation. Declining changes
-nothing.
+The sequential coordinator is the baseline. If the user opts in, ask two things
+in ordinary language.
+
+**Scope.** This project only, or every project on this computer.
+
+- Project: files go under `.codex/agents/`. Codex loads them as project
+  configuration, so they apply only once the project is trusted.
+- User: files go under the user's Codex home (`~/.codex/agents/`), outside the
+  workspace. Explain that and obtain explicit approval before writing.
+
+**Model tiers.** The agents that plan and review (architecture, task planning,
+code review, and security) are the deep tier. The other five are the standard
+tier. Each tier has a model and a reasoning effort. The defaults are deep
+effort `high` and `inherit` for everything else, which leaves the choice to the
+session. Offer the defaults first. Change a tier only when the user asks, with
+`scripts/hollin-config set <key> <value>` for `agent_deep_model`,
+`agent_deep_effort`, `agent_standard_model`, or `agent_standard_effort`. A model
+name is not checked until an agent starts, so repeat it back before saving.
+Project-scope agents read the project settings, then the global ones when the
+project has opted in. User-scope agents read only the global settings, so set
+those with `--global`.
+
+Show `scripts/hollin-agent-generate plan --root <resolved-root>` (add
+`--scope user` for user scope), then run `generate --confirmed` only after
+confirmation. User scope also needs `--allow-outside-workspace`. Existing agent
+files are kept as they are. To apply changed settings to existing files, run
+`generate --confirmed --refresh`: the previous files are saved in
+`.hollin-previous/` beside them. Parent policy still wins, and a new session is
+required. Declining changes nothing.
 
 ## Removal
 

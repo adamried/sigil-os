@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy": "preview-divergence-until-parity",
   "claude_release": "0.34.1",
-  "codex_preview": "0.34.0-beta.1",
+  "codex_preview": "0.34.0-beta.2",
   "parity_tag_prefix": "codex-parity-v",
   "artifacts": {
     "claude_manifest": "hollin/.claude-plugin/plugin.json",

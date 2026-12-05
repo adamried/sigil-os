@@ -1,6 +1,6 @@
 # Install Hollin for Codex
 
-> Preview version: **0.34.0-beta.1**
+> Preview version: **0.34.0-beta.2**
 
 The Codex edition currently works as a local plugin in Codex CLI and the
 ChatGPT desktop app. It is not offered as a Codex IDE-extension plugin.
@@ -79,9 +79,38 @@ guidance and optional agents to be discovered reliably.
 
 ## Optional agents
 
-Setup can generate nine project-scoped agents under `.codex/agents/`. They are
-an accelerator, not a requirement. Without them, Hollin performs the same roles
-sequentially.
+Setup can generate nine agents. They are an accelerator, not a requirement.
+Without them, Hollin performs the same roles sequentially.
+
+**Where they go.** Setup asks whether you want them for this project or for
+every project.
+
+| Scope | Folder | Applies to |
+|---|---|---|
+| Project | `.codex/agents/` in the repository | This project, once you trust it in Codex |
+| User | `~/.codex/agents/` | Every project you open |
+
+**Which model they use.** The agents are in two tiers. Each tier has a model
+and a reasoning effort, and `inherit` means "use whatever the session uses".
+
+| Tier | Agents | Default |
+|---|---|---|
+| Deep | Architecture, task planning, code review, security | Effort `high`, model `inherit` |
+| Standard | Specification, design, implementation, validation, deployment readiness | Effort `inherit`, model `inherit` |
+
+The settings are `agent_deep_model`, `agent_deep_effort`,
+`agent_standard_model`, and `agent_standard_effort`. Ask Hollin to change them
+(`$hollin:config`), or leave the defaults. A project's settings win over your
+global ones, and your global ones win over the defaults. User-scope agents use
+only your global settings.
+
+Two things to know:
+
+- A model name or effort is checked for shape only when you save it. One that
+  your account or model does not support fails when the agent starts.
+- Changing a setting does not rewrite agent files that already exist. Ask
+  Hollin to refresh them. The previous files are kept in `.hollin-previous/`
+  beside the new ones.
 
 ## Remove the Codex edition
 
