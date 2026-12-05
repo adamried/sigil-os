@@ -58,8 +58,9 @@
       }
     },
     "tools": {
-      "type": "string",
-      "description": "Comma-separated list of tools the skill is allowed to use (e.g. \"Read, Glob, Grep\")."
+      "type": ["string", "array"],
+      "items": { "type": "string" },
+      "description": "Comma-separated list of tools the skill is allowed to use (e.g. \"Read, Glob, Grep\"), or an empty list when it uses none."
     },
     "inputs": {
       "type": "array",

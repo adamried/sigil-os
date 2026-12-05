@@ -12,12 +12,14 @@
 - **Model tiers for the Codex agents, `0.34.0-beta.2`.** The four agents that plan and review (architecture, task planning, code review, security) are a deep tier and default to high reasoning effort. The other five are a standard tier and inherit the session's choice. Each tier's model and effort are settings (`agent_deep_model`, `agent_deep_effort`, `agent_standard_model`, `agent_standard_effort`), at project or global scope. Agent files can be written for one project or for every project (`--scope user`). Existing files are kept until `--refresh`, which saves the previous copies.
 - **`scripts/codex/build_plugin.py`.** Assembles `plugins/hollin/` from the two layers in `codex-source/`. `--check` fails when the committed package is not a byte-for-byte build of its source.
 - **`scripts/codex/lint_plugin.py`** and **`scripts/codex/tests/`.** Eight structural checks and 19 tests, including an install with the real Codex CLI into a throwaway home.
+- **`scripts/claude/lint_plugin.py`.** Ten structural checks for the Claude plugin: the manifest, skill frontmatter against the schema, skill names, references between skills, agents, commands, chains, hook commands, and relative links. The Lint workflow now runs it. It replaces a linter that was never committed, so that workflow had never passed.
 - **Codex CI workflow** that runs the build check, the linter, and the tests on Linux and macOS, plus the install test.
 - **Command reference** now lists the Codex skill for each Claude command.
 
 ### Changed
 
 - **Claude edition consistency fixes.** The code-reviewer agent gains trigger words. The Jira adapter documents its input and output. `/hollin:build` spells out the constitution check on the ticket and Quick Flow paths, runs Quick Flow's spec with the constitution's constraints, and routes QA fixes through the `qa-fixer` skill with the fix limits from the QA agent's table. `design-skills-loader` documents its output, and `quick-spec` accepts the constitution context.
+- The skill frontmatter schema accepts an empty list for `tools`, which two skills already use to say they need none.
 - The Codex edition's entry skill is named `build`, matching `/hollin:build`. It was `draw` during the preview's development.
 
 ### Notes
