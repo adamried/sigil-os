@@ -1,0 +1,55 @@
+name: Codex
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "codex-source/**"
+      - "plugins/**"
+      - ".agents/plugins/**"
+      - "scripts/codex/**"
+      - ".github/workflows/codex.yml"
+  push:
+    branches: [main]
+    paths:
+      - "codex-source/**"
+      - "plugins/**"
+      - ".agents/plugins/**"
+      - "scripts/codex/**"
+      - ".github/workflows/codex.yml"
+
+jobs:
+  package:
+    name: Codex package (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Package matches its source
+        run: python3 scripts/codex/build_plugin.py --check
+      - name: Lint the package
+        run: python3 scripts/codex/lint_plugin.py --verbose
+      - name: Build, lint, and helper tests
+        run: python3 -m unittest discover -s scripts/codex/tests -p "test_codex.py" -v
+
+  install:
+    name: Codex install into an isolated home
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install the pinned Codex CLI
+        run: npm install --global "@openai/codex@0.174.0"
+      - name: Install the package with the real CLI
+        run: python3 -m unittest discover -s scripts/codex/tests -p "test_install.py" -v

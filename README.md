@@ -2,11 +2,11 @@
 
 **Describe it. Ship it.**
 
-**Specification-driven development for Claude Code — built for product managers, works for engineers too.**
+**Specification-driven development for Claude Code and Codex — built for product managers, works for engineers too.**
 
-Hollin is a plugin for Claude Code, Anthropic's AI coding tool. Transform natural language descriptions into implemented, tested features through structured workflows.
+Hollin is a plugin for Claude Code with a Codex preview. Transform natural language descriptions into implemented, tested features through structured workflows.
 
-> **v0.34.0** · Active development — expect breaking changes between minor versions.
+> **Claude v0.34.1 · Codex v0.34.0-beta.1 preview** · Active development — expect breaking changes between minor versions.
 
 ---
 
@@ -54,6 +54,8 @@ Install the plugin under its new name, then run `/hollin:migrate` once in each e
 
 ## Installation
 
+### Claude Code
+
 Hollin requires Claude Code with a Pro, Max, or API plan. See [Anthropic's setup guide](https://docs.anthropic.com/en/docs/claude-code) to install Claude Code if you haven't already.
 
 Once Claude Code is installed, add Hollin:
@@ -81,6 +83,24 @@ Something not working? See the [Troubleshooting Guide](docs/troubleshooting.md).
 - [ ] `claude --version` shows a version number
 - [ ] `claude plugin list` shows `hollin`
 - [ ] `/hollin:build status` shows the Hollin dashboard
+
+### Codex preview
+
+The Codex preview supports local Codex CLI and the ChatGPT desktop app. From a
+clone of this repository:
+
+```bash
+codex plugin marketplace add /full/path/to/hollin
+codex plugin add hollin@hollin
+codex plugin list
+```
+
+Then open a project in a new Codex session and say:
+
+> Use `$hollin:setup` to set up this project.
+
+See the [Codex installation guide](docs/codex-installation.md) for runtimes,
+hook trust, optional agents, connectors, migration, and removal.
 
 ---
 
