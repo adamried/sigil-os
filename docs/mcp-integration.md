@@ -106,11 +106,9 @@ When you run `/hollin:build PROJ-123`, Hollin categorizes the ticket:
 
 **What `maintenance` means:** Maintenance work skips the spec phase entirely and goes straight to Quick Flow — a lighter, faster workflow for chores, refactors, and tech debt.
 
-### Tickets From PO Buddy
+### Structured Tickets
 
-Hollin is the build stage after [PM Copilot and PO Buddy](https://github.com/adamried/product-plugins). PM Copilot produces an approved PRD and ready designs. PO Buddy turns them into tickets. Hollin builds a ticket with `/hollin:build PROJ-123`.
-
-A PO Buddy ticket carries decisions that were already made. Hollin reads them and does not reopen them:
+A ticket can carry decisions that were already made: approved requirements, acceptance criteria, and designs. When a ticket follows the format below, `/hollin:build PROJ-123` reads those decisions and does not reopen them. Any person or tool can write this format.
 
 | In the ticket | What Hollin does with it |
 |---------------|-----------------------------|
@@ -121,13 +119,15 @@ A PO Buddy ticket carries decisions that were already made. Hollin reads them an
 | `## Gates` | Names any decision that is still open before building |
 | `## Done when` | Adds it to the exit criteria |
 
-**One setting makes this work.** Set `custom_fields.acceptance_criteria` in your Jira adapter config to the same field ID PO Buddy writes to. That ID is in PO Buddy's `atlassian-config-reference.md`. While it is empty, Hollin cannot see the criteria, does not recognize the ticket as ready to build, and specifies it a second time.
+**One setting makes this work.** Set `custom_fields.acceptance_criteria` in your Jira adapter config to the ID of the field your tickets keep acceptance criteria in. While it is empty, Hollin cannot see the criteria, does not recognize the ticket as ready to build, and specifies it a second time.
+
+**IDs are what mark a ticket as approved.** Hollin treats a ticket's scope as decided only when it carries requirement IDs or acceptance-criteria IDs. The headings alone do not lock scope.
 
 **Missing designs stop the build.** If the ticket names a design but has no frame link for it, or says the design is held or blocked, Hollin stops and asks before writing code. You can wait for the design or continue without it. Continuing is logged as a waiver.
 
-**Product questions go back to the PO.** When the ticket does not answer a scope or behavior question, Hollin says so and leaves it for the ticket. It does not guess. Technical decisions are still handled as your track setting says.
+**Product questions go back to the product owner.** When the ticket does not answer a scope or behavior question, Hollin says so and leaves it for the ticket. It does not guess. Technical decisions are still handled as your track setting says.
 
-Tickets that were not written by PO Buddy work exactly as before.
+Tickets without this structure work exactly as before.
 
 ### Team Config Hook
 

@@ -29,13 +29,7 @@ flowchart LR
 
 Hollin works on its own. It needs no other plugin. `/hollin:setup` prepares a project, and `/hollin:build "description"` takes a plain description through spec, plan, tasks, code, and review. `/hollin:spec` and `/hollin:tasks` run those stages one at a time.
 
-It can also be the third stage of a product pipeline, after [PM Copilot and PO Buddy](https://github.com/adamried/product-plugins). That is optional:
-
-```text
-PM Copilot  ->  PRD and ready designs  ->  PO Buddy  ->  tickets  ->  Hollin  ->  tested code
-```
-
-Hand Hollin a ticket key (`/hollin:build PROJ-123`) and it builds against the ticket's acceptance criteria, requirement IDs, and design links instead of writing a new spec. See [Tickets From PO Buddy](docs/mcp-integration.md#tickets-from-po-buddy).
+It can also start from a ticket. Hand Hollin a ticket key (`/hollin:build PROJ-123`). When the ticket follows the structured format, Hollin builds against its acceptance criteria, requirement IDs, and design links instead of writing a new spec. See [Structured Tickets](docs/mcp-integration.md#structured-tickets).
 
 ### Two Ways to Work
 

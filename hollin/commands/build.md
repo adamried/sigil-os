@@ -241,7 +241,7 @@ If input came from ticket-loader (enriched context):
 - Pass `ticket_metadata` alongside the `enriched_description` to spec-writer
 - spec-writer receives the ticket context and uses it to pre-populate the spec
 - `ticket_metadata` is preserved in the chain context for downstream skills (complexity-assessor, handoff-back)
-- If ticket-loader returned a `po_ticket` (a ticket written by PO Buddy), pass it and `routing_hints.spec_is_approved` through the chain too. spec-writer records the ticket's requirements as written, and clarifier asks only technical questions
+- If ticket-loader returned a `structured_ticket` (a structured ticket), pass it and `routing_hints.spec_is_approved` through the chain too. spec-writer records the ticket's requirements as written, and clarifier asks only technical questions
 
 If user provided a feature description (plain text or enriched):
 

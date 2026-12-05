@@ -45,8 +45,8 @@ config:
   custom_fields:
     story_points: "customfield_10016"    # Standard Jira; may vary
     acceptance_criteria: ""              # Leave empty if not used.
-                                         # If your tickets come from PO Buddy, set this to the same
-                                         # Acceptance Criteria field ID PO Buddy writes to. While it
+                                         # If your tickets keep acceptance criteria in a custom
+                                         # field, set this to that field's ID. While it
                                          # is empty, those tickets are not recognized as ready to
                                          # build and get specified a second time.
     epic_link: ""                        # Only needed for older Jira configurations

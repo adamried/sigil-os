@@ -120,9 +120,9 @@ Called by `ticket-loader` Step 2.
 
 5. **Request the Acceptance Criteria field explicitly.** A default issue read can leave custom fields out. When `config.custom_fields.acceptance_criteria` is set, pass that field ID in the tool's field-selection argument if it has one. If the field is missing from the response, read the issue again with the field requested before treating it as empty. An unread field is not an empty field.
 
-6. **Read PO Buddy ticket sections, when present.** Tickets written by PO Buddy (the stage before Hollin) use fixed headings in the description. PO Buddy writes two shapes: a whole PRD or phase as one ticket, which has all the headings below, and a decomposed story, which has `## Requirements` and a `**Design:**` line. Parse whichever is there into `po_ticket` and return it with the structured data. A ticket with no `## Requirements` heading returns `po_ticket: null` and is handled as before.
+6. **Read structured ticket sections, when present.** A structured ticket uses fixed headings in the description. There are two shapes: a whole PRD or phase as one ticket, which has all the headings below, and a decomposed story, which has `## Requirements` and a `**Design:**` line. Parse whichever is there into `structured_ticket` and return it with the structured data. A ticket with no `## Requirements` heading returns `structured_ticket: null` and is handled as before.
 
-   Hollin does not need PO Buddy. These headings are ordinary ticket structure, and a team that never uses PO Buddy may write them too. So the headings alone prove nothing about where a ticket came from. Set `po_ticket.from_prd: true` only when the ticket carries requirement IDs or acceptance-criteria IDs (`ids` or `ac_ids` is not empty). Those IDs are what ties a ticket to an approved PRD.
+   These headings are ordinary ticket structure, and any team may write them. So the headings alone prove nothing about whether a ticket's scope was approved. Set `structured_ticket.from_prd: true` only when the ticket carries requirement IDs or acceptance-criteria IDs (`ids` or `ac_ids` is not empty). Those IDs are what ties a ticket to an approved PRD.
 
    | Heading in the description | Field | What to extract |
    |----------------------------|-------|-----------------|
@@ -141,7 +141,7 @@ Called by `ticket-loader` Step 2.
 
    ```json
    {
-     "po_ticket": {
+     "structured_ticket": {
        "requirements": [{ "text": "Show the saved card on the review step", "ids": ["FR-3", "ER-1"] }],
        "design": [{ "journey": "Journey 1", "frames": ["https://..."], "notes": "PM-produced" }],
        "design_state": "ready",
@@ -311,7 +311,7 @@ Called by `handoff-back` Step 3.
 
 | Version | Date | Changes |
 |---------|------|---------|
-| 1.3.0 | 2026-12-04 | Request the Acceptance Criteria field explicitly; parse PO Buddy ticket sections (requirements with IDs, design frames and state, do-not-build, gates, done-when, AC IDs) into `po_ticket` |
+| 1.3.0 | 2026-12-04 | Request the Acceptance Criteria field explicitly; parse structured ticket sections (requirements with IDs, design frames and state, do-not-build, gates, done-when, AC IDs) into `structured_ticket` |
 | 1.2.1 | 2026-03-09 | Configurable custom fields (story_points, acceptance_criteria); epic name override for maintenance routing; pre-decomposed detection for Stories with AC; generalized config schema with maintenance_epic_patterns. |
 | 1.1.0 | 2026-02-20 | S4-104 Phase 2: Added write protocols — Post Summary (addComment), Transition Status (transitionJiraIssue), Link Artifact (remote links with fallback). |
 | 1.0.0 | 2026-02-20 | Initial release — S4-104 Phase 1: Fetch Ticket, Fetch Parent, Categorize protocols (read-only) |

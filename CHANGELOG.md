@@ -4,7 +4,7 @@
 
 ## [0.34.0] - 2026-12-04
 
-> **Sigil OS is now Hollin.** A rename release. The workflow, agents, and skills are unchanged. Every name a user types or sees changed, and existing projects run one migration step. Hollin is also now the build stage after PM Copilot and PO Buddy.
+> **Sigil OS is now Hollin.** A rename release. The workflow, agents, and skills are unchanged. Every name a user types or sees changed, and existing projects run one migration step. Hollin also reads structured tickets.
 
 ### Breaking
 
@@ -18,7 +18,7 @@
 
 - **`/hollin:migrate`** and `scripts/migrate-from-sigil.sh`. One step per project: previews, asks, renames the folder and rules file, updates old paths and command names, and moves personal settings. Never deletes, never commits, safe to run twice, and stops without changes when both the old and new folder exist.
 - **Old-name detection at session start.** A project that still has `.sigil/` is reported as needing migration. No workflow runs in it until it is migrated, so a second empty layout is never created beside existing specs.
-- **Tickets from PO Buddy.** The Jira adapter, ticket loader, and implement-ready chain read the design links, held-for-design flag, and requirement IDs that PO Buddy writes. See `docs/mcp-integration.md`.
+- **Structured tickets.** The Jira adapter, ticket loader, and implement-ready chain read a ticket's requirement IDs, acceptance-criteria IDs, design links, and held-for-design flag. The format is documented in `docs/mcp-integration.md`.
 - **`docs/migration-from-sigil.md`.**
 - **`scripts/test-scripts.sh`** and a CI job that runs it: regression tests for the two scripts that change files on a user's machine.
 
@@ -26,7 +26,7 @@
 
 - **The legacy global cleanup could delete personal customizations.** `/hollin:update` and the legacy guide told users to delete `~/.claude/agents/`, `skills/`, `chains/`, and `commands/` whole. Those folders hold every personal command, agent, and skill a user has. The advice is replaced by `scripts/remove-legacy-global-install.sh`: a preview by default, and a file is removed only when both its path and its contents match a file the old installer shipped. Files whose contents differ, and everything else, stay.
 - **Legacy detection looked for names that never existed.** The global installer shipped only while this project was called Prism OS. The Prism to Sigil rename in February rewrote its literal paths in the docs, so detection checked `~/.sigil-os`, which no machine has. It now checks `~/.prism-os` and `~/.claude/.prism-version`. The session hook's legacy block marker is fixed the same way.
-- **Standalone use is unaffected by the PO Buddy tie-in.** A ticket's scope is treated as approved only when it carries requirement or acceptance-criteria IDs from a PRD, not because it has a Requirements heading.
+- **Standalone use is unaffected by structured tickets.** A ticket's scope is treated as approved only when it carries requirement or acceptance-criteria IDs from a PRD, not because it has a Requirements heading.
 
 ### Changed
 
@@ -36,15 +36,12 @@
 
 ### Removed
 
-- **Companion plugins moved to their own marketplace repo (2026-07-29).** The PM
-  Copilot and PO Buddy plugins built under S4-001 Workstream C (v0.1.0, never
-  shipped — gitignored pending validation) were superseded by the newer
-  product-agnostic line in the standalone `product-plugins` repo (v0.4.0, "Validated
-  Spec" renamed to "PRD", adds `/onboard` and `/design-review`). Deleted the local
-  copies along with `shared-references/`, `scripts/sync-references.sh`, the
+- **Companion plugin leftovers removed (2026-07-29).** The two companion plugins
+  built under S4-001 Workstream C (v0.1.0, never shipped — gitignored pending
+  validation) are no longer part of this repository. Deleted the local copies
+  along with `shared-references/`, `scripts/sync-references.sh`, the
   shared-references CI sync job, and the workflow linter's two companion-plugin
-  checks. `scripts/bump-version.sh` now handles the one plugin only. Cowork-targeted
-  plugins are developed and distributed from `product-plugins` going forward.
+  checks. `scripts/bump-version.sh` now handles the one plugin only.
 - Mentions of the private fork this project converged with, from release notes and skill notes.
 
 See `docs/migration-from-sigil.md` for upgrade steps.

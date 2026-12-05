@@ -104,20 +104,20 @@ Map the ticket's issue type and labels to a Hollin work category:
 - `feature` → full pipeline (no override)
 - `enhancement` → standard assessment
 
-### Step 4b: Structured Tickets (Including Tickets Written by PO Buddy)
+### Step 4b: Structured Tickets
 
-Runs only when the adapter returned a `po_ticket` (see the adapter's Fetch Ticket protocol). Every other ticket, and every plain-text feature description, skips this step. Hollin works the same with or without PO Buddy.
+Runs only when the adapter returned a `structured_ticket` (see the adapter's Fetch Ticket protocol). Every other ticket, and every plain-text feature description, skips this step.
 
-1. **Design check.** Read `po_ticket.design_state`:
+1. **Design check.** Read `structured_ticket.design_state`:
    - `ready`, `not_needed`, or `not_stated` → continue.
    - `missing` → stop before any code is written. Tell the user which journey has no design and that the ticket was written to be built against one. Offer two options: wait for the design, or continue without it. Continuing is the user's call, never the default, including in autonomous mode. If they continue, log a waiver in `.hollin/waivers.md` naming the ticket and the journey.
-2. **Open gates.** For each `po_ticket.gates` row whose status is not approved, decided, or done, name it to the user before building. Gates do not block by themselves. They tell the user what is still undecided.
-3. **Carry the decisions forward.** Add `po_ticket` to the enriched context, and append these blocks to `enriched_description` so every downstream skill sees them:
+2. **Open gates.** For each `structured_ticket.gates` row whose status is not approved, decided, or done, name it to the user before building. Gates do not block by themselves. They tell the user what is still undecided.
+3. **Carry the decisions forward.** Add `structured_ticket` to the enriched context, and append these blocks to `enriched_description` so every downstream skill sees them:
    - `Requirements (approved, keep the IDs):` the bullets with their IDs
    - `Design references:` journey and frame links
    - `Out of scope (do not build):` the items with their reasons
    - `Done when:` the exit criteria
-4. **Routing hint.** Set `routing_hints.spec_is_approved: true` only when `po_ticket.from_prd` is true, meaning the ticket carries requirement IDs or acceptance-criteria IDs from an approved PRD. A ticket that only has the headings gets steps 1 to 3 and nothing more: its design links and out-of-scope items are honored, and its scope is not locked.
+4. **Routing hint.** Set `routing_hints.spec_is_approved: true` only when `structured_ticket.from_prd` is true, meaning the ticket carries requirement IDs or acceptance-criteria IDs from an approved PRD. A ticket that only has the headings gets steps 1 to 3 and nothing more: its design links and out-of-scope items are honored, and its scope is not locked.
 
 ### Step 5: Assemble Enriched Context
 
@@ -147,7 +147,7 @@ Build the structured context object:
     "description": "Epic description..."
   },
   "enriched_description": "Feature: As a user, I want to reset my password\n\nFrom ticket PROJ-123 (Story, High priority, 5 story points)\nEpic: User Authentication (PROJ-100)\n\nFull ticket description...",
-  "po_ticket": null,
+  "structured_ticket": null,
   "routing_hints": {
     "suggested_track": null,
     "skip_complexity": false,
@@ -193,5 +193,5 @@ Return the enriched context to the orchestrator. The orchestrator uses `enriched
 
 | Version | Date | Changes |
 |---------|------|---------|
-| 1.1.0 | 2026-12-04 | Step 4b: PO Buddy tickets. Design check with waiver, open gates surfaced, approved requirements and out-of-scope items carried into the enriched context, `spec_is_approved` routing hint |
+| 1.1.0 | 2026-12-04 | Step 4b: structured tickets. Design check with waiver, open gates surfaced, approved requirements and out-of-scope items carried into the enriched context, `spec_is_approved` routing hint |
 | 1.0.0 | 2026-02-20 | Initial release — S4-104 Phase 1: ticket validation, fetch, categorization, enriched context assembly |

@@ -133,13 +133,13 @@ The Developer Agent receives:
 
 There is no tasks.md file. The story IS the single task. The Developer follows its normal workflow (load learnings → understand → test first → implement → verify → capture learnings) with the AC as acceptance criteria.
 
-## Tickets Written by PO Buddy
+## Structured Tickets With an Approved Spec
 
-This section applies only when `routing_hints.spec_is_approved` is true: the ticket carries requirement or acceptance-criteria IDs from an approved PRD, as PO Buddy's tickets do. Stories without those IDs run this chain exactly as described above. The chain then treats the ticket's content as decided:
+This section applies only when `routing_hints.spec_is_approved` is true: the ticket carries requirement or acceptance-criteria IDs from an approved PRD. Stories without those IDs run this chain exactly as described above. The chain then treats the ticket's content as decided:
 
 - **Acceptance criteria keep their IDs.** The Developer and qa-validator work criterion by criterion and report each one by its ID (for example `AC-PAY-1`), so the result traces back to the PRD.
 - **Requirement IDs are carried, not renumbered.** Commit messages and the handoff summary reference the IDs the ticket uses.
-- **Design references go to the Developer.** The frame links in `po_ticket.design` are the visual source of truth. `uiux-designer` is still not invoked: the design already exists. If a frame cannot be opened, say so and ask, rather than inventing the layout.
+- **Design references go to the Developer.** The frame links in `structured_ticket.design` are the visual source of truth. `uiux-designer` is still not invoked: the design already exists. If a frame cannot be opened, say so and ask, rather than inventing the layout.
 - **Out of scope is binding.** Items under "do not build" are constraints on the Developer and are checked in code review. Building one is a defect, not a bonus.
 - **Product questions go back, not forward.** When something the ticket does not answer is a product decision (scope, behavior, copy), ask the user and note it for the ticket. Do not settle it by assumption. Technical decisions stay with Hollin as usual.
 
@@ -197,11 +197,11 @@ Between skills, preserve:
 - `ticket_metadata`: Full ticket metadata from ticket-loader
 - `ticket_category`: `pre-decomposed`
 - `acceptance_criteria`: The AC text from Jira
-- `po_ticket`: Parsed PO Buddy sections (requirements with IDs, design, do-not-build, gates, done-when, AC IDs), or `null`
+- `structured_ticket`: Parsed structured-ticket sections (requirements with IDs, design, do-not-build, gates, done-when, AC IDs), or `null`
 
 ## Version History
 
 | Version | Date | Changes |
 |---------|------|---------|
-| 1.1.0 | 2026-12-04 | Tickets written by PO Buddy: AC and requirement IDs kept, design references passed to the Developer, do-not-build enforced, approved spec carried through escalation |
+| 1.1.0 | 2026-12-04 | Structured tickets with an approved spec: AC and requirement IDs kept, design references passed to the Developer, do-not-build enforced, approved spec carried through escalation |
 | 1.0.0 | 2026-02-25 | Initial release — implement-ready chain for pre-decomposed stories |
