@@ -5,25 +5,29 @@ on:
     branches: [main]
     paths:
       - "hollin/**"
-      - "codex-source/neutral/**"
-      - "tools/workflow-linter.py"
+      - ".claude-plugin/**"
+      - "scripts/claude/**"
       - ".github/workflows/lint.yml"
   push:
     branches: [main]
     paths:
       - "hollin/**"
-      - "codex-source/neutral/**"
-      - "tools/workflow-linter.py"
+      - ".claude-plugin/**"
+      - "scripts/claude/**"
       - ".github/workflows/lint.yml"
 
 jobs:
-  workflow-linter:
-    name: Workflow linter (hollin)
+  plugin-linter:
+    name: Claude plugin linter
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Run workflow linter
-        run: python3 tools/workflow-linter.py --verbose
+      - name: Install the YAML reader
+        run: python3 -m pip install "PyYAML==6.0.3"
+      - name: Lint the plugin
+        run: python3 scripts/claude/lint_plugin.py --verbose
+      - name: Linter tests
+        run: python3 -m unittest discover -s scripts/claude/tests -v
