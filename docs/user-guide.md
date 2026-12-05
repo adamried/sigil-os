@@ -27,6 +27,7 @@ This guide walks you through every part of Hollin. Start here if you are new. Co
 7. [Specialists](#part-55-specialists)
 8. [Troubleshooting](#part-6-troubleshooting)
 9. [Appendices](#appendices)
+10. [Using the Codex Preview](#using-the-codex-preview)
 
 ---
 
@@ -843,6 +844,58 @@ You do not need to change these. Knowing they exist helps you understand where t
 - [Command Reference](command-reference.md) -- Full syntax for all commands
 - [Example Walkthrough](examples/user-auth-feature/README.md) -- A complete feature example
 - [Troubleshooting Guide](troubleshooting.md) -- Common issues and solutions
+
+## Using the Codex Preview
+
+Codex uses skill mentions instead of Claude slash commands. For example,
+`/hollin:build continue` becomes `$hollin:build continue`. Plain-language requests
+such as “use Hollin to build this feature” also work. The preview is available
+in Codex CLI and the ChatGPT desktop app, not as an IDE-extension plugin.
+
+### Workflow pacing is not permission
+
+Hollin's automatic, directed, and autonomous modes decide when the workflow asks
+you to review its progress. Codex permissions decide what files, commands,
+network connections, and external actions the agent may use. Changing Hollin's
+mode never changes Codex sandboxing, approvals, managed policy, or hook trust.
+
+### Files setup manages
+
+| Path | Purpose | Usual Git treatment |
+|---|---|---|
+| `.hollin/HOLLIN.md` | Platform-neutral project guidance | Tracked |
+| `.hollin/constitution.md` | Project rules | Tracked |
+| `.hollin/project-foundation.md` | Discovery foundation | Tracked |
+| `.hollin/project-profile.yaml` | Project stack and service profile | Tracked |
+| `.hollin/design.md` | Optional design source | Tracked |
+| `.hollin/waivers.md` | Visible approved exceptions | Tracked |
+| `.hollin/specs/` | Feature artifacts | Tracked |
+| `.hollin/config.yaml` | Local preferences | Ignored |
+| `.hollin/project-context.md` | Resumable state | Ignored |
+| `.hollin/learnings/` | Local learning memory | Ignored |
+| `.hollin/tech-debt.md` | Local review backlog | Ignored |
+| `.hollin/audit/`, `.hollin/audit-*/` | Current and archived local audits | Ignored |
+| `.hollin/queue/` | Authorized failed-write queue | Ignored |
+| `.hollin/update-check.json` | Local update timestamp | Ignored |
+| `AGENTS.md` | Shared guidance; Hollin owns one marked block | Tracked |
+| `.codex/agents/*.toml` | Optional project agents (Hollin names start `hollin_`) | Your choice |
+
+Setup preserves existing files. It inserts or updates only the
+`HOLLIN-CODEX` block in `AGENTS.md` and stops for manual review if those markers
+are damaged or duplicated.
+
+### Hooks and optional agents
+
+Hooks add reminders but do not own enforcement. If you do not trust them,
+Hollin's coordinator performs the same checks. Optional agents can speed up role
+work; without them the coordinator follows each role contract in sequence.
+
+To remove Codex-specific project guidance, use `$hollin:setup` to remove its
+marked `AGENTS.md` block and move generated agents to
+`.codex/agents/.hollin-removed/`. Keep `.hollin/` unless you intend to remove
+shared project rules, specs, and waivers. See
+[Codex installation](codex-installation.md) and
+[Codex migration](codex-migration.md).
 
 ---
 

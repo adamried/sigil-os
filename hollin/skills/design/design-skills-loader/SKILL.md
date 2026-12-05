@@ -191,6 +191,17 @@ Sync failures NEVER block a UI task. The cascade is:
 
 UI tasks always have a non-fatal manifest to work with.
 
+## Output
+
+Per action:
+
+- `add` / `remove` / `refresh` — updated `.hollin/design-skills/<slug>/` cache, updated `design.skills[]` in `.hollin/config.yaml`, regenerated `.hollin/design-skills/.manifest.json`, and a one-line confirmation to the user
+- `list` — the registry table (Step 8 format)
+- `preview` — rendered SKILL.md frontmatter summary; no files written
+- `suggest` — the 4 example URLs with the mandatory non-endorsement disclaimer (Step 7 format)
+
+Warnings (sync failure, budget trims) are surfaced inline and never block.
+
 ## Anti-patterns
 
 - **Treating advisory as normative.** design.md is normative; these skills are advisory. When they disagree, design.md wins.

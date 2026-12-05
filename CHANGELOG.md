@@ -2,6 +2,27 @@
 
 > Hollin was named Sigil OS before v0.34.0. Entries below that version use the old name.
 
+## [0.34.1] - 2026-12-04
+
+> Adds the Codex edition as a preview, with the tooling to build and test it. The Claude edition gets a set of consistency fixes that were written alongside it.
+
+### Added
+
+- **Codex edition preview, `0.34.0-beta.1`.** A separately packaged edition for the Codex CLI and the ChatGPT desktop app: eight skills (`build`, `setup`, `spec`, `review`, `export`, `learn`, `config`, `update`), setup and state helpers, optional hooks, and nine optional project agents. Install steps are in `docs/codex-installation.md`. It was developed under the previous project name and is published here as Hollin for the first time.
+- **`scripts/codex/build_plugin.py`.** Assembles `plugins/hollin/` from the two layers in `codex-source/`. `--check` fails when the committed package is not a byte-for-byte build of its source.
+- **`scripts/codex/lint_plugin.py`** and **`scripts/codex/tests/`.** Eight structural checks and 19 tests, including an install with the real Codex CLI into a throwaway home.
+- **Codex CI workflow** that runs the build check, the linter, and the tests on Linux and macOS, plus the install test.
+- **Command reference** now lists the Codex skill for each Claude command.
+
+### Changed
+
+- **Claude edition consistency fixes.** The code-reviewer agent gains trigger words. The Jira adapter documents its input and output. `/hollin:build` spells out the constitution check on the ticket and Quick Flow paths, runs Quick Flow's spec with the constitution's constraints, and routes QA fixes through the `qa-fixer` skill with the fix limits from the QA agent's table. `design-skills-loader` documents its output, and `quick-spec` accepts the constitution context.
+- The Codex edition's entry skill is named `build`, matching `/hollin:build`. It was `draw` during the preview's development.
+
+### Notes
+
+- The Codex preview's original build tools and tests were never committed. The ones added here were rebuilt from the committed package, which they reproduce exactly. The model-contract runner and the upstream package validator used in July are not part of this repository, and the release notes say which checks were repeated.
+
 ## [0.34.0] - 2026-12-04
 
 > **Sigil OS is now Hollin.** A rename release. The workflow, agents, and skills are unchanged. Every name a user types or sees changed, and existing projects run one migration step. Hollin also reads structured tickets.

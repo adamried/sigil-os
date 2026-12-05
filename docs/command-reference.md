@@ -6,26 +6,31 @@
 
 ## Command Overview
 
-| Command | Purpose | When to Use |
-|---------|---------|-------------|
-| `/hollin:build` | **Unified entry point** — status, start, resume | Starting any workflow |
-| `/hollin:setup` | Initialize Hollin in a new project | First-time project setup |
-| `/hollin:dashboard` | Project status overview + suggested next action (read-only) | Quick check-in, no prompts |
-| `/hollin:status` | Detailed mid-workflow status view (read-only) | Long-running implementations |
-| `/hollin:continue` | Resume the current workflow | Terser alternative to `/hollin:build continue` |
-| `/hollin:spec` | Write or manage a specification on its own | Spec-only work, no auto-pipeline |
-| `/hollin:tasks` | Decompose an existing plan into tasks | When `plan.md` exists and you want tasks |
-| `/hollin:review` | Run code or security review on demand | Reviewing changes outside the pipeline |
-| `/hollin:export` | Produce a stakeholder-friendly summary | Sharing progress with non-engineering audiences |
-| `/hollin:handoff` | Generate engineer review package | Ready for technical review |
-| `/hollin:constitution` | View or edit project rules | First-time setup or updates |
-| `/hollin:learn` | View, search, or review learnings | Reviewing institutional memory |
-| `/hollin:connect` | Connect project to shared context repo | Multi-project sharing setup |
-| `/hollin:profile` | Generate or view project profile | Describing your tech stack and APIs |
-| `/hollin:config` | View or change configuration (user track, execution mode, audit mode) | Adjusting Hollin's behavior |
-| `/hollin:audit` | View or manage the workflow audit log | Reviewing what happened in a workflow |
-| `/hollin:update` | Check for and install Hollin updates | Keeping Hollin current |
-| `/hollin:migrate` | Move a project set up as Sigil OS to Hollin | Once per existing project after upgrading to v0.34.0 |
+The behavior is the same unless the [Codex migration guide](codex-migration.md)
+names a deliberate preview difference. Use slash commands in Claude Code and
+skill mentions in Codex.
+
+| Claude Code | Codex | Purpose |
+|---|---|---|
+| `/hollin:build` | `$hollin:build` | **Unified entry point** — status, start, resume |
+| `/hollin:setup` | `$hollin:setup` | Initialize or verify Hollin in a project |
+| `/hollin:dashboard` | `$hollin:build dashboard` | Read-only project overview |
+| `/hollin:status` | `$hollin:build status` | Detailed workflow status |
+| `/hollin:continue` | `$hollin:build continue` | Resume the current workflow |
+| `/hollin:spec` | `$hollin:spec` | Write or manage a specification |
+| `/hollin:tasks` | `$hollin:build tasks` | Decompose an existing plan |
+| `/hollin:review` | `$hollin:review` | Run code or security review |
+| `/hollin:export` | `$hollin:export` | Produce a stakeholder summary |
+| `/hollin:handoff` | `$hollin:export handoff` | Generate an engineer review package |
+| `/hollin:constitution` | `$hollin:setup constitution` | View or edit project rules |
+| `/hollin:learn` | `$hollin:learn` | Review institutional memory |
+| `/hollin:connect` | `$hollin:config connect` | Connect shared context |
+| `/hollin:profile` | `$hollin:setup profile` | Generate or view the project profile |
+| `/hollin:config` | `$hollin:config` | View or change preferences |
+| `/hollin:audit` | `$hollin:build audit` | Inspect workflow audit history |
+| `/hollin:update` | `$hollin:update` | Check for plugin updates |
+| `/hollin:design` | `$hollin:build design` | Manage the design procedure |
+| `/hollin:migrate` | No Codex equivalent in the preview | Move a project set up as Sigil OS to Hollin |
 
 ---
 

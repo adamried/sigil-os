@@ -1,0 +1,20 @@
+{
+  "name": "hollin",
+  "interface": {
+    "displayName": "Hollin Preview"
+  },
+  "plugins": [
+    {
+      "name": "hollin",
+      "source": {
+        "source": "local",
+        "path": "./plugins/hollin"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
