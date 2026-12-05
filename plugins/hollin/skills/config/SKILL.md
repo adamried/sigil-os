@@ -27,5 +27,10 @@ Codex permissions, sandboxing, approvals, managed policy, or hook trust.
 Automated commits remain off unless explicitly enabled. Remote actions require
 their own authorization.
 
+The four `agent_*` settings choose a model and a reasoning effort for the
+optional agents, by tier. They take effect when the agent files are generated
+or refreshed, not on their own. `inherit` leaves the choice to the session. See
+the setup skill.
+
 For constitution, profile, connection, and audit submodes, follow
 `references/configuration.md`.

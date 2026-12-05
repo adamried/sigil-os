@@ -7,6 +7,7 @@ They need Python 3.11 or newer.
 """
 
 import hashlib
+import importlib
 import json
 import os
 import subprocess
@@ -68,7 +69,9 @@ class LintTests(unittest.TestCase):
         self.assertEqual(lint_plugin.frontmatter("no frontmatter"), {})
 
 
-class HelperTests(unittest.TestCase):
+class ProjectCase(unittest.TestCase):
+    """A throwaway Git repository and a way to run the packaged helpers in it."""
+
     def setUp(self):
         self.scratch = tempfile.TemporaryDirectory()
         self.root = Path(self.scratch.name)
@@ -77,8 +80,8 @@ class HelperTests(unittest.TestCase):
     def tearDown(self):
         self.scratch.cleanup()
 
-    def run_helper(self, helper, *args):
-        env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+    def run_helper(self, helper, *args, env=None):
+        env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", **(env or {}))
         return subprocess.run(
             [str(SCRIPTS / f"{NAME}-{helper}"), *args, "--root", str(self.root)],
             capture_output=True, text=True, env=env,
@@ -91,6 +94,8 @@ class HelperTests(unittest.TestCase):
                 files[path.relative_to(self.root).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
         return files
 
+
+class HelperTests(ProjectCase):
     def test_plan_lists_actions_and_writes_nothing(self):
         result = self.run_helper("setup", "plan")
         plan = json.loads(result.stdout)
@@ -156,6 +161,110 @@ class HelperTests(unittest.TestCase):
         merged = tomllib.loads(config.read_text(encoding="utf-8"))
         self.assertEqual(merged["model"], "example-model")
         self.assertIs(merged["agents"]["enabled"], True)
+
+
+DEEP = {f"{NAME}_architecture", f"{NAME}_task_planning", f"{NAME}_code_review", f"{NAME}_security"}
+
+
+class ModelTierTests(ProjectCase):
+    def agents(self, directory=None):
+        directory = directory or self.root / ".codex" / "agents"
+        return {path.stem: tomllib.loads(path.read_text(encoding="utf-8")) for path in directory.glob("*.toml")}
+
+    def settings(self, text, base=None):
+        target = (base or self.root) / f".{NAME}" / "config.yaml"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text, encoding="utf-8")
+
+    def test_default_tiers_raise_effort_on_planning_and_review_agents(self):
+        self.run_helper("agent-generate", "generate", "--confirmed")
+        agents = self.agents()
+        self.assertEqual(len(agents), AGENT_COUNT)
+        for name, agent in agents.items():
+            self.assertNotIn("model", agent, name)
+            if name in DEEP:
+                self.assertEqual(agent["model_reasoning_effort"], "high", name)
+            else:
+                self.assertNotIn("model_reasoning_effort", agent, name)
+
+    def test_project_settings_reach_the_agent_files(self):
+        self.settings("agent_deep_effort: xhigh\nagent_standard_model: example-fast  # cheaper\nagent_standard_effort: low\n")
+        result = self.run_helper("agent-generate", "generate", "--confirmed")
+        report = json.loads(result.stdout)
+        self.assertEqual(report["settings"]["agent_standard_model"], {"value": "example-fast", "source": "project"})
+        self.assertEqual(report["settings"]["agent_deep_model"]["source"], "default")
+        for name, agent in self.agents().items():
+            if name in DEEP:
+                self.assertEqual(agent["model_reasoning_effort"], "xhigh", name)
+                self.assertNotIn("model", agent, name)
+            else:
+                self.assertEqual((agent["model"], agent["model_reasoning_effort"]), ("example-fast", "low"), name)
+
+    def test_plan_reports_and_writes_nothing(self):
+        plan = json.loads(self.run_helper("agent-generate", "plan").stdout)
+        self.assertEqual(len(plan["create"]), AGENT_COUNT)
+        self.assertEqual(plan["scope"], "project")
+        self.assertEqual(self.tree(), {})
+
+    def test_an_invalid_setting_stops_generation(self):
+        self.settings('agent_deep_model: bad name with spaces\n')
+        result = self.run_helper("agent-generate", "generate", "--confirmed")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertFalse((self.root / ".codex").exists())
+
+    def test_existing_files_are_kept_until_refresh_and_then_backed_up(self):
+        self.run_helper("agent-generate", "generate", "--confirmed")
+        before = self.tree()
+        self.settings("agent_deep_effort: medium\n")
+        kept = json.loads(self.run_helper("agent-generate", "generate", "--confirmed").stdout)
+        self.assertEqual(set(kept["kept_existing"]), DEEP)
+        self.assertEqual({k: v for k, v in self.tree().items() if k.startswith(".codex")}, before)
+        refreshed = json.loads(self.run_helper("agent-generate", "generate", "--confirmed", "--refresh").stdout)
+        self.assertEqual(set(refreshed["refreshed"]), DEEP)
+        agents = self.agents()
+        for name in DEEP:
+            self.assertEqual(agents[name]["model_reasoning_effort"], "medium")
+        previous = self.agents(self.root / ".codex" / "agents" / f".{NAME}-previous")
+        self.assertEqual(set(previous), DEEP)
+        self.assertEqual(previous[f"{NAME}_security"]["model_reasoning_effort"], "high")
+
+    def test_user_scope_needs_consent_and_uses_the_global_settings(self):
+        with tempfile.TemporaryDirectory() as home:
+            env = {"HOME": home, "CODEX_HOME": str(Path(home) / "codex-home")}
+            self.settings("agent_deep_model: example-deep\n", base=Path(home))
+            self.settings("agent_deep_model: project-only\n")
+            refused = self.run_helper("agent-generate", "generate", "--confirmed", "--scope", "user", env=env)
+            self.assertNotEqual(refused.returncode, 0)
+            self.assertFalse((Path(home) / "codex-home").exists())
+            done = self.run_helper(
+                "agent-generate", "generate", "--confirmed", "--scope", "user", "--allow-outside-workspace", env=env
+            )
+            self.assertEqual(done.returncode, 0, done.stderr)
+            agents = self.agents(Path(home) / "codex-home" / "agents")
+            self.assertEqual(len(agents), AGENT_COUNT)
+            self.assertEqual(agents[f"{NAME}_security"]["model"], "example-deep")
+            self.assertFalse((self.root / ".codex").exists())
+
+    def test_global_settings_apply_to_a_project_only_after_opt_in(self):
+        with tempfile.TemporaryDirectory() as home:
+            env = {"HOME": home}
+            self.settings("agent_standard_effort: low\n", base=Path(home))
+            self.settings("global_config_opt_in: false\n")
+            self.run_helper("agent-generate", "generate", "--confirmed", env=env)
+            self.assertNotIn("model_reasoning_effort", self.agents()[f"{NAME}_implementation"])
+            self.settings("global_config_opt_in: true\n")
+            report = json.loads(self.run_helper("agent-generate", "generate", "--confirmed", "--refresh", env=env).stdout)
+            self.assertEqual(report["settings"]["agent_standard_effort"], {"value": "low", "source": "global"})
+            self.assertEqual(self.agents()[f"{NAME}_implementation"]["model_reasoning_effort"], "low")
+
+    def test_setting_values_are_validated(self):
+        sys.path.insert(0, str(SCRIPTS))
+        core = importlib.import_module(f"{NAME}_core")
+        for key, value in (("agent_deep_model", "inherit"), ("agent_deep_model", "provider/model-1.5"), ("agent_standard_effort", "medium")):
+            core.validate_config_value(key, value)
+        for key, value in (("agent_deep_model", 'x"\ny = 1'), ("agent_deep_model", ""), ("agent_standard_effort", "very high"), ("agent_deep_effort", 3)):
+            with self.assertRaises(Exception, msg=f"{key}={value!r}"):
+                core.validate_config_value(key, value)
 
 
 if __name__ == "__main__":

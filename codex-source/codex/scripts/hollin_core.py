@@ -87,7 +87,22 @@ CONFIG_DEFAULTS: Dict[str, Any] = {
     "audit_mode": False,
     "commits": "disabled",
     "global_config_opt_in": False,
+    "agent_deep_model": "inherit",
+    "agent_deep_effort": "high",
+    "agent_standard_model": "inherit",
+    "agent_standard_effort": "inherit",
 }
+# Model tiers for the optional agents. "inherit" leaves the line out of the
+# agent file, so the agent uses whatever the session uses.
+AGENT_TIER_KEYS = (
+    "agent_deep_model",
+    "agent_deep_effort",
+    "agent_standard_model",
+    "agent_standard_effort",
+)
+AGENT_INHERIT = "inherit"
+AGENT_MODEL_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:/-]{0,79}$")
+AGENT_EFFORT_PATTERN = re.compile(r"^[a-z]{2,12}$")
 CONFIG_ENUMS = {
     "user_track": {"non-technical", "technical"},
     "execution_mode": {"automatic", "directed", "autonomous"},
@@ -432,7 +447,18 @@ def effective_config(root: Path) -> Dict[str, Dict[str, Any]]:
     return result
 
 
+def validate_agent_setting(key: str, value: Any) -> None:
+    is_effort = key.endswith("_effort")
+    pattern = AGENT_EFFORT_PATTERN if is_effort else AGENT_MODEL_PATTERN
+    if not isinstance(value, str) or not pattern.fullmatch(value):
+        kind = "a reasoning effort such as low, medium, or high" if is_effort else "a model name"
+        raise HollinError(f"Invalid value for {key}; expected {kind}, or inherit.", USAGE)
+
+
 def validate_config_value(key: str, value: Any) -> None:
+    if key in AGENT_TIER_KEYS:
+        validate_agent_setting(key, value)
+        return
     allowed = CONFIG_ENUMS.get(key)
     if allowed is None:
         raise HollinError(f"Unknown setting: {key}", USAGE)
@@ -629,25 +655,150 @@ AGENT_SPECS = {
 }
 
 
-def generate_agent_files(root: Path) -> None:
-    directory = root / ".codex" / "agents"
-    directory.mkdir(parents=True, exist_ok=True)
-    for name, (description, sandbox) in AGENT_SPECS.items():
+# The agents that plan and review get the deep tier. The rest get the standard tier.
+AGENT_DEEP = {
+    "hollin_architecture",
+    "hollin_task_planning",
+    "hollin_code_review",
+    "hollin_security",
+}
+
+
+def read_flat_settings(path: Path, keys: Sequence[str]) -> Dict[str, str]:
+    """Read top-level scalar settings without a YAML library.
+
+    Agent files are generated wherever setup runs, including where the YAML
+    library the config commands need is not installed.
+    """
+    found: Dict[str, str] = {}
+    if not path.is_file():
+        return found
+    for line in path.read_text(encoding="utf-8").splitlines():
+        match = re.match(r"^([a-z_]+):\s*(.*?)\s*(?:#.*)?$", line)
+        if match and match.group(1) in keys:
+            found[match.group(1)] = match.group(2).strip("\"'")
+    return found
+
+
+def codex_home() -> Path:
+    return Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex")
+
+
+def agent_directory(root: Path, scope: str) -> Path:
+    return (codex_home() if scope == "user" else root / ".codex") / "agents"
+
+
+def display_path(path: Path, root: Path) -> str:
+    try:
+        return str(path.relative_to(root))
+    except ValueError:
+        return str(path)
+
+
+def resolve_agent_tiers(root: Path, scope: str) -> Dict[str, Dict[str, str]]:
+    """Project settings win over global ones, which win over the defaults.
+
+    User-scope agents apply to every project, so they ignore this project's
+    settings and read the global file directly.
+    """
+    keys = list(AGENT_TIER_KEYS) + ["global_config_opt_in"]
+    project = {} if scope == "user" else read_flat_settings(config_path(root), keys)
+    use_global = scope == "user" or project.get("global_config_opt_in", "").lower() == "true"
+    shared = read_flat_settings(Path.home() / ".hollin" / "config.yaml", keys) if use_global else {}
+    settings: Dict[str, Dict[str, str]] = {}
+    for key in AGENT_TIER_KEYS:
+        if key in project:
+            value, source = project[key], "project"
+        elif key in shared:
+            value, source = shared[key], "global"
+        else:
+            value, source = CONFIG_DEFAULTS[key], "default"
+        validate_agent_setting(key, value)
+        settings[key] = {"value": value, "source": source}
+    return settings
+
+
+def agent_file_text(name: str, settings: Dict[str, Dict[str, str]]) -> str:
+    description, sandbox = AGENT_SPECS[name]
+    tier = "deep" if name in AGENT_DEEP else "standard"
+    model = settings[f"agent_{tier}_model"]["value"]
+    effort = settings[f"agent_{tier}_effort"]["value"]
+    lines = [f'name = "{name}"', f'description = "{description}"']
+    if model != AGENT_INHERIT:
+        lines.append(f'model = "{model}"')
+    if effort != AGENT_INHERIT:
+        lines.append(f'model_reasoning_effort = "{effort}"')
+    lines.append(f'sandbox_mode = "{sandbox}"')
+    return (
+        "\n".join(lines)
+        + "\n"
+        + 'developer_instructions = """\n'
+        "Use only the role, overlay, repository root, file scope, and acceptance "
+        "contract supplied by the parent. Do not infer hidden Hollin state and do "
+        "not write .hollin/project-context.md. Return the requested structured "
+        "handoff and evidence to the parent.\n"
+        '"""\n'
+    )
+
+
+def plan_agent_files(root: Path, scope: str = "project") -> Dict[str, Any]:
+    directory = agent_directory(root, scope)
+    settings = resolve_agent_tiers(root, scope)
+    create, current, differs = [], [], []
+    for name in AGENT_SPECS:
         path = directory / f"{name}.toml"
-        if path.exists():
+        if not path.exists():
+            create.append(name)
+        elif path.read_text(encoding="utf-8") == agent_file_text(name, settings):
+            current.append(name)
+        else:
+            differs.append(name)
+    return {
+        "scope": scope,
+        "directory": display_path(directory, root),
+        "settings": settings,
+        "create": create,
+        "up_to_date": current,
+        "differs_from_settings": differs,
+    }
+
+
+def generate_agent_files(root: Path, scope: str = "project", refresh: bool = False) -> Dict[str, Any]:
+    """Write the agent files. An existing file is kept unless refresh is set.
+
+    A refreshed file's previous contents are saved beside it first.
+    """
+    directory = agent_directory(root, scope)
+    allowed = root
+    if scope == "user":
+        allowed = codex_home()
+        allowed.mkdir(parents=True, exist_ok=True)
+    settings = resolve_agent_tiers(root, scope)
+    written, refreshed, kept = [], [], []
+    for name in AGENT_SPECS:
+        path = directory / f"{name}.toml"
+        text = agent_file_text(name, settings)
+        if not path.exists():
+            atomic_write(path, text, allowed)
+            written.append(name)
             continue
-        content = (
-            f'name = "{name}"\n'
-            f'description = "{description}"\n'
-            f'sandbox_mode = "{sandbox}"\n'
-            'developer_instructions = """\n'
-            "Use only the role, overlay, repository root, file scope, and acceptance "
-            "contract supplied by the parent. Do not infer hidden Hollin state and do "
-            "not write .hollin/project-context.md. Return the requested structured "
-            "handoff and evidence to the parent.\n"
-            '"""\n'
-        )
-        atomic_write(path, content, root)
+        previous = path.read_text(encoding="utf-8")
+        if previous == text:
+            continue
+        if refresh:
+            atomic_write(directory / ".hollin-previous" / path.name, previous, allowed)
+            atomic_write(path, text, allowed)
+            refreshed.append(name)
+        else:
+            kept.append(name)
+    return {
+        "scope": scope,
+        "directory": display_path(directory, root),
+        "settings": settings,
+        "written": written,
+        "refreshed": refreshed,
+        "kept_existing": kept,
+    }
 
 
 def toml_merge_agents(current: str) -> str:
@@ -1099,16 +1250,27 @@ def command_setup(argv: Sequence[str]) -> int:
 def command_agent_generate(argv: Sequence[str]) -> int:
     parser = argparse.ArgumentParser(prog="hollin-agent-generate")
     parser.add_argument(
-        "action", nargs="?", choices=["generate", "remove"], default="generate"
+        "action", nargs="?", choices=["generate", "remove", "plan"], default="generate"
     )
     parser.add_argument("--root", required=True)
     parser.add_argument("--confirmed", action="store_true")
+    parser.add_argument("--scope", choices=["project", "user"], default="project")
+    parser.add_argument("--allow-outside-workspace", action="store_true")
+    parser.add_argument("--refresh", action="store_true")
     args = parser.parse_args(argv)
     root = resolve_root(args.root)
+    if args.action == "plan":
+        emit(plan_agent_files(root, args.scope))
+        return OK
     if not args.confirmed:
         raise HollinError("Agent changes require --confirmed.", PERMISSION)
+    if args.scope == "user" and not args.allow_outside_workspace:
+        raise HollinError(
+            "User-scope agents are written outside the project and require --allow-outside-workspace.",
+            PERMISSION,
+        )
+    directory = agent_directory(root, args.scope)
     if args.action == "remove":
-        directory = root / ".codex" / "agents"
         recovery = directory / ".hollin-removed"
         moved = []
         for name in sorted(AGENT_SPECS):
@@ -1123,16 +1285,17 @@ def command_agent_generate(argv: Sequence[str]) -> int:
                     CONFLICT,
                 )
             os.replace(str(source), str(target))
-            moved.append(str(source.relative_to(root)))
+            moved.append(display_path(source, root))
         emit(
             {
                 "removed_from_discovery": moved,
-                "recovery_directory": str(recovery.relative_to(root)),
+                "recovery_directory": display_path(recovery, root),
             }
         )
         return OK
-    generate_agent_files(root)
-    emit({"generated": sorted(AGENT_SPECS)})
+    result = generate_agent_files(root, args.scope, args.refresh)
+    result["generated"] = sorted(AGENT_SPECS)
+    emit(result)
     return OK
 
 

@@ -60,7 +60,7 @@ Before public directory submission:
 
 - [x] Author, license, category, icons, and descriptions are complete
 - [ ] Any listing screenshots are captured from this exact version and carry a
-  `0.34.0-beta.1` taken-at annotation
+  `0.34.0-beta.2` taken-at annotation
 - [x] Jira, Figma, GitHub, and OpenAI data paths and official terms are linked
 
 Do not remove “preview” until Core Parity is green on every claimed surface.

@@ -9,6 +9,7 @@
 ### Added
 
 - **Codex edition preview, `0.34.0-beta.1`.** A separately packaged edition for the Codex CLI and the ChatGPT desktop app: eight skills (`build`, `setup`, `spec`, `review`, `export`, `learn`, `config`, `update`), setup and state helpers, optional hooks, and nine optional project agents. Install steps are in `docs/codex-installation.md`. It was developed under the previous project name and is published here as Hollin for the first time.
+- **Model tiers for the Codex agents, `0.34.0-beta.2`.** The four agents that plan and review (architecture, task planning, code review, security) are a deep tier and default to high reasoning effort. The other five are a standard tier and inherit the session's choice. Each tier's model and effort are settings (`agent_deep_model`, `agent_deep_effort`, `agent_standard_model`, `agent_standard_effort`), at project or global scope. Agent files can be written for one project or for every project (`--scope user`). Existing files are kept until `--refresh`, which saves the previous copies.
 - **`scripts/codex/build_plugin.py`.** Assembles `plugins/hollin/` from the two layers in `codex-source/`. `--check` fails when the committed package is not a byte-for-byte build of its source.
 - **`scripts/codex/lint_plugin.py`** and **`scripts/codex/tests/`.** Eight structural checks and 19 tests, including an install with the real Codex CLI into a throwaway home.
 - **Codex CI workflow** that runs the build check, the linter, and the tests on Linux and macOS, plus the install test.

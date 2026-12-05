@@ -6,7 +6,7 @@
 
 Hollin is a plugin for Claude Code with a Codex preview. Transform natural language descriptions into implemented, tested features through structured workflows.
 
-> **Claude v0.34.1 · Codex v0.34.0-beta.1 preview** · Active development — expect breaking changes between minor versions.
+> **Claude v0.34.1 · Codex v0.34.0-beta.2 preview** · Active development — expect breaking changes between minor versions.
 
 ---
 
