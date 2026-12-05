@@ -1,12 +1,12 @@
 # Skill Versioning Guide
 
-> Strategy for versioning Sigil skills, ensuring compatibility, and managing deprecation.
+> Strategy for versioning Hollin skills, ensuring compatibility, and managing deprecation.
 
 ---
 
 ## Overview
 
-Sigil uses semantic versioning for all skills to ensure:
+Hollin uses semantic versioning for all skills to ensure:
 
 - **Compatibility** between skills in a chain
 - **Clear communication** about breaking changes

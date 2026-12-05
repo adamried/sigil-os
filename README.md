@@ -1,22 +1,22 @@
-# Sigil OS
+# Hollin
 
-**Inscribe it. Ship it.**
+**Describe it. Ship it.**
 
 **Specification-driven development for Claude Code — built for product managers, works for engineers too.**
 
-Sigil is a plugin for Claude Code, Anthropic's AI coding tool. Transform natural language descriptions into implemented, tested features through structured workflows.
+Hollin is a plugin for Claude Code, Anthropic's AI coding tool. Transform natural language descriptions into implemented, tested features through structured workflows.
 
-> **v0.33.1** · Active development — expect breaking changes between minor versions.
+> **v0.34.0** · Active development — expect breaking changes between minor versions.
 
 ---
 
-## What Is Sigil?
+## What Is Hollin?
 
-Sigil is like having a technical team that speaks your language. You describe what you want to build in plain English, and Sigil's agents write specs, plan implementation, and generate code — with checkpoints along the way where you review and approve before anything ships. Simple requests get fast-tracked; complex ones get full specification-and-review workflows automatically.
+Hollin is like having a technical team that speaks your language. You describe what you want to build in plain English, and Hollin's agents write specs, plan implementation, and generate code — with checkpoints along the way where you review and approve before anything ships. Simple requests get fast-tracked; complex ones get full specification-and-review workflows automatically.
 
 ```mermaid
 flowchart LR
-    A["You describe<br>a feature"] --> B["Sigil writes<br>the spec"] --> C["You review<br>& approve"] --> D["Sigil builds<br>& tests"] --> E["Working<br>code"]
+    A["You describe<br>a feature"] --> B["Hollin writes<br>the spec"] --> C["You review<br>& approve"] --> D["Hollin builds<br>& tests"] --> E["Working<br>code"]
 
     style A fill:#e0f2fe,stroke:#0ea5e9,color:#1e293b
     style B fill:#a5b4fc,stroke:#6366f1,color:#1e293b
@@ -25,9 +25,15 @@ flowchart LR
     style E fill:#d1fae5,stroke:#10b981,color:#1e293b
 ```
 
+### Where It Fits
+
+Hollin works on its own. It needs no other plugin. `/hollin:setup` prepares a project, and `/hollin:build "description"` takes a plain description through spec, plan, tasks, code, and review. `/hollin:spec` and `/hollin:tasks` run those stages one at a time.
+
+It can also start from a ticket. Hand Hollin a ticket key (`/hollin:build PROJ-123`). When the ticket follows the structured format, Hollin builds against its acceptance criteria, requirement IDs, and design links instead of writing a new spec. See [Structured Tickets](docs/mcp-integration.md#structured-tickets).
+
 ### Two Ways to Work
 
-Sigil adapts to how you think. During setup, you pick a track that shapes the entire experience.
+Hollin adapts to how you think. During setup, you pick a track that shapes the entire experience.
 
 | | Non-Technical (default) | Technical |
 |---|---|---|
@@ -37,22 +43,36 @@ Sigil adapts to how you think. During setup, you pick a track that shapes the en
 | **Progress** | "3 of 8 steps done" | "T003/T008 implementing (api-developer)" |
 | **Specialists** | Work silently in the background | Named in output so you can see who's doing what |
 
-Switch anytime with `/sigil:config set user_track technical` (or `non-technical`). Your track is a personal setting — it won't affect your teammates.
+Switch anytime with `/hollin:config set user_track technical` (or `non-technical`). Your track is a personal setting — it won't affect your teammates.
+
+---
+
+## Coming From Sigil OS?
+
+Hollin is the new name for Sigil OS, as of v0.34.0. The workflow is the same. The names changed:
+
+| Before | Now |
+|---|---|
+| `/sigil:draw` | `/hollin:build` |
+| Other `/sigil:` commands | Same command under `/hollin:` |
+| `.sigil/` and `SIGIL.md` in your project | `.hollin/` and `HOLLIN.md` |
+
+Install the plugin under its new name, then run `/hollin:migrate` once in each existing project. See the [migration guide](docs/migration-from-sigil.md).
 
 ---
 
 ## Installation
 
-Sigil requires Claude Code with a Pro, Max, or API plan. See [Anthropic's setup guide](https://docs.anthropic.com/en/docs/claude-code) to install Claude Code if you haven't already.
+Hollin requires Claude Code with a Pro, Max, or API plan. See [Anthropic's setup guide](https://docs.anthropic.com/en/docs/claude-code) to install Claude Code if you haven't already.
 
-Once Claude Code is installed, add Sigil:
+Once Claude Code is installed, add Hollin:
 
 ```bash
-claude plugin marketplace add araserel/sigil-os
+claude plugin marketplace add adamried/hollin
 ```
 
 ```bash
-claude plugin install sigil@sigil-os
+claude plugin install hollin@hollin
 ```
 
 Verify it worked:
@@ -61,15 +81,15 @@ Verify it worked:
 claude plugin list
 ```
 
-You should see `sigil` in the list.
+You should see `hollin` in the list.
 
 Something not working? See the [Troubleshooting Guide](docs/troubleshooting.md).
 
 **Quick checklist:**
 
 - [ ] `claude --version` shows a version number
-- [ ] `claude plugin list` shows `sigil`
-- [ ] `/sigil:draw status` shows the Sigil dashboard
+- [ ] `claude plugin list` shows `hollin`
+- [ ] `/hollin:build status` shows the Hollin dashboard
 
 ---
 
@@ -80,19 +100,19 @@ After installing the plugin, set up your first project in four commands:
 ```
 cd your-project
 claude
-/sigil:setup
-/sigil:draw "Add a contact form with email validation"
+/hollin:setup
+/hollin:build "Add a contact form with email validation"
 ```
 
-`/sigil:setup` creates your project's constitution (rules that guide Sigil), optionally generates a project profile, and configures enforcement. You only run it once per project.
+`/hollin:setup` creates your project's constitution (rules that guide Hollin), optionally generates a project profile, and configures enforcement. You only run it once per project.
 
-`/sigil:draw "..."` starts building. Sigil assesses complexity, selects the right workflow track, and assigns specialized agents to handle specification, planning, implementation, and review.
+`/hollin:build "..."` starts building. Hollin assesses complexity, selects the right workflow track, and assigns specialized agents to handle specification, planning, implementation, and review.
 
 See the [Quick Start Guide](docs/quick-start.md) for a detailed walkthrough.
 
 ### How the Build Loop Works
 
-Once Sigil starts building, each task goes through a validate-and-fix cycle before moving on. After all tasks pass, you review the final result.
+Once Hollin starts building, each task goes through a validate-and-fix cycle before moving on. After all tasks pass, you review the final result.
 
 ```mermaid
 sequenceDiagram
@@ -122,28 +142,29 @@ sequenceDiagram
 
 | Command | Purpose |
 |---------|---------|
-| `/sigil:draw` | Show status and menu |
-| `/sigil:draw "description"` | Start building a feature |
-| `/sigil:draw continue` | Resume where you left off |
-| `/sigil:draw help` | Show all commands |
+| `/hollin:build` | Show status and menu |
+| `/hollin:build "description"` | Start building a feature |
+| `/hollin:build continue` | Resume where you left off |
+| `/hollin:build help` | Show all commands |
 
 ### Setup & Configuration
 
 | Command | Purpose |
 |---------|---------|
-| `/sigil:setup` | Initialize Sigil in a new project |
-| `/sigil:config` | View or change configuration (track, mode) |
-| `/sigil:constitution` | View or edit project rules |
-| `/sigil:profile` | Generate or view project profile |
-| `/sigil:connect` | Link project to shared context repo |
+| `/hollin:setup` | Initialize Hollin in a new project |
+| `/hollin:config` | View or change configuration (track, mode) |
+| `/hollin:constitution` | View or edit project rules |
+| `/hollin:profile` | Generate or view project profile |
+| `/hollin:connect` | Link project to shared context repo |
+| `/hollin:migrate` | Move a project set up as Sigil OS to Hollin |
 
 ### Utilities
 
 | Command | Purpose |
 |---------|---------|
-| `/sigil:handoff` | Generate engineer review package |
-| `/sigil:learn` | View, search, or review learnings |
-| `/sigil:update` | Check for plugin updates |
+| `/hollin:handoff` | Generate engineer review package |
+| `/hollin:learn` | View, search, or review learnings |
+| `/hollin:update` | Check for plugin updates |
 
 See the [Command Reference](docs/command-reference.md) for detailed usage.
 

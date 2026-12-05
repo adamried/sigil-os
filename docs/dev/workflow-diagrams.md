@@ -1,4 +1,4 @@
-# Sigil OS Command & Workflow Diagrams
+# Hollin Command & Workflow Diagrams
 
 *Comprehensive reference for all commands, flows, agents, and expected outputs*
 
@@ -25,7 +25,7 @@
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                           /sigil:draw [args]                                     │
+│                            /hollin:build [args]                                  │
 └─────────────────────────────────────────────────────────────────────────────┘
                                     │
                     ┌───────────────┼───────────────┐
@@ -45,26 +45,26 @@
 ### Command Reference Table
 
 Individual workflow phases are accessed via standalone slash commands, not as
-`/sigil:draw` subcommands. The `/sigil:draw` command itself handles entry, status,
+`/hollin:build` subcommands. The `/hollin:build` command itself handles entry, status,
 resume, and help.
 
 | Command | Function | Primary Agent/Skill |
 |---------|----------|---------------------|
-| `/sigil:draw` | Show status, offer menu | Orchestrator |
-| `/sigil:draw "feature"` | Start feature workflow | Orchestrator → Track routing |
-| `/sigil:draw continue` | Resume current workflow | Orchestrator → Phase resume |
-| `/sigil:draw status` | Display progress | Orchestrator → Status Reporter |
-| `/sigil:draw help` | Show available commands | Orchestrator |
-| `/sigil:setup` | Initialize Sigil OS in a project | Setup Wizard |
-| `/sigil:handoff` | Generate engineer review package | handoff-packager |
-| `/sigil:constitution` | Create/view constitution | constitution-writer |
-| `/sigil:learn` | View/search project learnings | Learning Reader |
-| `/sigil:connect` | Connect project to shared context repo | Connect Wizard |
-| `/sigil:profile` | Generate or view project profile | Profile Generator |
-| `/sigil:update` | Check for & install updates | Global update script |
+| `/hollin:build` | Show status, offer menu | Orchestrator |
+| `/hollin:build "feature"` | Start feature workflow | Orchestrator → Track routing |
+| `/hollin:build continue` | Resume current workflow | Orchestrator → Phase resume |
+| `/hollin:build status` | Display progress | Orchestrator → Status Reporter |
+| `/hollin:build help` | Show available commands | Orchestrator |
+| `/hollin:setup` | Initialize Hollin in a project | Setup Wizard |
+| `/hollin:handoff` | Generate engineer review package | handoff-packager |
+| `/hollin:constitution` | Create/view constitution | constitution-writer |
+| `/hollin:learn` | View/search project learnings | Learning Reader |
+| `/hollin:connect` | Connect project to shared context repo | Connect Wizard |
+| `/hollin:profile` | Generate or view project profile | Profile Generator |
+| `/hollin:update` | Check for & install updates | Global update script |
 
 **Note:** Workflow phases (specify, clarify, plan, tasks, validate, review) and
-context loading are handled automatically by the `/sigil:draw` orchestrator and do
+context loading are handled automatically by the `/hollin:build` orchestrator and do
 not have standalone commands.
 
 ---
@@ -78,7 +78,7 @@ signals). Only if the codebase is mature does the request proceed to
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                    /sigil:draw "Add user authentication"                         │
+│                     /hollin:build "Add user authentication"                      │
 └─────────────────────────────────────────────────────────────────────────────┘
                                     │
                                     ▼
@@ -389,7 +389,7 @@ Chain: quick-flow
    └────────────────────┘      with simplified constraints)
             │
             ▼
-    📄 quick-spec → /.sigil/specs/stories/
+    📄 quick-spec → /.hollin/specs/stories/
             │
             │  ╔═══════════════════════════════╗
             │  ║  SKIPPED:                     ║
@@ -713,7 +713,7 @@ STAGE 4: PROJECT FOUNDATION
    └────────────────────────┘
             │
             ▼
-   📄 /.sigil/project-foundation.md
+   📄 /.hollin/project-foundation.md
    ├── Tech Stack (locked in)
    ├── Architecture Patterns
    ├── Quality Standards
@@ -734,7 +734,7 @@ STAGE 5: CONSTITUTION (Pre-Populated)
    └────────────────────────┘
             │
             ▼
-   📄 /.sigil/constitution.md
+   📄 /.hollin/constitution.md
             │
             ▼
    ✅ READY FOR FEATURE DEVELOPMENT
@@ -764,7 +764,7 @@ STAGE 5: CONSTITUTION (Pre-Populated)
 ## 7. Constitution Creation Flow
 
 ```
-/sigil:constitution
+/hollin:constitution
 ══════════════════════════════════════════════════════════════════════════════
 
                     ┌────────────────────┐
@@ -865,7 +865,7 @@ STAGE 5: CONSTITUTION (Pre-Populated)
            │
            ▼
     ┌──────────────────────────────────────────────────────────────────────┐
-    │ 📄 /.sigil/constitution.md                                           │
+    │ 📄 /.hollin/constitution.md                                          │
     ├──────────────────────────────────────────────────────────────────────┤
     │ # Project Constitution                                               │
     │                                                                      │
@@ -886,7 +886,7 @@ STAGE 5: CONSTITUTION (Pre-Populated)
     ┌──────────────────┐
     │ .gitignore update│
     └──────────────────┘
-    • Auto-add: .sigil/project-context.md, .sigil/specs/**/clarifications.md
+    • Auto-add: .hollin/project-context.md, .hollin/specs/**/clarifications.md
     • Prompt user: "Share constitution via git?" [Y/N]
 ```
 
@@ -913,7 +913,7 @@ LEARNING LOOP
 
 Learning files are organized per-feature in a directory structure:
 
-  .sigil/learnings/
+  .hollin/learnings/
   ├── active/
   │   ├── patterns.md          ← Validated reusable rules
   │   ├── gotchas.md           ← Project-specific traps
@@ -936,17 +936,17 @@ BEFORE TASK EXECUTION
            ▼
     ┌──────────────────────────────────────────────────────────────────────┐
     │ Step 0: Load shared learnings (if connected)                         │
-    │ • Read from ~/.sigil/cache/shared/ (last successful pull)            │
+    │ • Read from ~/.hollin/cache/shared/ (last successful pull)           │
     │ • Shared learnings load first; local layer on top                    │
     │                                                                      │
     │ Always loads (if they exist):                                        │
-    │ • .sigil/learnings/active/patterns.md                                │
-    │ • .sigil/learnings/active/gotchas.md                                 │
+    │ • .hollin/learnings/active/patterns.md                               │
+    │ • .hollin/learnings/active/gotchas.md                                │
     │                                                                      │
     │ Conditionally loads:                                                 │
-    │ • .sigil/learnings/active/features/[feature-id].md                   │
+    │ • .hollin/learnings/active/features/[feature-id].md                  │
     │   (only for current feature)                                         │
-    │ • .sigil/learnings/active/decisions.md                               │
+    │ • .hollin/learnings/active/decisions.md                              │
     │   (only when task involves one of these):                            │
     │     - Architecture or design choices                                 │
     │     - Technology selection                                           │
@@ -994,7 +994,7 @@ AFTER TASK COMPLETION
     │ | Discovered a reusable rule?         | Pattern candidate |          │
     │ | What was actually done?             | Task note         |          │
     │                                                                      │
-    │ Writes to: .sigil/learnings/active/features/[feature-id].md          │
+    │ Writes to: .hollin/learnings/active/features/[feature-id].md         │
     │                                                                      │
     │ Skips capture for:                                                   │
     │ • Trivial tasks (docs-only, config tweaks, formatting)               │
@@ -1019,10 +1019,10 @@ AFTER TASK COMPLETION
 |-------|---------|------------|
 | `learning-reader` | Load shared + local learnings before tasks | Orchestrator, Developer |
 | `learning-capture` | Record learnings after task completion + shared push (silent, non-blocking) | Developer |
-| `learning-review` | Prune, promote, archive learnings | Manual via `/sigil:learn` |
+| `learning-review` | Prune, promote, archive learnings | Manual via `/hollin:learn` |
 | `shared-context-sync` | Push/pull learnings and profiles to/from shared GitHub repo via MCP | learning-capture, profile-generator, session start |
-| `connect-wizard` | Interactive setup for shared context connection | `/sigil:connect` |
-| `profile-generator` | Auto-detect tech stack and generate project profile | `/sigil:profile` |
+| `connect-wizard` | Interactive setup for shared context connection | `/hollin:connect` |
+| `profile-generator` | Auto-detect tech stack and generate project profile | `/hollin:profile` |
 
 ---
 
@@ -1164,7 +1164,7 @@ ESCALATION SCENARIO (After 5 failed iterations)
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                        SIGIL OS AGENT REFERENCE                             │
+│                         HOLLIN AGENT REFERENCE                              │
 │                        9 Core Agents                                        │
 ├─────────────────────────────────────────────────────────────────────────────┤
 │                                                                             │
@@ -1296,7 +1296,7 @@ Each agent operates at a specific human oversight level:
 | `knowledge-search` | research | Search project knowledge base |
 | `foundation-writer` | workflow | Compile Discovery outputs |
 | `status-reporter` | workflow | Generate workflow status reports |
-| `preflight-check` | workflow | Verify Sigil OS installation |
+| `preflight-check` | workflow | Verify Hollin installation |
 | `handoff-packager` | workflow | Generate technical review packages |
 | `visual-analyzer` | workflow | Analyze mockups/wireframes |
 | `story-preparer` | workflow | Convert tasks to user story format |
@@ -1320,11 +1320,11 @@ and human checkpoints for a track.
 
 ### Chain Execution Notes
 
-- The `/sigil:draw` command reads chain definitions and executes them step by step.
-- `/sigil:draw continue` resumes a chain at the current phase by reading
+- The `/hollin:build` command reads chain definitions and executes them step by step.
+- `/hollin:build continue` resumes a chain at the current phase by reading
   `project-context.md` for workflow state.
 - The per-task implementation loop (Developer → qa-validator → qa-fixer) is
-  orchestrated by the `/sigil:draw` command's Step 4b, not by a separate chain file.
+  orchestrated by the `/hollin:build` command's Step 4b, not by a separate chain file.
 - Enterprise track uses the same `full-pipeline` chain as Standard, with
   additional steps activated by the track designation (researcher skill,
   mandatory ADRs, required security review).
@@ -1339,58 +1339,58 @@ OUTPUT FILES BY WORKFLOW STAGE
 
 SPECIFY PHASE
 ─────────────
-📄 .sigil/specs/[NNN-feature]/spec.md          ─── Full specification
+📄 .hollin/specs/[NNN-feature]/spec.md          ─── Full specification
 
 CLARIFY PHASE
 ─────────────
-📄 .sigil/specs/[NNN-feature]/clarifications.md ─── Q&A log (ephemeral, gitignored)
+📄 .hollin/specs/[NNN-feature]/clarifications.md ─── Q&A log (ephemeral, gitignored)
 
 PLAN PHASE
 ──────────
-📄 .sigil/specs/[NNN-feature]/plan.md          ─── Technical approach
-📄 .sigil/specs/[NNN-feature]/adr-NNN-*.md     ─── Architecture Decision Records
+📄 .hollin/specs/[NNN-feature]/plan.md          ─── Technical approach
+📄 .hollin/specs/[NNN-feature]/adr-NNN-*.md     ─── Architecture Decision Records
 
 TASKS PHASE
 ───────────
-📄 .sigil/specs/[NNN-feature]/tasks.md         ─── Decomposed implementation tasks
+📄 .hollin/specs/[NNN-feature]/tasks.md         ─── Decomposed implementation tasks
 
 IMPLEMENT PHASE
 ───────────────
-📄 .sigil/learnings/active/features/[feature-id].md ─── Per-feature learnings
-📄 .sigil/learnings/active/patterns.md  ─── Validated reusable rules
-📄 .sigil/learnings/active/gotchas.md   ─── Project-specific traps
-📄 .sigil/project-context.md            ─── Current state (auto-updated)
+📄 .hollin/learnings/active/features/[feature-id].md ─── Per-feature learnings
+📄 .hollin/learnings/active/patterns.md  ─── Validated reusable rules
+📄 .hollin/learnings/active/gotchas.md   ─── Project-specific traps
+📄 .hollin/project-context.md            ─── Current state (auto-updated)
 📄 [source files]                       ─── Actual implementation
 
 VALIDATE PHASE
 ──────────────
-📄 .sigil/specs/[NNN-feature]/qa/task-{id}-validation.md ─── Per-task validation
-📄 .sigil/specs/[NNN-feature]/qa/task-{id}-fix-{N}.md    ─── Fix attempt reports
+📄 .hollin/specs/[NNN-feature]/qa/task-{id}-validation.md ─── Per-task validation
+📄 .hollin/specs/[NNN-feature]/qa/task-{id}-fix-{N}.md    ─── Fix attempt reports
 
 REVIEW PHASE
 ────────────
-📄 .sigil/specs/[NNN-feature]/reviews/         ─── Review reports
+📄 .hollin/specs/[NNN-feature]/reviews/         ─── Review reports
 
 PERSISTENT FILES
 ────────────────
-📄 .sigil/constitution.md               ─── Project guardrails (7 articles)
-📄 .sigil/project-foundation.md         ─── Discovery outcomes (if applicable)
-📄 .sigil/project-context.md            ─── Workflow state (auto-updated)
-📄 .sigil/project-profile.yaml          ─── Tech stack, APIs, dependencies (S2-102)
-📄 .sigil/learnings/                    ─── Growing knowledge base
-📄 CLAUDE.md                            ─── Sigil pointer
-📄 SIGIL.md                             ─── Enforcement rules
+📄 .hollin/constitution.md               ─── Project guardrails (7 articles)
+📄 .hollin/project-foundation.md         ─── Discovery outcomes (if applicable)
+📄 .hollin/project-context.md            ─── Workflow state (auto-updated)
+📄 .hollin/project-profile.yaml          ─── Tech stack, APIs, dependencies (S2-102)
+📄 .hollin/learnings/                    ─── Growing knowledge base
+📄 CLAUDE.md                            ─── Hollin pointer
+📄 HOLLIN.md                             ─── Enforcement rules
 ```
 
 ### Directory Structure
 
 ```
 project-root/
-├── CLAUDE.md                            ─── Sigil pointer (minimal)
-├── SIGIL.md                             ─── Enforcement rules (auto-generated)
+├── CLAUDE.md                            ─── Hollin pointer (minimal)
+├── HOLLIN.md                             ─── Enforcement rules (auto-generated)
 ├── .gitignore                           ─── Updated during constitution setup
 │
-├── .sigil/
+├── .hollin/
 │   ├── constitution.md                  ─── Project guardrails (7 articles)
 │   ├── project-context.md               ─── Current workflow state (ephemeral)
 │   ├── project-foundation.md            ─── Discovery outcomes (if applicable)
@@ -1405,7 +1405,7 @@ project-root/
 │       │       └── [feature-id].md      ─── Per-feature learnings
 │       └── archive/                     ─── Pruned/outdated learnings
 │
-├── .sigil/specs/
+├── .hollin/specs/
 │   └── [NNN-feature-name]/
 │       ├── spec.md                      ─── Full specification
 │       ├── clarifications.md            ─── Q&A log (gitignored)
@@ -1453,16 +1453,16 @@ Specify → Clarify → Plan → Tasks → Implement → Validate → Review
 
 | Command | Purpose |
 |---------|---------|
-| `/sigil:draw` | Status + menu |
-| `/sigil:draw "desc"` | Start feature |
-| `/sigil:draw continue` | Resume work |
-| `/sigil:setup` | Project setup |
-| `/sigil:handoff` | Engineer review package |
-| `/sigil:constitution` | Project principles |
-| `/sigil:learn` | View learnings |
-| `/sigil:connect` | Shared context setup |
-| `/sigil:profile` | Project profile |
-| `/sigil:update` | Check for updates |
+| `/hollin:build` | Status + menu |
+| `/hollin:build "desc"` | Start feature |
+| `/hollin:build continue` | Resume work |
+| `/hollin:setup` | Project setup |
+| `/hollin:handoff` | Engineer review package |
+| `/hollin:constitution` | Project principles |
+| `/hollin:learn` | View learnings |
+| `/hollin:connect` | Shared context setup |
+| `/hollin:profile` | Project profile |
+| `/hollin:update` | Check for updates |
 
 ### Key Skill Invocations
 
@@ -1476,12 +1476,12 @@ Specify → Clarify → Plan → Tasks → Implement → Validate → Review
 | Task creation | task-decomposer |
 | Before any implementation task | learning-reader |
 | After any implementation task | learning-capture (→ shared-context-sync push if connected) |
-| `/sigil:connect` invoked | connect-wizard |
-| `/sigil:profile` invoked | profile-generator (→ shared-context-sync profile push if connected) |
+| `/hollin:connect` invoked | connect-wizard |
+| `/hollin:profile` invoked | profile-generator (→ shared-context-sync profile push if connected) |
 | Session start with shared context | shared-context-sync pull (learnings + profiles) + @inherit expansion |
 | Quality check | qa-validator (→ qa-fixer if issues) |
 | After all tasks complete | code-reviewer |
 
 ---
 
-*Sigil OS Version: 0.23.0*
+*Hollin Version: 0.23.0*

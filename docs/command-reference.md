@@ -1,6 +1,6 @@
 # Command Reference
 
-> Quick reference for all Sigil commands.
+> Quick reference for all Hollin commands.
 
 ---
 
@@ -8,78 +8,79 @@
 
 | Command | Purpose | When to Use |
 |---------|---------|-------------|
-| `/sigil:draw` | **Unified entry point** — status, start, resume | Starting any workflow |
-| `/sigil:setup` | Initialize Sigil OS in a new project | First-time project setup |
-| `/sigil:dashboard` | Project status overview + suggested next action (read-only) | Quick check-in, no prompts |
-| `/sigil:status` | Detailed mid-workflow status view (read-only) | Long-running implementations |
-| `/sigil:continue` | Resume the current workflow | Terser alternative to `/sigil:draw continue` |
-| `/sigil:spec` | Write or manage a specification on its own | Spec-only work, no auto-pipeline |
-| `/sigil:tasks` | Decompose an existing plan into tasks | When `plan.md` exists and you want tasks |
-| `/sigil:review` | Run code or security review on demand | Reviewing changes outside the pipeline |
-| `/sigil:export` | Produce a stakeholder-friendly summary | Sharing progress with non-engineering audiences |
-| `/sigil:handoff` | Generate engineer review package | Ready for technical review |
-| `/sigil:constitution` | View or edit project rules | First-time setup or updates |
-| `/sigil:learn` | View, search, or review learnings | Reviewing institutional memory |
-| `/sigil:connect` | Connect project to shared context repo | Multi-project sharing setup |
-| `/sigil:profile` | Generate or view project profile | Describing your tech stack and APIs |
-| `/sigil:config` | View or change configuration (user track, execution mode, audit mode) | Adjusting Sigil's behavior |
-| `/sigil:audit` | View or manage the workflow audit log | Reviewing what happened in a workflow |
-| `/sigil:update` | Check for and install Sigil updates | Keeping Sigil current |
+| `/hollin:build` | **Unified entry point** — status, start, resume | Starting any workflow |
+| `/hollin:setup` | Initialize Hollin in a new project | First-time project setup |
+| `/hollin:dashboard` | Project status overview + suggested next action (read-only) | Quick check-in, no prompts |
+| `/hollin:status` | Detailed mid-workflow status view (read-only) | Long-running implementations |
+| `/hollin:continue` | Resume the current workflow | Terser alternative to `/hollin:build continue` |
+| `/hollin:spec` | Write or manage a specification on its own | Spec-only work, no auto-pipeline |
+| `/hollin:tasks` | Decompose an existing plan into tasks | When `plan.md` exists and you want tasks |
+| `/hollin:review` | Run code or security review on demand | Reviewing changes outside the pipeline |
+| `/hollin:export` | Produce a stakeholder-friendly summary | Sharing progress with non-engineering audiences |
+| `/hollin:handoff` | Generate engineer review package | Ready for technical review |
+| `/hollin:constitution` | View or edit project rules | First-time setup or updates |
+| `/hollin:learn` | View, search, or review learnings | Reviewing institutional memory |
+| `/hollin:connect` | Connect project to shared context repo | Multi-project sharing setup |
+| `/hollin:profile` | Generate or view project profile | Describing your tech stack and APIs |
+| `/hollin:config` | View or change configuration (user track, execution mode, audit mode) | Adjusting Hollin's behavior |
+| `/hollin:audit` | View or manage the workflow audit log | Reviewing what happened in a workflow |
+| `/hollin:update` | Check for and install Hollin updates | Keeping Hollin current |
+| `/hollin:migrate` | Move a project set up as Sigil OS to Hollin | Once per existing project after upgrading to v0.34.0 |
 
 ---
 
 ## Command Flow
 
-`/sigil:draw` is the recommended entry point. It detects your project state and routes to the right phase automatically. All workflow phases (specification, clarification, planning, tasks, validation, review) are handled automatically by the orchestrator.
+`/hollin:build` is the recommended entry point. It detects your project state and routes to the right phase automatically. All workflow phases (specification, clarification, planning, tasks, validation, review) are handled automatically by the orchestrator.
 
 ```
-/sigil:setup (one-time project setup)
+/hollin:setup (one-time project setup)
         ↓
-/sigil:draw "description" (start a feature — all phases run automatically)
+/hollin:build "description" (start a feature — all phases run automatically)
         ↓
     Specify → Clarify → Plan → Tasks → Implement → Validate → Review
         ↓
     Next-action prompt: build another feature, hand off, or wrap up
 ```
 
-After code review passes, Sigil offers your next step inline — including engineer handoff. You can also run `/sigil:handoff` independently at any time.
+After code review passes, Hollin offers your next step inline — including engineer handoff. You can also run `/hollin:handoff` independently at any time.
 
-You can use `/sigil:draw` or `/sigil:draw status` at any point to see where you are.
+You can use `/hollin:build` or `/hollin:build status` at any point to see where you are.
 
 ---
 
-## /sigil:draw
+## /hollin:build
 
-The unified entry point for all Sigil workflows. This is the recommended way to interact with Sigil.
+The unified entry point for all Hollin workflows. This is the recommended way to interact with Hollin.
 
 ### Syntax
 
 ```
-/sigil:draw
-/sigil:draw "feature description"
-/sigil:draw PROJ-123
-/sigil:draw continue
-/sigil:draw status
-/sigil:draw help
+/hollin:build
+/hollin:build "feature description"
+/hollin:build PROJ-123
+/hollin:build continue
+/hollin:build status
+/hollin:build help
 ```
 
 ### Variants
 
 | Usage | What It Does |
 |-------|-------------|
-| `/sigil:draw` | Show status dashboard and suggest next action |
-| `/sigil:draw "description"` | Start building a new feature from your description |
-| `/sigil:draw PROJ-123` | Start from an external ticket (Jira, etc.) — fetches ticket details and routes by work type |
-| `/sigil:draw continue` | Resume where you left off |
-| `/sigil:draw status` | Show detailed workflow status |
-| `/sigil:draw help` | Show all available commands |
+| `/hollin:build` | Show status dashboard and suggest next action |
+| `/hollin:build "description"` | Start building a new feature from your description |
+| `/hollin:build PROJ-123` | Start from an external ticket (Jira, etc.) — fetches ticket details and routes by work type |
+| `/hollin:build continue` | Resume where you left off |
+| `/hollin:build status` | Show detailed workflow status |
+| `/hollin:build help` | Show all available commands |
 
 ### What It Does
 
-1. Runs a **preflight check** to verify Sigil is installed correctly
+1. Runs a **preflight check** to verify Hollin is installed correctly
 2. Loads your project context from `project-context.md`
 3. If shared context is active and your constitution has inherited standards, **pulls the latest standards** and refreshes them in your constitution. Flags any conflicts based on enforcement levels (required standards block, recommended standards warn).
-4. **Checks for expired overrides** in `/.sigil/waivers.md` and warns about any that need attention.
+4. **Checks for expired overrides** in `/.hollin/waivers.md` and warns about any that need attention.
 5. Detects your current workflow state
 6. Routes to the appropriate action:
    - No active workflow → Suggests starting one
@@ -94,7 +95,7 @@ The unified entry point for all Sigil workflows. This is the recommended way to 
    - If the feature came from a ticket, **automatically updates the ticket** with a summary and status transition
    - Presents a **next-action prompt**:
      - **Build another feature** — start a new spec immediately
-     - **Hand off to an engineer** — generate a review package inline (same as `/sigil:handoff`)
+     - **Hand off to an engineer** — generate a review package inline (same as `/hollin:handoff`)
      - **Update ticket and close** — (if ticket-driven) update the originating ticket
      - **Done for now** — wrap up the session
 
@@ -104,28 +105,28 @@ You don't need to remember the exact syntax. These all work:
 
 | Instead of... | You can say... |
 |---------------|----------------|
-| `/sigil:draw "Add login"` | "I want to add user login" |
-| `/sigil:draw PROJ-123` | "Work on PROJ-123" or "Pick up PROJ-123" |
-| `/sigil:draw status` | "What's the progress?" |
-| `/sigil:draw continue` | "Keep going" or "Next step" |
-| `/sigil:draw help` | "What can you do?" |
+| `/hollin:build "Add login"` | "I want to add user login" |
+| `/hollin:build PROJ-123` | "Work on PROJ-123" or "Pick up PROJ-123" |
+| `/hollin:build status` | "What's the progress?" |
+| `/hollin:build continue` | "Keep going" or "Next step" |
+| `/hollin:build help` | "What can you do?" |
 
 ### When to Use
 
-- **Every time you start a session** — `/sigil:draw` orients you
-- **Starting a new feature** — `/sigil:draw "your description"`
-- **Returning after a break** — `/sigil:draw continue`
+- **Every time you start a session** — `/hollin:build` orients you
+- **Starting a new feature** — `/hollin:build "your description"`
+- **Returning after a break** — `/hollin:build continue`
 
 ---
 
-## /sigil:constitution
+## /hollin:constitution
 
 View or edit your project's rules and standards.
 
 ### Syntax
 
 ```
-/sigil:constitution
+/hollin:constitution
 ```
 
 ### What It Does
@@ -135,7 +136,7 @@ View or edit your project's rules and standards.
 
 ### First-Time Setup
 
-When you run `/sigil:constitution` for the first time, Sigil asks about:
+When you run `/hollin:constitution` for the first time, Hollin asks about:
 
 1. **Technology Stack** — What languages and frameworks to use
 2. **Code Standards** — Naming conventions and style rules
@@ -148,7 +149,7 @@ When you run `/sigil:constitution` for the first time, Sigil asks about:
 ### Example Session
 
 ```
-Sigil: Let's set up your project constitution.
+Hollin: Let's set up your project constitution.
 I'll ask a few questions about your preferences.
 
 What programming language will this project use?
@@ -198,14 +199,14 @@ The constitution ensures:
 
 ---
 
-## /sigil:handoff
+## /hollin:handoff
 
 Generate a package for engineer review.
 
 ### Syntax
 
 ```
-/sigil:handoff
+/hollin:handoff
 ```
 
 ### What It Does
@@ -263,31 +264,31 @@ Generate a package for engineer review.
 
 ### Plain-Language Summary
 
-Sigil provides a summary you can copy:
+Hollin provides a summary you can copy:
 
 > "This package has everything needed to review the contact form feature. It includes what we asked for, how it was built, and what the automated checks found. Please let me know if anything needs changing before we go live."
 
 ---
 
-## /sigil:learn
+## /hollin:learn
 
 View, search, or review project learnings.
 
 ### Syntax
 
 ```
-/sigil:learn
-/sigil:learn --review
-/sigil:learn --search "query"
+/hollin:learn
+/hollin:learn --review
+/hollin:learn --search "query"
 ```
 
 ### Variants
 
 | Usage | What It Does |
 |-------|-------------|
-| `/sigil:learn` | Show current learnings summary |
-| `/sigil:learn --review` | Start interactive review and cleanup session |
-| `/sigil:learn --search "query"` | Search learnings for specific topics |
+| `/hollin:learn` | Show current learnings summary |
+| `/hollin:learn --review` | Start interactive review and cleanup session |
+| `/hollin:learn --search "query"` | Search learnings for specific topics |
 
 ### What It Does
 
@@ -322,40 +323,40 @@ View, search, or review project learnings.
 
 ---
 
-## /sigil:connect
+## /hollin:connect
 
 Connect your project to a shared context repository for cross-project learnings.
 
 ### Syntax
 
 ```
-/sigil:connect
-/sigil:connect org/repo
+/hollin:connect
+/hollin:connect org/repo
 ```
 
 ### Variants
 
 | Usage | What It Does |
 |-------|-------------|
-| `/sigil:connect` | Start the guided setup wizard (3 steps) |
-| `/sigil:connect org/repo` | Connect directly to a specific shared repo |
+| `/hollin:connect` | Start the guided setup wizard (3 steps) |
+| `/hollin:connect org/repo` | Connect directly to a specific shared repo |
 
 ### What It Does
 
 1. Checks that GitHub MCP is available
 2. Validates access to the shared repository
 3. Scaffolds the repo structure if empty (learnings, profiles, shared-standards)
-4. Creates a local connection file at `~/.sigil/registry.json`
+4. Creates a local connection file at `~/.hollin/registry.json`
 5. Discovers shared standards (with enforcement levels) and applies them to your constitution — required standards are auto-applied, recommended standards ask for confirmation
 6. Discovers external tool integrations (e.g., Jira adapter) and imports org-level defaults
 
 ### After Connecting
 
-- Learnings sync automatically when you use `/sigil:learn`
+- Learnings sync automatically when you use `/hollin:learn`
 - Latest shared context loads automatically at session start
 - A "what's new" summary shows entries added since your last session
 - Shared standards refresh automatically at each session start
-- External tool adapters are available for ticket-driven workflows (e.g., `/sigil:draw PROJ-123`)
+- External tool adapters are available for ticket-driven workflows (e.g., `/hollin:build PROJ-123`)
 
 ### When to Use
 
@@ -365,7 +366,7 @@ Connect your project to a shared context repository for cross-project learnings.
 
 ### Disconnecting
 
-Remove the project's entry from `~/.sigil/registry.json` or delete the file. No separate disconnect command is needed.
+Remove the project's entry from `~/.hollin/registry.json` or delete the file. No separate disconnect command is needed.
 
 ### Related
 
@@ -374,23 +375,23 @@ Remove the project's entry from `~/.sigil/registry.json` or delete the file. No 
 
 ---
 
-## /sigil:profile
+## /hollin:profile
 
 Generate or view your project's profile — a description of your tech stack, exposed APIs, and consumed dependencies.
 
 ### Syntax
 
 ```
-/sigil:profile
-/sigil:profile --view
+/hollin:profile
+/hollin:profile --view
 ```
 
 ### Variants
 
 | Usage | What It Does |
 |-------|-------------|
-| `/sigil:profile` | Interactive profile generation (or update if one exists) |
-| `/sigil:profile --view` | Display the current project profile |
+| `/hollin:profile` | Interactive profile generation (or update if one exists) |
+| `/hollin:profile --view` | Display the current project profile |
 
 ### What It Does
 
@@ -399,7 +400,7 @@ Generate or view your project's profile — a description of your tech stack, ex
 3. Asks for a short project description
 4. Optionally asks what APIs or events your project exposes and consumes
 5. Optionally asks about databases, auth model, domain glossary, and project structure (Steps 7a–7e)
-6. Generates `.sigil/project-profile.yaml`
+6. Generates `.hollin/project-profile.yaml`
 7. If connected to shared context, publishes the profile for sibling projects to see
 
 ### Profile Sections
@@ -428,10 +429,10 @@ Generate or view your project's profile — a description of your tech stack, ex
 ### Example
 
 ```
-/sigil:profile
+/hollin:profile
 ```
 
-**Sigil responds:**
+**Hollin responds:**
 ```
 Project Profile Setup
 ==============================
@@ -448,7 +449,7 @@ Look right? [Y/n]: y
 What does this project do? (1-2 sentences)
 > Customer-facing web application for product catalog and checkout
 
-Profile saved: .sigil/project-profile.yaml
+Profile saved: .hollin/project-profile.yaml
 Published to shared repo: profiles/web-app.yaml
 ```
 
@@ -460,74 +461,74 @@ Published to shared repo: profiles/web-app.yaml
 
 ### Related
 
-- `/sigil:connect` — Connect to a shared repo to share profiles across projects
+- `/hollin:connect` — Connect to a shared repo to share profiles across projects
 
 ---
 
-## /sigil:setup
+## /hollin:setup
 
-Initialize Sigil OS in a new project.
+Initialize Hollin in a new project.
 
 ### Syntax
 
 ```
-/sigil:setup
+/hollin:setup
 ```
 
 ### What It Does
 
-1. Creates the `.sigil/` directory structure
-2. Asks your role (Product/Business or Engineering/Technical) and saves to `.sigil/config.yaml`
+1. Creates the `.hollin/` directory structure
+2. Asks your role (Product/Business or Engineering/Technical) and saves to `.hollin/config.yaml`
 3. Asks about shared context — if you work across multiple projects, connects to a shared repo and discovers organizational standards
 4. Runs the constitution writer to set up project principles (with shared standards applied automatically if available)
 5. Optionally generates a project profile
-6. Creates `SIGIL.md` with enforcement rules
+6. Creates `HOLLIN.md` with enforcement rules
 7. Adds a pointer to `CLAUDE.md`
 
 ### When to Use
 
-- First time using Sigil in a project
-- When `/sigil:draw` detects no `.sigil/` directory and recommends setup
+- First time using Hollin in a project
+- When `/hollin:build` detects no `.hollin/` directory and recommends setup
 
 ### What You Get
 
 After setup completes:
 
 ```
-.sigil/
+.hollin/
 ├── config.yaml        ← Your personal settings (gitignored)
 ├── constitution.md    ← Your project's rules
 ├── project-context.md ← Workflow state tracker
 └── learnings/         ← Empty, ready for use
-SIGIL.md               ← Enforcement rules
+HOLLIN.md               ← Enforcement rules
 CLAUDE.md              ← Updated with pointer
 ```
 
 ---
 
-## /sigil:config
+## /hollin:config
 
-View or change your project's Sigil configuration.
+View or change your project's Hollin configuration.
 
 ### Syntax
 
 ```
-/sigil:config
-/sigil:config set <key> <value>
-/sigil:config reset
+/hollin:config
+/hollin:config set <key> <value>
+/hollin:config reset
 ```
 
 ### Variants
 
 | Usage | What It Does |
 |-------|-------------|
-| `/sigil:config` | Show current settings and offer to change them |
-| `/sigil:config set user_track technical` | Switch to technical mode |
-| `/sigil:config set user_track non-technical` | Switch to non-technical mode |
-| `/sigil:config set execution_mode directed` | Enable directed execution (technical track only) |
-| `/sigil:config set audit_mode true` | Enable workflow audit logging |
-| `/sigil:config set audit_mode false` | Disable workflow audit logging |
-| `/sigil:config reset` | Reset all settings to defaults |
+| `/hollin:config` | Show current settings and offer to change them |
+| `/hollin:config set user_track technical` | Switch to technical mode |
+| `/hollin:config set user_track non-technical` | Switch to non-technical mode |
+| `/hollin:config set execution_mode directed` | Enable directed execution (technical track only) |
+| `/hollin:config set audit_mode true` | Enable workflow audit logging |
+| `/hollin:config set audit_mode false` | Disable workflow audit logging |
+| `/hollin:config reset` | Reset all settings to defaults |
 
 ### Settings
 
@@ -535,7 +536,7 @@ View or change your project's Sigil configuration.
 |---------|---------|---------|-----------------|
 | **User Track** | `non-technical`, `technical` | `non-technical` | Communication style, question depth, detail level |
 | **Execution Mode** | `automatic`, `directed` | `automatic` | How specialists are selected (directed requires technical track) |
-| **Audit Mode** | `true`, `false` | `false` | Whether workflow events are logged to `.sigil/audit-log.md` |
+| **Audit Mode** | `true`, `false` | `false` | Whether workflow events are logged to `.hollin/audit-log.md` |
 
 ### User Track Details
 
@@ -559,31 +560,31 @@ View or change your project's Sigil configuration.
 
 ---
 
-## /sigil:audit
+## /hollin:audit
 
 View or manage the workflow audit log.
 
 ### Syntax
 
 ```
-/sigil:audit
-/sigil:audit full
-/sigil:audit session
-/sigil:audit clear
+/hollin:audit
+/hollin:audit full
+/hollin:audit session
+/hollin:audit clear
 ```
 
 ### Variants
 
 | Usage | What It Does |
 |-------|-------------|
-| `/sigil:audit` | Show summary of the most recent workflow session |
-| `/sigil:audit full` | Show the complete audit log (all sessions) |
-| `/sigil:audit session` | Show details for the current/most recent session only |
-| `/sigil:audit clear` | Archive the current log and start fresh |
+| `/hollin:audit` | Show summary of the most recent workflow session |
+| `/hollin:audit full` | Show the complete audit log (all sessions) |
+| `/hollin:audit session` | Show details for the current/most recent session only |
+| `/hollin:audit clear` | Archive the current log and start fresh |
 
 ### What It Does
 
-1. Reads the audit log at `.sigil/audit-log.md`
+1. Reads the audit log at `.hollin/audit-log.md`
 2. Displays workflow events — which phases ran, in what order, what decisions were made
 3. Adapts detail level to your user track (plain language for non-technical, agent/skill names for technical)
 
@@ -592,10 +593,10 @@ View or manage the workflow audit log.
 Audit mode must be enabled first:
 
 ```
-/sigil:config set audit_mode true
+/hollin:config set audit_mode true
 ```
 
-Once enabled, every `/sigil:draw` workflow automatically logs events. Disable with `/sigil:config set audit_mode false`.
+Once enabled, every `/hollin:build` workflow automatically logs events. Disable with `/hollin:config set audit_mode false`.
 
 ### When to Use
 
@@ -605,18 +606,18 @@ Once enabled, every `/sigil:draw` workflow automatically logs events. Disable wi
 
 ### Related
 
-- `/sigil:config` — Enable/disable audit mode
+- `/hollin:config` — Enable/disable audit mode
 
 ---
 
-## /sigil:update
+## /hollin:update
 
-Check for and install Sigil OS updates.
+Check for and install Hollin updates.
 
 ### Syntax
 
 ```
-/sigil:update
+/hollin:update
 ```
 
 ### What It Does
@@ -634,7 +635,7 @@ Check for and install Sigil OS updates.
 ### Expected Output
 
 ```markdown
-## Sigil OS Update Check
+## Hollin Update Check
 
 Current version: X.Y.Z
 Latest version: X.Y.Z+1
@@ -651,40 +652,44 @@ Run the update? (Y/n)
 
 | Command | Purpose | Example |
 |---------|---------|---------|
-| `/sigil:draw` | Entry point — status + routing | `/sigil:draw "Add user login"` |
-| `/sigil:setup` | Initialize project | `/sigil:setup` |
-| `/sigil:handoff` | Engineer review | `/sigil:handoff` |
-| `/sigil:constitution` | Set project rules | `/sigil:constitution` |
-| `/sigil:learn` | View/review learnings | `/sigil:learn --review` |
-| `/sigil:connect` | Shared context setup | `/sigil:connect org/repo` |
-| `/sigil:profile` | Project profile | `/sigil:profile --view` |
-| `/sigil:config` | Configure Sigil | `/sigil:config set user_track technical` |
-| `/sigil:audit` | View audit log | `/sigil:audit` |
-| `/sigil:update` | Check for updates | `/sigil:update` |
+| `/hollin:build` | Entry point — status + routing | `/hollin:build "Add user login"` |
+| `/hollin:setup` | Initialize project | `/hollin:setup` |
+| `/hollin:handoff` | Engineer review | `/hollin:handoff` |
+| `/hollin:constitution` | Set project rules | `/hollin:constitution` |
+| `/hollin:learn` | View/review learnings | `/hollin:learn --review` |
+| `/hollin:connect` | Shared context setup | `/hollin:connect org/repo` |
+| `/hollin:profile` | Project profile | `/hollin:profile --view` |
+| `/hollin:config` | Configure Hollin | `/hollin:config set user_track technical` |
+| `/hollin:audit` | View audit log | `/hollin:audit` |
+| `/hollin:update` | Check for updates | `/hollin:update` |
 
 ### Typical Workflow
 
 ```
-1. /sigil:setup (one-time project setup)
-2. /sigil:draw "feature description" (all phases run automatically)
-3. /sigil:draw (check progress anytime)
-4. /sigil:draw continue (resume after a break)
-5. /sigil:handoff (before deployment)
+1. /hollin:setup (one-time project setup)
+2. /hollin:build "feature description" (all phases run automatically)
+3. /hollin:build (check progress anytime)
+4. /hollin:build continue (resume after a break)
+5. /hollin:handoff (before deployment)
 ```
+
+### Renamed in v0.34.0
+
+Sigil OS became Hollin. `/sigil:draw` is now `/hollin:build`, and every other `/sigil:` command kept its name under `/hollin:`. Existing projects run `/hollin:migrate` once. See the [migration guide](migration-from-sigil.md).
 
 ### Retired Commands
 
-These commands have been removed. Use `/sigil:draw` instead — it handles all workflow phases automatically.
+These commands, listed under their original names, were removed in earlier versions. Use `/hollin:build` instead — it handles all workflow phases automatically.
 
 | Old Command | What to Use Instead |
 |-------------|-------------------|
-| `sigil-spec` | `/sigil:draw "description"` |
-| `sigil-clarify` | `/sigil:draw continue` (auto-invoked) |
-| `sigil-plan` | `/sigil:draw continue` (auto-invoked) |
-| `sigil-tasks` | `/sigil:draw continue` (auto-invoked) |
+| `sigil-spec` | `/hollin:build "description"` |
+| `sigil-clarify` | `/hollin:build continue` (auto-invoked) |
+| `sigil-plan` | `/hollin:build continue` (auto-invoked) |
+| `sigil-tasks` | `/hollin:build continue` (auto-invoked) |
 | `sigil-validate` | Runs automatically after each task |
 | `sigil-review` | Runs automatically after all tasks pass |
-| `sigil-status` | `/sigil:draw` or `/sigil:draw status` |
+| `sigil-status` | `/hollin:build` or `/hollin:build status` |
 | `sigil-prime` | Context loads automatically at session start |
 
 ---

@@ -15,10 +15,10 @@ Find your symptom in the table below and jump to the matching section.
 | Unexpected output format | Context mix-up | Start fresh | [Unexpected Output](#unexpected-output) |
 | Missing context from a previous session | Session state issue | Check context files | [Session Recovery](#session-recovery) |
 | Feature takes wrong direction | Unclear first description | Rewrite your description | [Wrong Direction](#wrong-direction) |
-| "No config file found" | Config not yet created | Run `/sigil:config set` to create it | [Configuration Issues](#configuration-issues) |
+| "No config file found" | Config not yet created | Run `/hollin:config set` to create it | [Configuration Issues](#configuration-issues) |
 | "Directed mode requires technical track" | Incompatible settings | Set user_track to technical first | [Configuration Issues](#configuration-issues) |
 | "Specialist file not found" | Missing specialist file | Automatic fallback to base agent | [Specialist Issues](#specialist-issues) |
-| Standards not in constitution | Not connected or empty standards | Run `/sigil:connect` | [Shared Standards Issues](#shared-standards-issues) |
+| Standards not in constitution | Not connected or empty standards | Run `/hollin:connect` | [Shared Standards Issues](#shared-standards-issues) |
 | "@inherit-pending" in constitution | Standard file missing from shared repo | Create the file in shared-standards/ | [Shared Standards Issues](#shared-standards-issues) |
 | Standards conflict warning | Local rule contradicts shared standard | Resolve, waive, or skip | [Shared Standards Issues](#shared-standards-issues) |
 
@@ -36,7 +36,7 @@ Some ambiguities may remain unresolved.
 
 ### Why This Happens
 
-Sigil allows up to 3 rounds of back-and-forth questions. After that, it stops asking. This usually means one of four things:
+Hollin allows up to 3 rounds of back-and-forth questions. After that, it stops asking. This usually means one of four things:
 
 - The first description was too short or vague.
 - Two requirements conflict with each other.
@@ -57,7 +57,7 @@ You can create separate features for login, profiles, and admin controls later.
 
 ### Fix 2 -- Give Direct Answers
 
-When Sigil asks a question, pick one clear option.
+When Hollin asks a question, pick one clear option.
 
 Instead of:
 > "Maybe option B, but it depends"
@@ -67,7 +67,7 @@ Try:
 
 ### Fix 3 -- Start Over with More Detail
 
-Run `/sigil:draw "description"` again with a richer description. Try to answer common questions before they come up.
+Run `/hollin:build "description"` again with a richer description. Try to answer common questions before they come up.
 
 Instead of:
 > "Add a contact form"
@@ -75,7 +75,7 @@ Instead of:
 Try:
 > "Add a contact form with name, email, and message fields. Show a success notice on submit. Send an email copy to the user. Use honeypot spam protection. The form must work on mobile and meet accessibility standards."
 
-> **Tip:** Before you type `/sigil:draw "description"`, write down three things: who uses the feature, what they do, and what they see when it works. That alone prevents most clarification loops.
+> **Tip:** Before you type `/hollin:build "description"`, write down three things: who uses the feature, what they do, and what they see when it works. That alone prevents most clarification loops.
 
 ---
 
@@ -89,7 +89,7 @@ Maximum fix attempts exceeded.
 Escalating to human review.
 ```
 
-QA (quality assurance -- the step where Sigil checks each task right after it is built) tried to fix an issue five times on a single task and could not.
+QA (quality assurance -- the step where Hollin checks each task right after it is built) tried to fix an issue five times on a single task and could not.
 
 ### Why This Happens
 
@@ -102,7 +102,7 @@ This usually points to a deeper problem, not a simple bug.
 
 ### How to Fix
 
-1. Run `/sigil:draw` and look at which check keeps failing.
+1. Run `/hollin:build` and look at which check keeps failing.
 2. Share the output with your tech lead.
 3. Pick the right action from the table below.
 
@@ -113,11 +113,11 @@ This usually points to a deeper problem, not a simple bug.
 | Technical limit | Adjust the feature to fit what is possible |
 | Missing information | Add the missing details to your specification |
 
-4. Run `/sigil:draw continue` to regenerate the plan and tasks with the corrected information.
+4. Run `/hollin:build continue` to regenerate the plan and tasks with the corrected information.
 
 You should now see the quality check pass on the next run.
 
-> **Note:** If you are unsure which problem type applies, share the full `/sigil:draw` output with your tech lead. They can pinpoint the root cause.
+> **Note:** If you are unsure which problem type applies, share the full `/hollin:build` output with your tech lead. They can pinpoint the root cause.
 
 ---
 
@@ -137,20 +137,20 @@ You should now see the quality check pass on the next run.
 
 ### Fix 1 -- Start a Fresh Session
 
-Run the command below and type out your full feature description. Do not assume Sigil remembers anything from before.
+Run the command below and type out your full feature description. Do not assume Hollin remembers anything from before.
 
 ```
-/sigil:draw "description" [your complete feature description]
+/hollin:build "description" [your complete feature description]
 ```
 
 You should now see a new specification that matches your description.
 
 ### Fix 2 -- Check Your Constitution
 
-Run `/sigil:constitution` and review the technology choices and standards listed. If they do not match your project, update them.
+Run `/hollin:constitution` and review the technology choices and standards listed. If they do not match your project, update them.
 
 ```
-/sigil:constitution
+/hollin:constitution
 ```
 
 You should now see a constitution that reflects your real project rules.
@@ -173,30 +173,30 @@ Try:
 
 ### What You See
 
-- Sigil does not remember your previous work.
-- `/sigil:draw` shows no active features.
+- Hollin does not remember your previous work.
+- `/hollin:build` shows no active features.
 - You are asked to set up a constitution again.
 
 ### Why This Happens
 
-Sigil stores its state in a `.sigil/` folder inside your project. If that folder is missing, moved, or damaged, Sigil starts with a blank slate. Starting from a different folder can also cause this.
+Hollin stores its state in a `.hollin/` folder inside your project. If that folder is missing, moved, or damaged, Hollin starts with a blank slate. Starting from a different folder can also cause this.
 
 ### How to Fix
 
 1. Make sure you opened your terminal in the same project folder you used before.
-2. Check that a `.sigil/` folder exists inside your project.
-3. Open the `.sigil/` folder and confirm it contains files.
-4. If the files are gone, run `/sigil:constitution` to recreate your project principles.
-5. Run `/sigil:draw "description"` to restart your feature.
+2. Check that a `.hollin/` folder exists inside your project.
+3. Open the `.hollin/` folder and confirm it contains files.
+4. If the files are gone, run `/hollin:constitution` to recreate your project principles.
+5. Run `/hollin:build "description"` to restart your feature.
 
 ```
-$ ls .sigil/
+$ ls .hollin/
 project-context.md   decisions.md   ...
 ```
 
 You should now see your project state restored or a clean starting point ready to go.
 
-> **Warning:** Do not delete the `.sigil/` folder. It holds all of Sigil's saved context for your project. Losing it means starting over.
+> **Warning:** Do not delete the `.hollin/` folder. It holds all of Hollin's saved context for your project. Losing it means starting over.
 
 ---
 
@@ -210,16 +210,16 @@ You should now see your project state restored or a clean starting point ready t
 
 ### Why This Happens
 
-Sigil fills in gaps when your description leaves room for guesses. Rushed answers to clarification questions and unexpected constitution rules can also steer things off course.
+Hollin fills in gaps when your description leaves room for guesses. Rushed answers to clarification questions and unexpected constitution rules can also steer things off course.
 
 ### Caught Early (Before Tasks Start)
 
-1. Run `/sigil:draw` and read the specification carefully.
-2. Run `/sigil:draw continue` to correct the parts that are wrong.
-3. Run `/sigil:draw continue` to generate a new plan.
+1. Run `/hollin:build` and read the specification carefully.
+2. Run `/hollin:build continue` to correct the parts that are wrong.
+3. Run `/hollin:build continue` to generate a new plan.
 
 ```
-$ /sigil:draw continue
+$ /hollin:build continue
 Plan generated: 4 tasks across 2 phases.
 Ready for review.
 ```
@@ -231,10 +231,10 @@ You should now see a plan that matches your intent.
 1. Stop the current implementation.
 2. Open the specification and find what went wrong.
 3. Update the specification with corrected requirements.
-4. Run `/sigil:draw continue` to regenerate work items.
+4. Run `/hollin:build continue` to regenerate work items.
 
 ```
-$ /sigil:draw continue
+$ /hollin:build continue
 Tasks regenerated: 3 tasks.
 Ready for implementation.
 ```
@@ -247,7 +247,7 @@ You should now see new tasks that reflect your corrected requirements.
 
 ## Override Options
 
-Sometimes you need to override a Sigil decision. Use overrides with care.
+Sometimes you need to override a Hollin decision. Use overrides with care.
 
 ### When Overrides Make Sense
 
@@ -283,34 +283,34 @@ Add a section to your specification like the example below.
 
 ### "No config file found"
 
-Your personal configuration file (`.sigil/config.yaml`) hasn't been created yet. Sigil uses defaults (`non-technical` track, `automatic` mode, `audit_mode: false`) when the file is missing. To create it explicitly:
+Your personal configuration file (`.hollin/config.yaml`) hasn't been created yet. Hollin uses defaults (`non-technical` track, `automatic` mode, `audit_mode: false`) when the file is missing. To create it explicitly:
 
 ```
-/sigil:config set user_track non-technical
+/hollin:config set user_track non-technical
 ```
 
 ### Migrating from older versions
 
-If you upgraded from Sigil 0.23.0 or earlier, your configuration may still be in the `## Configuration` section of `SIGIL.md`. The next time you run `/sigil:draw`, the preflight check automatically migrates your settings to `.sigil/config.yaml` and removes the old section from SIGIL.md. No action needed.
+If you upgraded from Hollin 0.23.0 or earlier, your configuration may still be in the `## Configuration` section of `HOLLIN.md`. The next time you run `/hollin:build`, the preflight check automatically migrates your settings to `.hollin/config.yaml` and removes the old section from HOLLIN.md. No action needed.
 
 ### "Directed mode requires the technical track"
 
 You tried to set `execution_mode: directed` while your `user_track` is `non-technical`. Directed mode is for engineers who want to manually control specialist selection. Switch to the technical track first:
 
 ```
-/sigil:config set user_track technical
-/sigil:config set execution_mode directed
+/hollin:config set user_track technical
+/hollin:config set execution_mode directed
 ```
 
 ### Configuration YAML Parse Error
 
-If `/sigil:config` reports formatting issues, reset to defaults:
+If `/hollin:config` reports formatting issues, reset to defaults:
 
 ```
-/sigil:config reset
+/hollin:config reset
 ```
 
-This restores the default configuration in `.sigil/config.yaml`.
+This restores the default configuration in `.hollin/config.yaml`.
 
 ---
 
@@ -318,7 +318,7 @@ This restores the default configuration in `.sigil/config.yaml`.
 
 ### "Specialist file not found"
 
-A task was assigned a specialist that does not exist in `agents/specialists/`. Sigil falls back to the base agent automatically. This is not a blocker -- the task will still be built, just without the specialist's domain-specific focus.
+A task was assigned a specialist that does not exist in `agents/specialists/`. Hollin falls back to the base agent automatically. This is not a blocker -- the task will still be built, just without the specialist's domain-specific focus.
 
 ### Task Uses Wrong Specialist
 
@@ -337,9 +337,9 @@ Specialists only add overrides to their base agent. If a task is very generic (l
 Your constitution does not show any `@inherit` markers or shared standard content.
 
 **Likely causes:**
-- Shared context is not active. Run `/sigil:connect` to connect to a shared repo.
+- Shared context is not active. Run `/hollin:connect` to connect to a shared repo.
 - The shared repo's `shared-standards/` directory is empty. Add standards files there first.
-- You set up your constitution before connecting. Run `/sigil:connect` again — it will offer to apply available standards to your existing constitution.
+- You set up your constitution before connecting. Run `/hollin:connect` again — it will offer to apply available standards to your existing constitution.
 
 ### "@inherit-pending" marker in constitution
 
@@ -349,7 +349,7 @@ Your constitution does not show any `@inherit` markers or shared standard conten
 
 The constitution references a shared standard file that does not exist in the shared repo yet.
 
-**Fix:** Create the referenced file in `shared-standards/` in your shared repo on GitHub. The marker will be replaced with actual content on your next `/sigil:draw` session start.
+**Fix:** Create the referenced file in `shared-standards/` in your shared repo on GitHub. The marker will be replaced with actual content on your next `/hollin:build` session start.
 
 ### Standards conflict warning at session start
 
@@ -359,7 +359,7 @@ The constitution references a shared standard file that does not exist in the sh
   Your local rule says: 60% coverage target
 ```
 
-Your local rules conflict with a shared standard. Sigil asks you to resolve the conflict.
+Your local rules conflict with a shared standard. Hollin asks you to resolve the conflict.
 
 **Options:**
 1. **Update local rule** — change your constitution to match the shared standard
@@ -374,10 +374,10 @@ Your local rules conflict with a shared standard. Sigil asks you to resolve the 
   Your organization requires this standard...
 ```
 
-A shared standard with enforcement level "required" is not applied to your constitution. Sigil blocks the session until this is resolved.
+A shared standard with enforcement level "required" is not applied to your constitution. Hollin blocks the session until this is resolved.
 
 **Options:**
-1. **Apply now** — Sigil adds the `@inherit` marker and expands the standard into your constitution
+1. **Apply now** — Hollin adds the `@inherit` marker and expands the standard into your constitution
 2. **Request waiver** — log an exception for your team lead to review
 
 **Note:** Required standards are set by whoever manages your shared repo. If you believe a standard should not be required, contact your team lead.
@@ -388,14 +388,14 @@ A shared standard with enforcement level "required" is not applied to your const
 No integration configured for project "PROJ".
 ```
 
-You tried `/sigil:draw PROJ-123` but Sigil doesn't have an adapter configured for that project prefix.
+You tried `/hollin:build PROJ-123` but Hollin doesn't have an adapter configured for that project prefix.
 
 **Likely causes:**
-- No shared context connection. Run `/sigil:connect` first.
+- No shared context connection. Run `/hollin:connect` first.
 - The shared repo doesn't have an `integrations/` directory with adapter configs.
 - The project prefix doesn't match any `project_keys` in the adapter config.
 
-**Fix:** Check `.sigil/config.yaml` for an `integrations:` section. If missing, connect to a shared repo that has adapter configs, or add one manually.
+**Fix:** Check `.hollin/config.yaml` for an `integrations:` section. If missing, connect to a shared repo that has adapter configs, or add one manually.
 
 ### No adapter configured
 
@@ -413,10 +413,10 @@ The `@inherit` markers exist but the content between start/end markers is not up
 
 **Likely causes:**
 - GitHub MCP is not available. Check your MCP connection.
-- The shared repo is unreachable. Sigil keeps the previously expanded content until the connection returns.
-- The constitution file is not at the expected path (`/.sigil/constitution.md`).
+- The shared repo is unreachable. Hollin keeps the previously expanded content until the connection returns.
+- The constitution file is not at the expected path (`/.hollin/constitution.md`).
 
-**Fix:** Run `/sigil:draw` and check the status output. If it shows "Shared context unavailable," your MCP connection needs attention.
+**Fix:** Run `/hollin:build` and check the status output. If it shows "Shared context unavailable," your MCP connection needs attention.
 
 ### Override expired warning
 
@@ -427,7 +427,7 @@ The `@inherit` markers exist but the content between start/end markers is not up
   Expired: 2026-02-15
 ```
 
-An override in `/.sigil/waivers.md` has passed its expiration date. The original constitution rule is now in effect.
+An override in `/.hollin/waivers.md` has passed its expiration date. The original constitution rule is now in effect.
 
 **Options:**
 1. **Acknowledge** — accept that the original rule applies again
@@ -442,10 +442,10 @@ An override in `/.sigil/waivers.md` has passed its expiration date. The original
   ⚠️  Status transition failed
 ```
 
-After a feature completes, Sigil tried to update the originating ticket but one or more steps failed.
+After a feature completes, Hollin tried to update the originating ticket but one or more steps failed.
 
 **Likely causes:**
-- The ticket's workflow doesn't allow the transition Sigil attempted
+- The ticket's workflow doesn't allow the transition Hollin attempted
 - Your permissions don't include status changes
 - The MCP connection dropped
 
@@ -455,19 +455,19 @@ After a feature completes, Sigil tried to update the originating ticket but one 
 
 ## Error Categories
 
-Sigil groups errors into three types. Knowing which type you are facing helps you respond the right way.
+Hollin groups errors into three types. Knowing which type you are facing helps you respond the right way.
 
 ### Soft Errors (Fix Themselves)
 
-These are small problems like formatting issues, minor validation failures, or brief network timeouts. Sigil retries up to 3 times on its own.
+These are small problems like formatting issues, minor validation failures, or brief network timeouts. Hollin retries up to 3 times on its own.
 
 **Your action:** Usually nothing. These resolve without your help.
 
 ### Hard Errors (Need Your Input)
 
-These happen when Sigil finds unclear requirements, multiple valid paths, or a scope decision only you can make. Sigil pauses and asks you to choose.
+These happen when Hollin finds unclear requirements, multiple valid paths, or a scope decision only you can make. Hollin pauses and asks you to choose.
 
-**Your action:** Review the options Sigil presents and pick one.
+**Your action:** Review the options Hollin presents and pick one.
 
 ### Blocking Errors (Full Stop)
 
@@ -490,11 +490,11 @@ These are serious issues like missing required files, critical security problems
 1. What command did you run? Copy the full input.
 2. What output did you get? Copy the full response.
 3. What did you expect to happen?
-4. Run `/sigil:constitution` and copy the output.
-5. Run `/sigil:draw` and copy the output.
+4. Run `/hollin:constitution` and copy the output.
+5. Run `/hollin:build` and copy the output.
 
 ```
-$ /sigil:draw
+$ /hollin:build
 Phase: planning
 Track: standard
 Active Feature: user-auth
@@ -505,17 +505,17 @@ Having all five items ready makes it much easier for someone to help you.
 
 ### Common Questions
 
-**Q: How do I see what Sigil did during a workflow?**
-A: Enable audit mode, then use `/sigil:audit` to review a step-by-step record of what happened. To enable: `/sigil:config set audit_mode true`. Once on, every workflow logs events automatically to `.sigil/audit-log.md`. Run `/sigil:audit` after a workflow completes to see a plain-language summary, or `/sigil:audit full` for the complete log.
+**Q: How do I see what Hollin did during a workflow?**
+A: Enable audit mode, then use `/hollin:audit` to review a step-by-step record of what happened. To enable: `/hollin:config set audit_mode true`. Once on, every workflow logs events automatically to `.hollin/audit-log.md`. Run `/hollin:audit` after a workflow completes to see a plain-language summary, or `/hollin:audit full` for the complete log.
 
 **Q: Can I undo a clarification answer?**
-A: Not directly. Run `/sigil:draw "description"` again to start fresh if you need to change a key decision.
+A: Not directly. Run `/hollin:build "description"` again to start fresh if you need to change a key decision.
 
 **Q: How do I change the track (the complexity level -- Quick, Standard, or Enterprise)?**
 A: The track is chosen based on feature size. Describe a smaller feature to get a simpler track.
 
 **Q: Why does my feature keep getting split into multiple features?**
-A: Your scope is likely too large. This is Sigil's way of saying "break it up." Try describing one focused piece at a time.
+A: Your scope is likely too large. This is Hollin's way of saying "break it up." Try describing one focused piece at a time.
 
 **Q: Can I skip phases?**
 A: No. Each phase builds on the last. Skipping one creates gaps that cause problems later.
@@ -535,7 +535,7 @@ Most issues fall into one of four buckets.
 
 When in doubt, start here:
 
-1. Run `/sigil:draw` to see where things stand.
+1. Run `/hollin:build` to see where things stand.
 2. Review the specification for accuracy.
 3. Ask your tech lead if the issue is technical.
 4. Start fresh if context seems corrupted.

@@ -1,10 +1,10 @@
-# How Sigil Works Across Teams and Projects
+# How Hollin Works Across Teams and Projects
 
-This guide explains how Sigil shares learnings, standards, and project context across multiple code projects through a shared GitHub repository.
+This guide explains how Hollin shares learnings, standards, and project context across multiple code projects through a shared GitHub repository.
 
 ## The Big Picture
 
-Sigil connects product decisions, engineering knowledge, and project standards. Shared context lets all of this flow between projects without manual copying.
+Hollin connects product decisions, engineering knowledge, and project standards. Shared context lets all of this flow between projects without manual copying.
 
 ```mermaid
 flowchart TD
@@ -34,7 +34,7 @@ flowchart TD
 
 ## How Product People and Engineers Collaborate
 
-Product people use Sigil to build a working prototype. Engineers take over to connect real services, clean up code, and handle edge cases.
+Product people use Hollin to build a working prototype. Engineers take over to connect real services, clean up code, and handle edge cases.
 
 ```mermaid
 flowchart TD
@@ -69,9 +69,9 @@ flowchart TD
 ### What the product person does
 
 1. Describe the feature in plain language.
-2. Answer Sigil's clarifying questions.
+2. Answer Hollin's clarifying questions.
 3. Review and approve the spec.
-4. Use Sigil to build a functional prototype.
+4. Use Hollin to build a functional prototype.
 5. Validate and review the prototype.
 6. Create a handoff package for engineering.
 
@@ -102,7 +102,7 @@ Each person's learnings sync through a shared GitHub repository accessed via Git
 ```mermaid
 flowchart LR
     subgraph SessionA["Engineer A's session"]
-        CAPTURE["`Runs **/sigil:learn**`"]
+        CAPTURE["`Runs **/hollin:learn**`"]
     end
 
     CAPTURE -->|"push via MCP"| REPO[("Shared Repo")]
@@ -113,39 +113,39 @@ flowchart LR
     SessionB --> READY["Sees 'what's new' summary"]
 ```
 
-<!-- Alt text: Engineer A runs /sigil:learn, which pushes to the shared repo via MCP and writes locally. The shared repo delivers the learning when Engineer B starts a session, showing a what's new summary. -->
+<!-- Alt text: Engineer A runs /hollin:learn, which pushes to the shared repo via MCP and writes locally. The shared repo delivers the learning when Engineer B starts a session, showing a what's new summary. -->
 
 Key details:
 
-- Learnings push to the shared repo the moment they are captured via `/sigil:learn`. No waiting.
+- Learnings push to the shared repo the moment they are captured via `/hollin:learn`. No waiting.
 - When anyone starts a new session, shared learnings load automatically.
 - A "what's new" summary shows what was added since your last session.
-- If GitHub MCP is unreachable, Sigil works normally with local memory and a cached copy of shared learnings. It syncs when the connection returns.
+- If GitHub MCP is unreachable, Hollin works normally with local memory and a cached copy of shared learnings. It syncs when the connection returns.
 - Failed pushes queue locally and replay automatically on the next session start.
 
 ### Project profiles
 
-Each project can publish a profile describing its tech stack, exposed APIs, consumed dependencies, and optional sections for databases, auth model, domain glossary, and project structure. Run `/sigil:profile` to create one.
+Each project can publish a profile describing its tech stack, exposed APIs, consumed dependencies, and optional sections for databases, auth model, domain glossary, and project structure. Run `/hollin:profile` to create one.
 
 - Profiles publish to the shared repo's `profiles/` directory automatically.
-- When you start a session, sibling profiles load so Sigil knows what other projects expose.
-- If your plan changes an API that another project consumes, Sigil warns you during planning.
+- When you start a session, sibling profiles load so Hollin knows what other projects expose.
+- If your plan changes an API that another project consumes, Hollin warns you during planning.
 
 This is especially useful for teams where one project (like an API server) exposes endpoints that other projects (like a web app or mobile app) consume.
 
 ### Automatic gotcha surfacing
 
-When you start work, Sigil loads shared learnings from all connected projects. If someone already hit a problem related to your work, you see the warning before you start.
+When you start work, Hollin loads shared learnings from all connected projects. If someone already hit a problem related to your work, you see the warning before you start.
 
 > **Tip:** One person hitting a bug can save every future session from the same mistake, across all projects connected to the same shared repo.
 
 ## How Shared Standards Work
 
-Your project's constitution (the rules that guide how Sigil works) can inherit organizational standards stored in the shared repo. Standards are applied automatically during setup and connection, and refreshed every session.
+Your project's constitution (the rules that guide how Hollin works) can inherit organizational standards stored in the shared repo. Standards are applied automatically during setup and connection, and refreshed every session.
 
 ### The @inherit pattern
 
-When a shared standard applies to an article in your constitution, Sigil writes it using `@inherit` markers:
+When a shared standard applies to an article in your constitution, Hollin writes it using `@inherit` markers:
 
 ```markdown
 # Constitution: web-app
@@ -170,11 +170,11 @@ When a shared standard applies to an article in your constitution, Sigil writes 
 ### How it works
 
 - Shared standards live in the `shared-standards/` directory of the shared repo.
-- During `/sigil:setup` and `/sigil:connect`, Sigil discovers available standards and writes `@inherit` markers into the constitution automatically.
-- At every session start, Sigil pulls the latest version of each referenced standard and replaces the content between `@inherit-start` and `@inherit-end` markers. This keeps your constitution current with upstream changes.
+- During `/hollin:setup` and `/hollin:connect`, Hollin discovers available standards and writes `@inherit` markers into the constitution automatically.
+- At every session start, Hollin pulls the latest version of each referenced standard and replaces the content between `@inherit-start` and `@inherit-end` markers. This keeps your constitution current with upstream changes.
 - The `@inherit` directive line is always preserved. Content outside the start/end markers — including the article heading and `### Local Additions` section — is never modified.
-- If the shared repo is unreachable, Sigil keeps the previously expanded content and logs a warning. Your session continues normally.
-- If a referenced standard file does not exist yet, Sigil inserts a `<!-- @inherit-pending -->` marker until the file becomes available.
+- If the shared repo is unreachable, Hollin keeps the previously expanded content and logs a warning. Your session continues normally.
+- If a referenced standard file does not exist yet, Hollin inserts a `<!-- @inherit-pending -->` marker until the file becomes available.
 
 ### Enforcement levels
 
@@ -200,13 +200,13 @@ If no level is set, the standard defaults to **recommended**.
 
 ### Discrepancy detection
 
-After expanding standards, Sigil checks for conflicts between inherited and local content:
+After expanding standards, Hollin checks for conflicts between inherited and local content:
 
 - **Weaker thresholds:** Your local rule sets a lower bar than the shared standard (e.g., 60% coverage vs. 80% required).
 - **Contradictory flags:** The standard marks something as "required" but your local rule marks it as "optional."
 - **Direct contradictions:** Your local rule says the opposite of the shared standard.
 
-How Sigil handles discrepancies depends on the standard's enforcement level:
+How Hollin handles discrepancies depends on the standard's enforcement level:
 
 - **Required** standards: conflicts block your session until resolved. You must either update your local rule or request a formal waiver.
 - **Recommended** standards: conflicts show a warning. You can update the local rule, log a waiver, or skip for now.
@@ -223,11 +223,11 @@ How Sigil handles discrepancies depends on the standard's enforcement level:
 
 ## How Claude Code's Built-In Memory Fits In
 
-Claude Code has automatic Session Memory. It overlaps with some of what Sigil provides.
+Claude Code has automatic Session Memory. It overlaps with some of what Hollin provides.
 
-### Where Sigil adds value
+### Where Hollin adds value
 
-| Need | Claude Code alone | With Sigil shared context |
+| Need | Claude Code alone | With Hollin shared context |
 |------|------------------|--------------------------|
 | Personal session recall | Session Memory handles this | Same, plus structured context |
 | Cross-project knowledge sharing | Not supported | Shared repo synced via MCP |
@@ -237,28 +237,28 @@ Claude Code has automatic Session Memory. It overlaps with some of what Sigil pr
 
 ## Putting It All Together
 
-Here is how a typical week looks for a team using Sigil with shared context:
+Here is how a typical week looks for a team using Hollin with shared context:
 
-**Monday:** Sara (PM) describes a new feature in the web app repo. Sigil writes the spec, asks questions, and Sara answers them. Sara builds a working prototype.
+**Monday:** Sara (PM) describes a new feature in the web app repo. Hollin writes the spec, asks questions, and Sara answers them. Sara builds a working prototype.
 
-**Tuesday:** Sara validates the prototype and creates a handoff package. Alex (engineer) opens the same repo. `/sigil:draw` loads the latest shared learnings. Alex reviews the handoff and starts connecting to real services.
+**Tuesday:** Sara validates the prototype and creates a handoff package. Alex (engineer) opens the same repo. `/hollin:build` loads the latest shared learnings. Alex reviews the handoff and starts connecting to real services.
 
-**Wednesday:** Jordan (engineer) opens the API server repo to build a related endpoint. `/sigil:draw` loads Alex's learnings from yesterday. Sigil warns: "Alex discovered that the DataGrid component slows above 10,000 rows. Consider virtualization." Jordan avoids the issue entirely.
+**Wednesday:** Jordan (engineer) opens the API server repo to build a related endpoint. `/hollin:build` loads Alex's learnings from yesterday. Hollin warns: "Alex discovered that the DataGrid component slows above 10,000 rows. Consider virtualization." Jordan avoids the issue entirely.
 
-**Thursday:** The team updates shared security standards in the shared repo. Every project picks up the new rules on next `/sigil:draw`.
+**Thursday:** The team updates shared security standards in the shared repo. Every project picks up the new rules on next `/hollin:build`.
 
-**Friday:** A new engineer joins. They clone a repo, run `sigil connect my-org/platform-context`, then `/sigil:draw`. They immediately have access to every shared learning. No onboarding doc needed.
+**Friday:** A new engineer joins. They clone a repo, run `/hollin:connect my-org/platform-context`, then `/hollin:build`. They immediately have access to every shared learning. No onboarding doc needed.
 
 ## Getting Started
 
-1. Run `/sigil:connect` to set up shared context for your project.
+1. Run `/hollin:connect` to set up shared context for your project.
 2. See the [Shared Context Setup Guide](shared-context-setup.md) for detailed instructions.
 
 ## Troubleshooting
 
 | Problem | Likely Cause | Fix |
 |---------|-------------|-----|
-| Shared learnings not loading | Shared context not set up | Run `/sigil:connect` to activate shared context |
-| Constitution missing inherited standards | @inherit markers not expanded | Run `/sigil:draw` to pull and expand shared standards |
-| Learnings not syncing | GitHub MCP unreachable | Check MCP connection. Learnings queue locally and sync on next `/sigil:draw` |
-| New project missing shared learnings | Not connected to shared repo | Run `/sigil:connect my-org/platform-context` |
+| Shared learnings not loading | Shared context not set up | Run `/hollin:connect` to activate shared context |
+| Constitution missing inherited standards | @inherit markers not expanded | Run `/hollin:build` to pull and expand shared standards |
+| Learnings not syncing | GitHub MCP unreachable | Check MCP connection. Learnings queue locally and sync on next `/hollin:build` |
+| New project missing shared learnings | Not connected to shared repo | Run `/hollin:connect my-org/platform-context` |

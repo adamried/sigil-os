@@ -1,6 +1,6 @@
 # Developer Documentation
 
-Documentation for contributors and developers extending Sigil OS.
+Documentation for contributors and developers extending Hollin.
 
 > **Looking for user docs?** See the [main documentation index](../README.md).
 

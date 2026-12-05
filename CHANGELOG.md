@@ -1,5 +1,53 @@
 # Changelog
 
+> Hollin was named Sigil OS before v0.34.0. Entries below that version use the old name.
+
+## [0.34.0] - 2026-12-04
+
+> **Sigil OS is now Hollin.** A rename release. The workflow, agents, and skills are unchanged. Every name a user types or sees changed, and existing projects run one migration step. Hollin also reads structured tickets.
+
+### Breaking
+
+- **Plugin and marketplace renamed.** `sigil@sigil-os` is now `hollin@hollin`. The repository moves to `adamried/hollin`. The marketplace carries a `renames` entry so an updated install is carried over to the new plugin name.
+- **Commands renamed.** `/sigil:draw` is now `/hollin:build`. Every other command keeps its name under the `/hollin:` prefix.
+- **Project files renamed.** `.sigil/` is now `.hollin/`, and `SIGIL.md` is now `HOLLIN.md`. Personal settings move from `~/.sigil/` to `~/.hollin/`.
+- **Config keys renamed.** `sigil_team`, `sigil_team_id`, and `sigil_board_id` are now `hollin_team`, `hollin_team_id`, and `hollin_board_id`.
+- **Feature branches and commit type.** New feature branches use the `hollin/` prefix and workflow-artifact commits use the `hollin:` type. Existing `sigil/` branches are still recognized.
+
+### Added
+
+- **`/hollin:migrate`** and `scripts/migrate-from-sigil.sh`. One step per project: previews, asks, renames the folder and rules file, updates old paths and command names, and moves personal settings. Never deletes, never commits, safe to run twice, and stops without changes when both the old and new folder exist.
+- **Old-name detection at session start.** A project that still has `.sigil/` is reported as needing migration. No workflow runs in it until it is migrated, so a second empty layout is never created beside existing specs.
+- **Structured tickets.** The Jira adapter, ticket loader, and implement-ready chain read a ticket's requirement IDs, acceptance-criteria IDs, design links, and held-for-design flag. The format is documented in `docs/mcp-integration.md`.
+- **`docs/migration-from-sigil.md`.**
+- **`scripts/test-scripts.sh`** and a CI job that runs it: regression tests for the two scripts that change files on a user's machine.
+
+### Fixed
+
+- **The legacy global cleanup could delete personal customizations.** `/hollin:update` and the legacy guide told users to delete `~/.claude/agents/`, `skills/`, `chains/`, and `commands/` whole. Those folders hold every personal command, agent, and skill a user has. The advice is replaced by `scripts/remove-legacy-global-install.sh`: a preview by default, and a file is removed only when both its path and its contents match a file the old installer shipped. Files whose contents differ, and everything else, stay.
+- **Legacy detection looked for names that never existed.** The global installer shipped only while this project was called Prism OS. The Prism to Sigil rename in February rewrote its literal paths in the docs, so detection checked `~/.sigil-os`, which no machine has. It now checks `~/.prism-os` and `~/.claude/.prism-version`. The session hook's legacy block marker is fixed the same way.
+- **Standalone use is unaffected by structured tickets.** A ticket's scope is treated as approved only when it carries requirement or acceptance-criteria IDs from a PRD, not because it has a Requirements heading.
+
+### Changed
+
+- Enforcement rules version 2.6.0. `HOLLIN.md` is refreshed automatically after migration.
+- Tagline is now "Describe it. Ship it."
+- Release notes and changelog entries before this version keep the name they shipped under.
+
+### Removed
+
+- **Companion plugin leftovers removed (2026-07-29).** The two companion plugins
+  built under S4-001 Workstream C (v0.1.0, never shipped — gitignored pending
+  validation) are no longer part of this repository. Deleted the local copies
+  along with `shared-references/`, `scripts/sync-references.sh`, the
+  shared-references CI sync job, and the workflow linter's two companion-plugin
+  checks. `scripts/bump-version.sh` now handles the one plugin only.
+- Mentions of the private fork this project converged with, from release notes and skill notes.
+
+See `docs/migration-from-sigil.md` for upgrade steps.
+
+---
+
 ## [0.33.1] - 2026-07-07
 
 > **Cost-optimized agent models.** A tuning release — agent behavior is unchanged; only the model each agent runs on has been remapped. Expensive judgment where it counts (planning, review, security), efficient execution everywhere else.
@@ -14,7 +62,7 @@ See `docs/releases/v0.33.1.md` for the full rationale and upgrade notes.
 
 ## [0.33.0] - 2026-06-01
 
-> **The Buddy + Design Context release.** Major convergence work pulling generalizable improvements from the gb-code-buddy fork (v0.39.0) into sigil-os. Adds autonomous execution mode, the verified-commit git workflow, three-layer configuration, gh CLI shared context, and the first layer of a design context system. PM Copilot and PO Buddy companion plugins are built and gitignored pending validation — they will land in a future release.
+> **The Buddy + Design Context release.** Major convergence work pulling generalizable improvements from a private fork into sigil-os. Adds autonomous execution mode, the verified-commit git workflow, three-layer configuration, gh CLI shared context, and the first layer of a design context system. PM Copilot and PO Buddy companion plugins are built and gitignored pending validation — they will land in a future release.
 
 ### Highlights for non-technical users
 
@@ -185,7 +233,7 @@ design:
 
 #### S4-001 Phase 4: PO Buddy plugin (po-buddy@0.1.0)
 
-New plugin `po-buddy/` runs in Claude.ai Cowork — receives validated specs from PM Copilot, decomposes into stories, refines existing stories, prepares sprint-ready work. Generalized from gb-code-buddy's PO Buddy with all GasBuddy-specific content stripped (FR-C08).
+New plugin `po-buddy/` runs in Claude.ai Cowork — receives validated specs from PM Copilot, decomposes into stories, refines existing stories, prepares sprint-ready work. Generalized from an earlier private version with all company-specific content stripped (FR-C08).
 
 **Commands (FR-C09–C12, C20):**
 
@@ -219,7 +267,7 @@ Marketplace manifest already lists po-buddy@0.1.0 from Phase 2.
 
 #### S4-001 Phase 3: PM Copilot plugin (pm-copilot@0.1.0)
 
-New plugin `pm-copilot/` runs in Claude.ai Cowork — no Bash, no file writes, no git. Helps PMs articulate problems, write validated specs, and hand off to engineering. Generalized from gb-code-buddy's PM Copilot, stripped of all GasBuddy-specific content.
+New plugin `pm-copilot/` runs in Claude.ai Cowork — no Bash, no file writes, no git. Helps PMs articulate problems, write validated specs, and hand off to engineering. Generalized from an earlier private version, stripped of all company-specific content.
 
 **Commands (FR-C01, C02, C03, C04, C05):**
 
@@ -516,7 +564,7 @@ All cross-references in skills, chains, agents, templates, hooks, and docs updat
 
 ### Added
 
-#### Group A — Pure Enhancements (sigil-gb → sigil-os merge)
+#### Group A — Pure Enhancements (private fork → sigil-os merge)
 - **Model tier assignments:** Added `model:` frontmatter field to all 9 agent files and 2 workflow skills — `opus` for Orchestrator, Developer, QA Engineer, Architect, Security; `sonnet` for Business Analyst, DevOps, Task Planner, UI/UX Designer; `haiku` for preflight-check and status-reporter.
 - **Implement-Ready chain v1.0.0:** New chain for pre-decomposed tickets (Stories with acceptance criteria). Skips spec-writer, clarifier, and task-decomposer; treats the story as a single task with AC as the spec.
 - **Quick Flow handoff-back step (v1.3.0):** Added conditional handoff-back step after qa-fixer/learning-capture — writes results back to the originating ticket when `ticket_key` exists in context.

@@ -7,11 +7,11 @@ Share learnings and standards across your code projects through a shared GitHub 
 Before you start, make sure you have:
 
 1. **A GitHub account** with access to create repositories.
-2. **The `gh` CLI installed and authenticated.** Sigil uses `gh` (the official GitHub command-line tool) to read and write your shared repo. Install from [cli.github.com](https://cli.github.com), then run `gh auth login` once.
-3. **`jq` installed.** Sigil uses `jq` for parsing JSON responses. Most systems already have it; if not, install via `brew install jq` (macOS) or your package manager.
+2. **The `gh` CLI installed and authenticated.** Hollin uses `gh` (the official GitHub command-line tool) to read and write your shared repo. Install from [cli.github.com](https://cli.github.com), then run `gh auth login` once.
+3. **`jq` installed.** Hollin uses `jq` for parsing JSON responses. Most systems already have it; if not, install via `brew install jq` (macOS) or your package manager.
 4. **A git repository** with a remote set for each project you want to connect.
 
-> **Note:** Earlier versions of Sigil used GitHub MCP. Starting with v0.33, shared context uses the `gh` CLI directly through a helper script (`sigil-plugin/scripts/gh-sync.sh`). This is simpler to set up and works without an MCP server. If you previously configured GitHub MCP, you can leave it — Sigil will use `gh` regardless.
+> **Note:** Earlier versions of Hollin used GitHub MCP. Starting with v0.33, shared context uses the `gh` CLI directly through a helper script (`hollin/scripts/gh-sync.sh`). This is simpler to set up and works without an MCP server. If you previously configured GitHub MCP, you can leave it — Hollin will use `gh` regardless.
 
 ## Step 1: Create a Shared Repository
 
@@ -32,24 +32,24 @@ You should now see an empty repository on GitHub.
 Open your project in Claude Code and run:
 
 ```
-/sigil:connect your-username/platform-context
+/hollin:connect your-username/platform-context
 ```
 
 Replace `your-username/platform-context` with the path to your shared repo.
 
-Sigil will:
+Hollin will:
 - Check that `gh` and `jq` are installed and that `gh auth status` succeeds
 - Verify access to the shared repo
 - Set up the directory structure (if the repo is empty)
-- Create a local connection file at `~/.sigil/registry.json`
+- Create a local connection file at `~/.hollin/registry.json`
 
 You should now see a confirmation message with your shared repo and project details.
 
-> **Note:** If `gh` or `jq` is missing, Sigil tells you which one and how to install it. After installing, retry `/sigil:connect`. For private repos, run `gh auth setup-git` once so git operations reuse your `gh` credentials.
+> **Note:** If `gh` or `jq` is missing, Hollin tells you which one and how to install it. After installing, retry `/hollin:connect`. For private repos, run `gh auth setup-git` once so git operations reuse your `gh` credentials.
 
 ## Step 3: Verify the Connection
 
-Run `/sigil:draw` to see the status dashboard. It should show:
+Run `/hollin:build` to see the status dashboard. It should show:
 
 ```
 Shared Context: Connected
@@ -66,27 +66,27 @@ You should now see shared context status in your session output.
 Repeat Step 2 for each project you want to share context between.
 
 1. Open the next project in Claude Code.
-2. Run `/sigil:connect your-username/platform-context`.
+2. Run `/hollin:connect your-username/platform-context`.
 
-Each project gets its own entry in `~/.sigil/registry.json`. All projects connected to the same shared repo share learnings.
+Each project gets its own entry in `~/.hollin/registry.json`. All projects connected to the same shared repo share learnings.
 
 ## How It Works After Setup
 
 ### Learnings sync automatically
 
-- When you capture a learning (via `/sigil:learn` or during task completion), it writes locally **and** pushes to the shared repo.
+- When you capture a learning (via `/hollin:learn` or during task completion), it writes locally **and** pushes to the shared repo.
 - When you start a session, the latest shared learnings load automatically.
 - A "what's new" summary shows any new entries since your last session.
 
 ### Project profiles sync too
 
-Run `/sigil:profile` to create a project profile. It describes your tech stack, what your project exposes (APIs, events, packages), and what it consumes from other projects. Optional sections cover databases, API surface, auth model, domain glossary, and project structure.
+Run `/hollin:profile` to create a project profile. It describes your tech stack, what your project exposes (APIs, events, packages), and what it consumes from other projects. Optional sections cover databases, API surface, auth model, domain glossary, and project structure.
 
 - When you create or update a profile, it publishes to the shared repo's `profiles/` directory.
 - When you start a session, profiles from connected projects load automatically.
-- If your plan changes something another project depends on, Sigil warns you during planning.
+- If your plan changes something another project depends on, Hollin warns you during planning.
 
-> **Tip:** Profiles work even without shared context. In solo mode, `/sigil:profile` still generates a local profile that gives Sigil better understanding of your project.
+> **Tip:** Profiles work even without shared context. In solo mode, `/hollin:profile` still generates a local profile that gives Hollin better understanding of your project.
 
 ### Offline support
 
@@ -109,17 +109,17 @@ Create markdown files directly in the `shared-standards/` directory of your shar
 - `shared-standards/coding-conventions.md` — Naming patterns, file organization rules
 - `shared-standards/api-guidelines.md` — API versioning, error format standards
 
-Each file should contain the rules in plain language. Sigil agents read and follow them just like local constitution rules.
+Each file should contain the rules in plain language. Hollin agents read and follow them just like local constitution rules.
 
-> **Tip:** Sigil includes a `templates/shared-standard-template.md` starter file in the plugin. It provides the recommended structure and frontmatter for a new standard file, including how to set enforcement levels. Copy and adapt it when creating your first standards.
+> **Tip:** Hollin includes a `templates/shared-standard-template.md` starter file in the plugin. It provides the recommended structure and frontmatter for a new standard file, including how to set enforcement levels. Copy and adapt it when creating your first standards.
 
 **How standards reach your project:**
 
 Standards flow into your project's constitution automatically at three points:
 
-1. **During `/sigil:setup`:** If you connect to shared context during setup, Sigil discovers available standards and writes them directly into your constitution using `@inherit` markers.
-2. **During `/sigil:connect`:** If your project already has a constitution, Sigil offers to apply available standards to the matching articles.
-3. **At every session start (`/sigil:draw`):** Sigil pulls the latest version of each standard from the shared repo and refreshes the content in your constitution. If a standard changed upstream, your project picks it up automatically.
+1. **During `/hollin:setup`:** If you connect to shared context during setup, Hollin discovers available standards and writes them directly into your constitution using `@inherit` markers.
+2. **During `/hollin:connect`:** If your project already has a constitution, Hollin offers to apply available standards to the matching articles.
+3. **At every session start (`/hollin:build`):** Hollin pulls the latest version of each standard from the shared repo and refreshes the content in your constitution. If a standard changed upstream, your project picks it up automatically.
 
 **What it looks like in your constitution:**
 
@@ -128,14 +128,14 @@ Standards flow into your project's constitution automatically at three points:
 
 <!-- @inherit: shared-standards/security-standards.md -->
 <!-- @inherit-start: shared-standards/security-standards.md -->
-[content from shared standard — auto-managed by Sigil, do not edit between these markers]
+[content from shared standard — auto-managed by Hollin, do not edit between these markers]
 <!-- @inherit-end: shared-standards/security-standards.md -->
 
 ### Local Additions
 - Rate limit all public endpoints to 100 req/min
 ```
 
-The content between `@inherit-start` and `@inherit-end` is managed by Sigil — it gets refreshed from the shared repo every session. Your project-specific rules go in the `### Local Additions` section below, which Sigil never touches.
+The content between `@inherit-start` and `@inherit-end` is managed by Hollin — it gets refreshed from the shared repo every session. Your project-specific rules go in the `### Local Additions` section below, which Hollin never touches.
 
 **Enforcement levels:**
 
@@ -143,8 +143,8 @@ Each shared standard can have an enforcement level set by whoever maintains the 
 
 | Level | What it means | What happens |
 |-------|--------------|--------------|
-| **Required** | Must be adopted — no exceptions without a waiver | Auto-applied during setup and connection. If missing from your constitution, Sigil blocks the session until you apply it or request a waiver. |
-| **Recommended** | Should be adopted — you can opt out | Sigil asks during setup and connection. If your local rules conflict, you see a warning with options to update, waive, or skip. |
+| **Required** | Must be adopted — no exceptions without a waiver | Auto-applied during setup and connection. If missing from your constitution, Hollin blocks the session until you apply it or request a waiver. |
+| **Recommended** | Should be adopted — you can opt out | Hollin asks during setup and connection. If your local rules conflict, you see a warning with options to update, waive, or skip. |
 | **Informational** | Reference material — not enforced | Available in the shared repo for reading. Not added to your constitution. |
 
 To set an enforcement level, the standard file in the shared repo should include a YAML frontmatter block at the top:
@@ -159,11 +159,11 @@ enforcement: required
 Your rules here...
 ```
 
-If no enforcement level is set, Sigil treats the standard as **recommended** by default.
+If no enforcement level is set, Hollin treats the standard as **recommended** by default.
 
 **Discrepancy detection:**
 
-If your local rules conflict with a shared standard (for example, the standard requires 80% test coverage but your local rule says 60%), Sigil flags the discrepancy and handles it based on the enforcement level:
+If your local rules conflict with a shared standard (for example, the standard requires 80% test coverage but your local rule says 60%), Hollin flags the discrepancy and handles it based on the enforcement level:
 
 - **Required** standard conflict: blocks you from proceeding until resolved.
 - **Recommended** standard conflict: shows a warning with options to update, waive, or skip.
@@ -171,7 +171,7 @@ If your local rules conflict with a shared standard (for example, the standard r
 
 **External tool integrations:**
 
-If your shared repo has an `integrations/` directory with adapter configs (e.g., `jira.yaml`), Sigil discovers them during setup or connection. These adapters let you start features from tickets in external tools like Jira — just run `/sigil:draw PROJ-123` with a ticket key instead of typing a feature description.
+If your shared repo has an `integrations/` directory with adapter configs (e.g., `jira.yaml`), Hollin discovers them during setup or connection. These adapters let you start features from tickets in external tools like Jira — just run `/hollin:build PROJ-123` with a ticket key instead of typing a feature description.
 
 **Why this matters:**
 
@@ -187,7 +187,7 @@ For more details on the @inherit pattern, see the [Multi-Team Workflow Guide](mu
 
 To disconnect a project from shared context:
 
-1. Open `~/.sigil/registry.json` in a text editor.
+1. Open `~/.hollin/registry.json` in a text editor.
 2. Remove the project's entry from the `projects` map.
 3. If no projects remain, delete the file.
 
@@ -221,10 +221,10 @@ You have read access but not write access.
 
 Learnings may not have synced yet.
 
-**Fix:** Start a new session in the other project to pull the latest shared learnings. Check `/sigil:learn` to see if any items are queued.
+**Fix:** Start a new session in the other project to pull the latest shared learnings. Check `/hollin:learn` to see if any items are queued.
 
 ### "Shared context unavailable, using cached data"
 
-GitHub MCP failed during the pull. Sigil is using the last cached copy.
+GitHub MCP failed during the pull. Hollin is using the last cached copy.
 
-**Fix:** This is expected during network issues. Sigil continues working normally. The cache updates on your next successful session start.
+**Fix:** This is expected during network issues. Hollin continues working normally. The cache updates on your next successful session start.

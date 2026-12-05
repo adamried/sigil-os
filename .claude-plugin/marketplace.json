@@ -1,14 +1,17 @@
 {
-  "name": "sigil-os",
+  "name": "hollin",
   "owner": {
     "name": "Adam Riedthaler"
   },
   "plugins": [
     {
-      "name": "sigil",
-      "source": "./sigil-plugin",
+      "name": "hollin",
+      "source": "./hollin",
       "description": "Non-technical user focused spec-driven development framework for Claude Code",
-      "version": "0.33.1"
+      "version": "0.34.0"
     }
-  ]
+  ],
+  "renames": {
+    "sigil": "hollin"
+  }
 }

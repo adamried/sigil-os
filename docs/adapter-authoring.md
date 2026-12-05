@@ -1,22 +1,22 @@
 # Creating an Integration Adapter
 
-This guide explains how to create a new adapter that connects Sigil to an external tool (issue tracker, CI/CD system, etc.). The Jira adapter is used as a reference throughout.
+This guide explains how to create a new adapter that connects Hollin to an external tool (issue tracker, CI/CD system, etc.). The Jira adapter is used as a reference throughout.
 
 ## What Adapters Do
 
-An adapter translates between Sigil's internal format and an external tool's API. Each adapter provides:
+An adapter translates between Hollin's internal format and an external tool's API. Each adapter provides:
 
 - **Read protocols** — Fetch work items, statuses, and metadata
 - **Write protocols** — Post summaries, transition statuses, link artifacts
-- **Category mapping** — Map the tool's work item types to Sigil categories
+- **Category mapping** — Map the tool's work item types to Hollin categories
 - **Configuration** — Org-level defaults shared via the shared context repo
 
 ## File Structure
 
-Create a new directory under `sigil-plugin/skills/integration/`:
+Create a new directory under `hollin/skills/integration/`:
 
 ```
-sigil-plugin/skills/integration/
+hollin/skills/integration/
   your-tool/
     SKILL.md    <- Adapter definition
 ```
@@ -76,9 +76,9 @@ Called by `ticket-loader` Step 3. Receives a parent key and returns parent conte
 
 #### Categorize
 
-Called by `ticket-loader` Step 4. Maps the tool's work item types and labels to Sigil categories.
+Called by `ticket-loader` Step 4. Maps the tool's work item types and labels to Hollin categories.
 
-**Sigil categories:** `feature`, `bug`, `enhancement`, `maintenance`
+**Hollin categories:** `feature`, `bug`, `enhancement`, `maintenance`
 
 Define a mapping table in your adapter. The ticket-loader uses this to route work through the appropriate workflow track.
 
@@ -121,7 +121,7 @@ config:
     todo: [To Do, Open]
 ```
 
-This config is stored in `.sigil/config.yaml` under `integrations.your-tool:` after setup.
+This config is stored in `.hollin/config.yaml` under `integrations.your-tool:` after setup.
 
 ## MCP Requirements
 
@@ -139,7 +139,7 @@ Follow these conventions:
 
 ## Reference: Jira Adapter
 
-See `sigil-plugin/skills/integration/jira/SKILL.md` for a complete working example. It demonstrates:
+See `hollin/skills/integration/jira/SKILL.md` for a complete working example. It demonstrates:
 - MCP tool usage with `ToolSearch` for discovery
 - Category mapping with label overrides
 - Status transition with available-transitions check

@@ -1,16 +1,16 @@
 # MCP Integration Guide
 
-> Connect Sigil to external tools like Jira, Slack, and Confluence.
+> Connect Hollin to external tools like Jira, Slack, and Confluence.
 
-> **Audience:** This guide is for advanced users and developers who want to connect Sigil to external services.
+> **Audience:** This guide is for advanced users and developers who want to connect Hollin to external services.
 
 ---
 
 ## Overview
 
-Sigil can connect to external tools through **MCP** (Model Context Protocol — a standard way to link AI assistants to outside services). These connections are **optional**. Sigil works fully without them.
+Hollin can connect to external tools through **MCP** (Model Context Protocol — a standard way to link AI assistants to outside services). These connections are **optional**. Hollin works fully without them.
 
-MCP lets Claude access project trackers, wikis, chat tools, and more. You add a connection once, and Sigil uses it automatically during your workflow.
+MCP lets Claude access project trackers, wikis, chat tools, and more. You add a connection once, and Hollin uses it automatically during your workflow.
 
 ---
 
@@ -30,7 +30,7 @@ MCP lets Claude access project trackers, wikis, chat tools, and more. You add a 
 
 ## Jira Integration
 
-Sigil's Jira integration does more than sync tasks — it reads your tickets and routes them to the right workflow automatically. A Story with acceptance criteria goes directly to implementation; a chore labeled `tech-debt` goes to Quick Flow.
+Hollin's Jira integration does more than sync tasks — it reads your tickets and routes them to the right workflow automatically. A Story with acceptance criteria goes directly to implementation; a chore labeled `tech-debt` goes to Quick Flow.
 
 ### Prerequisites
 
@@ -59,7 +59,7 @@ Option B — Raw API response (any user):
 
 ### Step 2: Copy the Config Template
 
-Copy `sigil-plugin/integrations/jira.yaml` to your shared context repo:
+Copy `hollin/integrations/jira.yaml` to your shared context repo:
 
 ```
 your-org/platform-context/
@@ -67,7 +67,7 @@ your-org/platform-context/
     └── jira.yaml
 ```
 
-Or inline it under `integrations.jira:` in `.sigil/config.yaml` for project-specific overrides.
+Or inline it under `integrations.jira:` in `.hollin/config.yaml` for project-specific overrides.
 
 ### Step 3: Fill In Your Values
 
@@ -85,15 +85,15 @@ Also update `status_mapping` if your statuses don't match the defaults, and add 
 ### Step 4: Push and Test
 
 1. Commit and push `integrations/jira.yaml` to your shared context repo
-2. Run `/sigil:draw PROJ-123` with a real ticket key
-3. Sigil will show which workflow it selected:
+2. Run `/hollin:build PROJ-123` with a real ticket key
+3. Hollin will show which workflow it selected:
    - Maintenance ticket → Quick Flow
    - Story with AC → Implement-Ready chain
    - Feature/Bug → Standard track
 
 ### Understanding Ticket Routing
 
-When you run `/sigil:draw PROJ-123`, Sigil categorizes the ticket:
+When you run `/hollin:build PROJ-123`, Hollin categorizes the ticket:
 
 | Category | When | Workflow |
 |----------|------|----------|
@@ -102,15 +102,38 @@ When you run `/sigil:draw PROJ-123`, Sigil categorizes the ticket:
 | `bug` | Bug/Defect type | Standard track (capped, no Enterprise) |
 | `feature` / `enhancement` | Everything else | Normal routing via complexity assessment |
 
-**What `pre-decomposed` means:** When a story already has acceptance criteria written out in Jira, Sigil treats it as ready to implement without going through the full spec-writing and clarification phases. The AC becomes the spec, and the story is treated as a single task.
+**What `pre-decomposed` means:** When a story already has acceptance criteria written out in Jira, Hollin treats it as ready to implement without going through the full spec-writing and clarification phases. The AC becomes the spec, and the story is treated as a single task.
 
 **What `maintenance` means:** Maintenance work skips the spec phase entirely and goes straight to Quick Flow — a lighter, faster workflow for chores, refactors, and tech debt.
+
+### Structured Tickets
+
+A ticket can carry decisions that were already made: approved requirements, acceptance criteria, and designs. When a ticket follows the format below, `/hollin:build PROJ-123` reads those decisions and does not reopen them. Any person or tool can write this format.
+
+| In the ticket | What Hollin does with it |
+|---------------|-----------------------------|
+| Acceptance Criteria field, with IDs such as `AC-PAY-1` | Treats it as the spec. Builds and validates criterion by criterion, and reports each ID in the summary it posts back |
+| `## Requirements`, each bullet ending in IDs such as `(FR-3, ER-1)` | Keeps the IDs in the spec, commits, and summary |
+| `## Design` table of frame links per journey, or `**Design:**` lines on a story | Passes the frames to the developer agent as the visual source of truth |
+| `## Do not build` | Treats each item as a constraint. Code review checks for it |
+| `## Gates` | Names any decision that is still open before building |
+| `## Done when` | Adds it to the exit criteria |
+
+**One setting makes this work.** Set `custom_fields.acceptance_criteria` in your Jira adapter config to the ID of the field your tickets keep acceptance criteria in. While it is empty, Hollin cannot see the criteria, does not recognize the ticket as ready to build, and specifies it a second time.
+
+**IDs are what mark a ticket as approved.** Hollin treats a ticket's scope as decided only when it carries requirement IDs or acceptance-criteria IDs. The headings alone do not lock scope.
+
+**Missing designs stop the build.** If the ticket names a design but has no frame link for it, or says the design is held or blocked, Hollin stops and asks before writing code. You can wait for the design or continue without it. Continuing is logged as a waiver.
+
+**Product questions go back to the product owner.** When the ticket does not answer a scope or behavior question, Hollin says so and leaves it for the ticket. It does not guess. Technical decisions are still handled as your track setting says.
+
+Tickets without this structure work exactly as before.
 
 ### Team Config Hook
 
 If your team works across multiple repos, the `load-team-config` hook can automatically detect which team is working on a repo and set routing defaults.
 
-**Setup:** Create `.sigil/team-config.yaml`:
+**Setup:** Create `.hollin/team-config.yaml`:
 
 ```yaml
 teams:
@@ -124,7 +147,7 @@ teams:
     board_id: "456"
 ```
 
-The hook runs at session start, matches the current repo name against the patterns, and writes `sigil_team`, `sigil_team_id`, and `sigil_board_id` to `.sigil/config.yaml`. These values are then available to Jira queries and status reporting.
+The hook runs at session start, matches the current repo name against the patterns, and writes `hollin_team`, `hollin_team_id`, and `hollin_board_id` to `.hollin/config.yaml`. These values are then available to Jira queries and status reporting.
 
 **Pattern matching:** Patterns use glob syntax — `*` matches any characters. Matches are checked against both the repo name and the git remote URL.
 
@@ -165,7 +188,7 @@ Publish specifications and documentation to your team wiki automatically.
 
 **Without MCP:**
 ```
-Spec created → /.sigil/specs/###/spec.md (local only)
+Spec created → /.hollin/specs/###/spec.md (local only)
 Team access → Must check repository
 ```
 
@@ -224,7 +247,7 @@ Architect researches → Direct access to indexed documentation
 
 ### Purpose
 
-Trigger and monitor deployment pipelines from Sigil.
+Trigger and monitor deployment pipelines from Hollin.
 
 ### Integration Points
 
@@ -329,12 +352,12 @@ Access application error data during QA and debugging.
 
 You should now see the service listed when you check your MCP connections.
 
-### Sigil-Specific Configuration
+### Hollin-Specific Configuration
 
 Add MCP preferences to your project context:
 
 ```markdown
-<!-- /.sigil/project-context.md -->
+<!-- /.hollin/project-context.md -->
 
 ## MCP Integrations
 
@@ -349,7 +372,7 @@ Add MCP preferences to your project context:
 
 ## Behavior Without MCP
 
-Sigil is designed to work fully without MCP integrations:
+Hollin is designed to work fully without MCP integrations:
 
 | Feature | Without MCP | With MCP |
 |---------|-------------|----------|
@@ -368,7 +391,7 @@ Sigil is designed to work fully without MCP integrations:
 ### How Data Flows
 
 ```
-Sigil → MCP Server → External Service
+Hollin → MCP Server → External Service
             ↑
      Credentials required
 ```

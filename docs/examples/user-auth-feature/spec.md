@@ -169,5 +169,5 @@ Add user authentication to the TaskFlow application, allowing users to create ac
 
 | Version | Date | Changes | Author |
 |---------|------|---------|--------|
-| 1.0 | 2024-01-15 | Initial specification | Sigil |
+| 1.0 | 2024-01-15 | Initial specification | Hollin |
 | 1.1 | 2024-01-16 | Added clarifications, approved | Sarah Chen |
